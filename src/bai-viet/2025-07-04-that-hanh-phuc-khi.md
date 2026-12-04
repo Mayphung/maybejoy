@@ -27,4 +27,4 @@ excerpt: '– được đi bộ dưới ánh mặt trời ấm nóng cả ngư�
 
 …………………………
 
-![](/assets/images/maylat/img-2330.jpg)
+![Cốc cà phê sữa có trái tim trên lớp bọt, một niềm hạnh phúc nhỏ mỗi ngày](/assets/images/maylat/img-2330.jpg)

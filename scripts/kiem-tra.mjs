@@ -127,6 +127,7 @@ const CAM = [
   [/\{[a-zA-Z]\w*\}/, "chữ chờ điền trong ngoặc nhọn (như {ngayGiao})"],
   [/Ôm ôm,\s*May|— May(?! Phung)\b/, "lời ký cũ"],
 ];
+const ANH_TOI_DA_KB = 500;
 const chuThay = (html) => html
   .replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -153,6 +154,17 @@ export function kiemTraKetQua(thuMuc = path.join(GOC, "_site")) {
       const sp = (banHang.sanPham || []).find((s) => s.ma === k[2]);
       const dung = sp && (k[1] ? sp.giaSau : sp.gia);
       if (!dung || k[3].trim() !== tien(dung)) loi.push(`${ten}: giá "${k[3].trim()}" của "${k[2]}" không khớp 💳 Bán hàng (${dung ? tien(dung) : "không có món này"}).`);
+    }
+    // Ảnh trong web: file phải có thật, không quá nặng (ảnh điện thoại thường 3–5 MB, trang sẽ chậm), và có câu tả ảnh
+    for (const k of html.matchAll(/<img\b[^>]*>/g)) {
+      const src = (k[0].match(/\ssrc="([^"]+)"/) || [])[1];
+      if (!src || !src.startsWith("/assets/images/")) continue;
+      const tep = path.join(thuMuc, decodeURI(src.split(/[?#]/)[0]));
+      if (!fs.existsSync(tep)) { loi.push(`${ten}: không tìm thấy ảnh ${src}. Tải ảnh lên lại hoặc chọn ảnh khác.`); continue; }
+      const kb = Math.round(fs.statSync(tep).size / 1024);
+      if (kb > ANH_TOI_DA_KB) loi.push(`${ten}: ảnh ${src} nặng ${kb} KB (tối đa ${ANH_TOI_DA_KB} KB). Thu nhỏ ảnh (vd. tinypng.com, hoặc chụp màn hình ảnh rồi dùng ảnh đó) rồi tải lên lại.`);
+      const alt = (k[0].match(/\salt="([^"]*)"/) || [])[1];
+      if (!alt || !alt.trim()) loi.push(`${ten}: ảnh ${src} chưa có câu tả ảnh. Điền ô "Tả ảnh trong một câu" (hoặc viết vào trong ![...] nếu ảnh nằm giữa bài).`);
     }
     // yeswithmay: lời ký riêng, không lẫn lời ký của mayphung.com
     if (ten.startsWith("/yes/")) {

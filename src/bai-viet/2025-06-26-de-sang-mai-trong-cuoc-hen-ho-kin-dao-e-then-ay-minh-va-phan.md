@@ -58,6 +58,6 @@ Và hôm nay mình phải ăn thêm gì, bớt gi?
 
 Để sáng mai, trong cuộc hẹn hò kín đáo e thẹn ấy, mình và phân không ghét nhau!
 
-![](/assets/images/maylat/img-2185.jpg)
+![Tranh hoạt hình cô bé lấy que chọc cục phân, minh hoạ chuyện theo dõi đi ngoài mỗi ngày để chăm sóc sức khoẻ đường ruột](/assets/images/maylat/img-2185.jpg)
 
 nguồn hình: https://m.gamek.vn/dung-nhin-mat-ma-bat-hinh-dong-5-nhan-vat-anime-nay-manh-hon-rat-nhieu-so-voi-ve-ngoai-ngao-ngo-cua-minh-20210804134017282.chn
