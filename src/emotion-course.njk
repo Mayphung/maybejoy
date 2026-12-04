@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Khoảng Dừng Cảm Xúc
-description: 'Khoảng Dừng Cảm Xúc — 14 bài video ngắn và một workbook thực hành của May, giúp bạn hiểu cảm xúc của mình và chọn cách phản ứng, thay vì bị nó cuốn đi. Hoàn tiền 7 ngày.'
+title: Cáu xong mới tiếc
+description: 'Cáu xong mới tiếc — 14 bài video ngắn và một workbook thực hành của May, giúp bạn hiểu cảm xúc của mình và chọn cách phản ứng, thay vì bị nó cuốn đi. Hoàn tiền 7 ngày.'
 image: /assets/images/di-vao-suong.jpg
 permalink: /khoang-dung-cam-xuc/
 css: khoang
@@ -25,6 +25,7 @@ navKey: o-xuong-may
   <div class="kd-hero-text">
     <div class="kd-kick">{{ L.dongNho }}</div>
     <h1>{{ k.ten }}</h1>
+    {% if k.phuDe %}<p class="kd-phude">{{ k.phuDe }}</p>{% endif %}
     <p class="kd-sub">{{ k.moTaNgan }}</p>
     <ul class="kd-meta">{% for m in k.dongMeta %}<li>{{ m }}</li>{% endfor %}</ul>
     <div class="kd-price-line">

@@ -84,18 +84,18 @@
     ]
   },
   "soiChieu": {
-    "loiChao": "Chào bạn, mừng bạn đến với Soi Chiếu: năm tuần, năm căn phòng. Bạn tải sổ về, mở bằng máy tính hoặc iPad để gõ thẳng vào sổ, hoặc in ra viết tay đều được.",
+    "loiChao": "Chào bạn, mừng bạn đến với Tâm sự với chính chủ: năm tuần, năm căn phòng. Bạn tải sổ về, mở bằng máy tính hoặc iPad để gõ thẳng vào sổ, hoặc in ra viết tay đều được.",
     "driveId": "1z5JHguJZm_vT7FBiPha5NQ0zXm8aitqu"
   },
   "chu": {
     "dongNho": "Phòng học",
-    "tieuDe": "Khoảng Dừng Cảm Xúc",
+    "tieuDe": "Cáu xong mới tiếc",
     "moSoTay": "Mở workbook thực hành (PDF)",
     "daXem": "Mình xem xong tập này rồi",
     "videoLoi": "Video không chạy? Bạn thử tải lại trang, hoặc mở bằng Chrome/Safari bản mới. Vẫn không được thì trả lời email của May, May xem giúp bạn.",
-    "soiChieuDongNho": "Ở xưởng May · Soi Chiếu",
-    "soiChieuTieuDe": "Soi Chiếu",
-    "soiChieuNut": "Tải sổ Soi Chiếu (PDF)",
+    "soiChieuDongNho": "Ở xưởng May · Tâm sự với chính chủ",
+    "soiChieuTieuDe": "Tâm sự với chính chủ",
+    "soiChieuNut": "Tải sổ về (PDF)",
     "soiChieuLoi": "Nút tải không chạy? Bạn mở sổ trên Google Drive rồi bấm biểu tượng tải về nhé."
   }
 }

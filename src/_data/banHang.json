@@ -8,7 +8,7 @@
   "sanPham": [
     {
       "ma": "emotion-course",
-      "ten": "Khoảng Dừng Cảm Xúc",
+      "ten": "Cáu xong mới tiếc",
       "moTa": "15 clip bài học và workbook thực hành · hoàn tiền 7 ngày",
       "gia": 345000,
       "giaSau": 499000,
@@ -16,14 +16,14 @@
     },
     {
       "ma": "soi-chieu-latte",
-      "ten": "Soi Chiếu",
+      "ten": "Tâm sự với chính chủ",
       "moTa": "Sổ viết 5 tuần · mời May một ly latte",
       "gia": 69000,
       "phong": "soi-chieu"
     },
     {
       "ma": "soi-chieu-sach",
-      "ten": "Soi Chiếu",
+      "ten": "Tâm sự với chính chủ",
       "moTa": "Sổ viết 5 tuần · tặng May một cuốn sách",
       "gia": 96000,
       "phong": "soi-chieu"
@@ -44,11 +44,11 @@
   ],
   "phong": {
     "emotion-course": {
-      "ten": "Khoảng Dừng Cảm Xúc",
+      "ten": "Cáu xong mới tiếc",
       "duongDan": "/hoc/emotion-course/"
     },
     "soi-chieu": {
-      "ten": "Soi Chiếu",
+      "ten": "Tâm sự với chính chủ",
       "duongDan": "/hoc/soi-chieu/"
     }
   },

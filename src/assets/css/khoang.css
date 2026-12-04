@@ -13,6 +13,7 @@
 
 /* 1. hero */
 .kd-hero{max-width:1120px;margin:0 auto;padding:40px 24px 90px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.kd-phude{font-family:'Lora',Georgia,serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--terracotta-dark);margin:-6px 0 16px}
 .kd-hero h1{font-family:'Lora',Georgia,serif;font-weight:500;font-size:68px;line-height:1.05;color:var(--burgundy);margin:6px 0 18px;letter-spacing:-.5px}
 .kd-sub{font-size:21px;line-height:1.6;margin:0 0 20px;max-width:520px}
 .kd-meta{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
@@ -224,7 +225,8 @@
 @media (max-width:640px){
   .p-kd h2{font-size:32px}
   .kd-hero{padding-top:20px}
-  .kd-hero h1{font-size:46px}
+  .kd-phude{font-family:'Lora',Georgia,serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--terracotta-dark);margin:-6px 0 16px}
+.kd-hero h1{font-size:46px}
   .kd-hero-photo{max-width:300px}
   .kd-hero-photo img{border-radius:160px 160px 12px 12px;box-shadow:10px 12px 0 #E3D4C2}
   .kd-sub{font-size:18px}

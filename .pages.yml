@@ -768,6 +768,7 @@ content:
     format: json
     fields:
       - { name: ten, label: Tên khóa học, type: string }
+      - { name: phuDe, label: "Dòng nghiêng ngay dưới tên khoá", type: string }
       - { name: moTaNgan, label: Câu giới thiệu dưới tên, type: text }
       - { name: dongMeta, label: Mấy nhãn nhỏ dưới câu giới thiệu, type: string, list: true }
       - { name: anhDau, label: Ảnh đầu trang, type: image }

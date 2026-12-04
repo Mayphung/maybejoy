@@ -39,8 +39,8 @@ Bạn tự quyết định áp dụng điều gì cho mình và chịu trách nh
 
 - Ngay khi nhận được tiền, web gửi link vào học tới email bạn đã nhập, đồng thời mở phòng ngay trên trang thanh toán.
 - Bạn cần nhập đúng email. Sau 24 giờ vẫn chưa nhận được thư (nhớ xem cả mục Quảng cáo, Spam), bạn viết cho May kèm mã đơn.
-- **Khoảng Dừng Cảm Xúc:** bạn xem lại không giới hạn thời gian, trong suốt thời gian May còn cung cấp khóa học trên mayphung.com. Nếu có ngày May ngừng khóa học, May báo qua email trước ít nhất 30 ngày để bạn xem nốt và tải workbook về.
-- **Soi Chiếu:** bạn tải file về và giữ lâu dài.
+- **Cáu xong mới tiếc** (trước đây tên Khoảng Dừng Cảm Xúc): bạn xem lại không giới hạn thời gian, trong suốt thời gian May còn cung cấp khóa học trên mayphung.com. Nếu có ngày May ngừng khóa học, May báo qua email trước ít nhất 30 ngày để bạn xem nốt và tải workbook về.
+- **Tâm sự với chính chủ** (trước đây tên Soi Chiếu): bạn tải file về và giữ lâu dài.
 - **Sổ 21 ngày hết sợ bị từ chối (đặt trước):** nếu đến ngày chốt đủ số người đặt tối thiểu, May gửi đường dẫn tải bản PDF vào email của bạn trước ngày giao. Bạn tải về và giữ lâu dài. Nếu thấy sẽ giao trễ, May báo bạn qua email trước ngày giao; bạn chọn chờ thêm, hoặc nhận lại toàn bộ tiền.
 - Video và tài liệu phát qua dịch vụ của bên thứ ba (Google Drive). Khi các dịch vụ này gián đoạn, May sẽ khắc phục sớm nhất có thể.
 
@@ -61,8 +61,8 @@ Nếu có vi phạm, May có quyền khóa quyền truy cập mà không hoàn t
 
 ## 7. Hoàn tiền
 
-- **Khoảng Dừng Cảm Xúc:** trong 7 ngày kể từ ngày thanh toán, nếu bạn thấy khóa học không hợp, vì bất kỳ lý do gì, hãy viết cho May. May hoàn lại toàn bộ học phí trong 48 giờ, không cần giải thích. Sau khi hoàn tiền, link vào học ngừng hoạt động và bạn xóa workbook đã tải. Mỗi người được hoàn tiền một lần cho mỗi khóa.
-- **Soi Chiếu:** vì file được gửi và tải về được ngay, May không hoàn tiền sau khi đã gửi link, trừ khi file bị lỗi không mở được và May không sửa được trong 7 ngày.
+- **Cáu xong mới tiếc:** trong 7 ngày kể từ ngày thanh toán, nếu bạn thấy khóa học không hợp, vì bất kỳ lý do gì, hãy viết cho May. May hoàn lại toàn bộ học phí trong 48 giờ, không cần giải thích. Sau khi hoàn tiền, link vào học ngừng hoạt động và bạn xóa workbook đã tải. Mỗi người được hoàn tiền một lần cho mỗi khóa.
+- **Tâm sự với chính chủ:** vì file được gửi và tải về được ngay, May không hoàn tiền sau khi đã gửi link, trừ khi file bị lỗi không mở được và May không sửa được trong 7 ngày.
 - **Sổ 21 ngày hết sợ bị từ chối (đặt trước):** nếu đến ngày chốt chưa đủ số người đặt tối thiểu, May hoàn lại toàn bộ tiền cho mọi người đã đặt trong 3 ngày làm việc sau ngày chốt, bạn không cần yêu cầu. Giao trễ thì xem mục 5. Sau khi đã gửi đường dẫn tải sổ, May không hoàn tiền, trừ khi file bị lỗi không mở được và May không sửa được trong 7 ngày.
 - Tiền hoàn được chuyển về đúng tài khoản đã chuyển cho May.
 - Những điều trên không làm mất đi quyền của bạn theo pháp luật về bảo vệ quyền lợi người tiêu dùng, ví dụ khi sản phẩm không đúng như mô tả.
