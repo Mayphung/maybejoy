@@ -49,7 +49,7 @@ May không thu số căn cước, số thẻ, mật khẩu ngân hàng hay mã O
 
 Để web chạy được, May dùng một số dịch vụ. Mỗi dịch vụ chỉ nhận phần dữ liệu cần cho việc của nó:
 
-- **Cloudflare:** đặt web, máy chủ và kho dữ liệu. Nhật ký kỹ thuật của máy chủ (có thể gồm địa chỉ IP) được giữ trong thời gian ngắn để vận hành và bảo vệ web.
+- **Cloudflare:** đặt web, máy chủ và kho dữ liệu. Nhật ký kỹ thuật của máy chủ (có thể gồm địa chỉ IP) được giữ trong thời gian ngắn để vận hành và bảo vệ web. Cloudflare cũng đếm lượt xem trang trên mayphung.com (Cloudflare Web Analytics) để May biết bài nào được đọc và trang nào tải chậm. Cách đếm này không dùng cookie, không dùng bộ nhớ trình duyệt và không dùng địa chỉ IP để nhận ra bạn; May chỉ thấy số tổng, không thấy từng người.
 - **Resend:** gửi thư tự động (sổ tay, kết quả bài test, link vào học, xác nhận đơn).
 - **Kit:** giữ danh sách email và gửi bản tin.
 - **SePay** và **ngân hàng MB:** nhận tiền và báo giao dịch.
@@ -76,7 +76,7 @@ May không bán dữ liệu của bạn cho bất kỳ ai.
 - Phòng học dùng một cookie "chìa khoá" để mở đúng phòng bạn đã mua. Cookie này cần thiết cho việc học, không dùng để theo dõi bạn.
 - Bài test lưu tiến độ và kết quả trong bộ nhớ trình duyệt trên chính máy của bạn, để bạn quay lại không phải làm từ đầu. Bạn xoá dữ liệu trình duyệt là phần này mất.
 - Khi bạn đến từ một đường dẫn có mã nguồn quảng cáo, trình duyệt lưu mã đó trên máy bạn trong 7 ngày, để gắn vào đơn nếu bạn mua. Mã chỉ được gửi về web khi bạn tạo đơn.
-- Web không dùng cookie quảng cáo hay cookie đo lường.
+- Web không dùng cookie quảng cáo hay cookie đo lường. Lượt xem trang được đếm mà không cần cookie (xem mục 5).
 
 ## 8. Quyền của bạn
 
