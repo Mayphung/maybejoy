@@ -1,6 +1,6 @@
 {
   "url": "https://mayphung.com",
-  "description": "Bit by Bit của May (Phương Phùng): chuyện viết lách, làm mẹ, truyện kể trước giờ ngủ và những thứ May đang làm. Từng chút một.",
+  "description": "Bit by Bit của May (Phương Phùng): học thương mình, học yêu con, học không bỏ cuộc, từng chút một. Kèm truyện kể trước giờ ngủ và những thứ May đang làm.",
   "social": {
     "tiktok": "https://www.tiktok.com/@may.be.joy",
     "facebook": "",
@@ -9,6 +9,12 @@
   "contactEmail": "hello@mayphung.com",
   "nav": [
     {
+      "key": "thuong-minh",
+      "name": "Thương mình",
+      "url": "/thuong-minh/",
+      "sub": "tách trà nóng"
+    },
+    {
       "key": "tung-chut-mot",
       "name": "Từng chút một",
       "url": "/tung-chut-mot/",
@@ -16,9 +22,9 @@
     },
     {
       "key": "me-cung-dang-hoc",
-      "name": "Mẹ cũng đang học",
+      "name": "Yêu con",
       "url": "/me-cung-dang-hoc/",
-      "sub": "hiên nhà"
+      "sub": "mẹ cũng đang học"
     },
     {
       "key": "mot-chuyen-thoi-me",

@@ -24,22 +24,27 @@
   "anhThe": "/assets/images/anh-the-bai-bien.jpg",
   "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
   "anhTheChuThich": "ảnh thẻ. (đang nghĩ xem mai nhích hướng nào)",
-  "loiChao": "Mỗi ngày một trang, có hôm chỉ vài dòng: viết, làm mẹ, kể chuyện, may vá vài thứ. Có chuyện xong rồi, có chuyện còn dở. Bạn cứ lật xem, thấy ô nào hợp thì tick thử.",
+  "loiChao": "Năm nay mình học ba môn: thương mình, yêu con, và môn khó nhất là từng chút một, không bỏ cuộc. Mỗi môn một trang, có trang xong rồi, có trang còn dở. Bạn cứ lật xem, thấy ô nào hợp thì tick thử.",
   "viecDau": {
     "viec": "Dậy sớm.",
     "ghiChu": "Hôm nay dậy được. Mai tính tiếp."
   },
   "viecChuyenMuc": [
     {
+      "chuyenMuc": "thuong-minh",
+      "viec": "Hỏi mình một câu: hôm nay mình thấy sao?",
+      "ghiChu": "Môn Thương mình: hiểu cảm xúc, nghỉ cho đàng hoàng, thiền cho người không thiền nổi, và yêu người khác mà không bỏ quên mình."
+    },
+    {
       "chuyenMuc": "tung-chut-mot",
-      "viec": "Nhích thêm một chút về phía điều mình muốn.",
-      "ghiChu": "Nhật ký hàng ngày: ngày làm được, ngày mệt, ngày muốn bỏ. Cả những ngày chẳng có gì đáng kể, May cũng ghi.",
+      "viec": "Nhích thêm một chút, kể cả hôm chẳng muốn.",
+      "ghiChu": "Môn Từng chút một: chuyện lười, chuyện trì hoãn, chuyện muốn bỏ ngang giữa chừng, và cách bắt đầu lại. Môn nào cũng cần môn này.",
       "ghiLe": "việc này quan trọng nhất →"
     },
     {
       "chuyenMuc": "me-cung-dang-hoc",
       "viec": "Ôm con lâu hơn một chút.",
-      "ghiChu": "Những điều May đang học: yêu con, hiểu mình, học cách ở bên con."
+      "ghiChu": "Môn Yêu con: con đang gặp chuyện gì, mẹ mệt thì làm sao, và những cách nhỏ để hai mẹ con gần nhau hơn."
     },
     {
       "chuyenMuc": "mot-chuyen-thoi-me",
@@ -69,7 +74,7 @@
     {
       "mon": "Viết dài",
       "noi": "Facebook",
-      "hoc": "Bài mới của Từng chút một và Mẹ cũng đang học"
+      "hoc": "Bài mới của ba môn: Thương mình, Từng chút một, Yêu con"
     },
     {
       "mon": "Kể chuyện",
