@@ -6,7 +6,7 @@ photo: /assets/images/anh-the-bai-bien.jpg
 photoAlt: May trên bãi biển, nhìn ra xa
 photoCaption: (đang nghĩ xem mai nhích tiếp hướng nào)
 signoff: bit by bit, May
-description: "May (Phương Phùng): người viết, người mẹ ở Sài Gòn, tác giả sách thiếu nhi cùng NXB Kim Đồng. Đang học thương mình, yêu con và không bỏ cuộc, từng chút một."
+description: "May (Phương Phùng): người viết, người mẹ ở Sài Gòn, tác giả sách thiếu nhi cùng NXB Kim Đồng. Đang học quý mình, yêu con và không bỏ cuộc, từng chút một."
 ---
 Mình là May, một người mẹ và một người viết, đang sống ở Sài Gòn.
 
@@ -16,6 +16,6 @@ Có những thứ mình làm ra vì chính mình từng cần chúng. Khoá *Cá
 
 Nói thật là không phải lúc nào mình cũng làm được những điều mình viết. Có chuyện hiểu rồi mà vẫn làm sai. Có chuyện tưởng đã qua, một hôm lại thấy mình mắc vào. Nhưng mình vẫn viết, vẫn thử, vẫn làm lại.
 
-Nếu ở đây có một bài viết, một câu chuyện hay một món đồ nào có ích với bạn, May vui lắm! Bạn có thể ghé [Thương mình](/thuong-minh/) hay [Từng chút một](/tung-chut-mot/) đọc những chuyện May đang học, hoặc sang [Ở xưởng May](/o-xuong-may/) xem những thứ đã làm xong.
+Nếu ở đây có một bài viết, một câu chuyện hay một món đồ nào có ích với bạn, May vui lắm! Bạn có thể ghé [Quý mình](/quy-minh/) hay [Từng chút một](/tung-chut-mot/) đọc những chuyện May đang học, hoặc sang [Ở xưởng May](/o-xuong-may/) xem những thứ đã làm xong.
 
 Cứ thong thả nhé!

@@ -1,7 +1,9 @@
 ---
 title: 'Ngôn ngữ Căng thẳng và Chill'
 date: 2025-11-24
-category: thuong-minh
+category: quy-minh
+the:
+  - long-roi
 tamTrang: vui
 excerpt: 'Sau thành công của bài Ngôn ngữ Tình yêu, thì chúng tôi quyết định sẽ lên bài về Ngôn ngữ Căng thẳng! Chủ đề rất hay, rất hữu ích.'
 ---

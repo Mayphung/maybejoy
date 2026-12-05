@@ -1,6 +1,6 @@
 {
   "url": "https://mayphung.com",
-  "description": "Góc nhỏ của May (Phương Phùng), nơi mình học thương mình, học yêu con và học cách không bỏ cuộc, từng chút một. Có cả truyện kể trước giờ ngủ và những thứ May đang làm.",
+  "description": "Góc nhỏ của May (Phương Phùng), nơi mình học quý mình, học yêu con và học cách không bỏ cuộc, từng chút một. Có cả truyện kể trước giờ ngủ và những thứ May đang làm.",
   "social": {
     "tiktok": "https://www.tiktok.com/@may.be.joy",
     "facebook": "",
@@ -9,10 +9,10 @@
   "contactEmail": "hello@mayphung.com",
   "nav": [
     {
-      "key": "thuong-minh",
-      "name": "Thương mình",
-      "url": "/thuong-minh/",
-      "sub": "tách trà nóng"
+      "key": "quy-minh",
+      "name": "Quý mình",
+      "url": "/quy-minh/",
+      "sub": "biết mình đáng giá"
     },
     {
       "key": "tung-chut-mot",

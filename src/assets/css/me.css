@@ -5,6 +5,7 @@
 .head{text-align:center;padding:90px 0 70px}
 .h1{font-size:76px;line-height:1.1;margin:0 0 26px;color:#6E2A34;font-weight:500}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .promises{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin-bottom:80px}
 .feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#FFFDF8;box-shadow:0 18px 40px rgba(54,42,36,.10);text-decoration:none;color:#362A24;transition:transform .3s ease}
 .feat:hover{transform:translateY(-4px);color:#362A24}
@@ -24,6 +25,7 @@ a.toc-row:hover .t{color:#A8522B}
 .p-me .foot{border-top:none}
 @media (max-width:820px){
   .feat,.g3,.g2{grid-template-columns:minmax(0,1fr) !important}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   .feat img{min-height:280px;max-height:360px}
   .feat-body{padding:30px 24px}
   .h1{font-size:48px}
@@ -66,3 +68,10 @@ a.toc-row:hover .t{color:#A8522B}
 .btn-more:hover{background:#6E2A34;color:#FBF6EE}
 .btn-more[hidden]{display:none}
 .me-row .tags{gap:0}.me-row .tg+.tg::before{content:"\00a0·\00a0"}
+/* Thẻ không ảnh (trang Quý mình) */
+.door-f.no-img{padding-top:22px}
+@media (max-width:640px){
+  .g4{grid-template-columns:minmax(0,1fr) !important}
+  .door-f.no-img{display:flex;padding:16px 18px 14px}
+  .door-f.no-img .dt,.door-f.no-img .dd,.door-f.no-img .dn{padding:0}
+}

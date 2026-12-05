@@ -1,0 +1,64 @@
+---
+layout: base.njk
+title: Quý mình
+description: 'Môn Quý mình của May: hiểu cảm xúc, cưng cơ thể, tin rằng mình đáng được sống tốt, và tập ngồi yên dù thấy khó.'
+permalink: /quy-minh/
+css: me
+bodyClass: p-me
+navKey: quy-minh
+---
+{% from "macros.njk" import mform with context %}
+{% set m = quyMinh %}
+{% set C = quyMinh.chu %}
+{% set bai = collections.posts | byCategory("quy-minh") %}
+<div class="wrap">
+  {% include "nav.njk" %}
+  <hr class="rule">
+
+  <header class="head" id="noi-dung">
+    <div class="serif sub-line">{{ C.dongNho }}</div>
+    <h1 class="serif h1">{{ C.tieuDe | mdInline | safe }}</h1>
+    <p style="font-size: 19px; max-width: 640px; margin: 0 auto">{{ m.loiMoDau }}</p>
+    {% if m.ghiLe %}<div class="hand" style="font-size: 22px; color: #A8522B; transform: rotate(-2deg); margin-top: 18px">{{ m.ghiLe }}</div>{% endif %}
+  </header>
+
+  <section style="margin-top: 80px" aria-labelledby="ds-h">
+    <div style="text-align: center; margin-bottom: 40px">
+      <h2 id="ds-h" class="serif" style="font-size: 40px; line-height: 1.25; margin: 0; color: #6E2A34; font-weight: 500">{{ m.tieuDeDanhSach | mdInline | safe }}</h2>
+    </div>
+    <div class="g4 doors" role="group" aria-label="Lọc theo điều bạn đang cần">
+      {% for t in m.the %}
+      {% set n = bai | byTag(t.key) | length %}
+      <button class="door-f{% if not t.anh %} no-img{% endif %}" type="button" data-the="{{ t.key }}" aria-pressed="false">
+        {% if t.anh %}<img src="{{ t.anh }}" alt="{{ t.moTaAnh }}" loading="lazy">{% endif %}
+        <span class="dt">{{ t.ten }}</span>
+        <span class="dd">{{ t.moTa }}</span>
+        <span class="dn">{% if n %}{{ n }} bài{% else %}{{ C.baiDauTien }}{% endif %}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="list-top">
+      <button class="chip-all on" type="button" data-the="all" aria-pressed="true">{{ C.toanBo }}</button>
+      <span class="hand" id="the-line" aria-live="polite"></span>
+    </div>
+    <div class="me-list">
+      {% for b in bai %}
+      <a class="me-row" href="{{ b.url }}" data-the="{{ (b.data.the or []) | join(' ') }}">
+        <span class="tags">{% for k in b.data.the or [] %}{% set tt = m.the | findBy("key", k) %}{% if tt %}<span class="tg">{{ tt.ten }}</span>{% endif %}{% endfor %}</span>
+        <span class="t">{{ b.data.title }}</span>
+        {% if b.data.excerpt %}<span class="e">{{ b.data.excerpt }}</span>{% endif %}
+        <span class="m">{{ b.date | dateDots }} · {{ b.content | readMin }} phút đọc</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="more-wrap"><button class="btn-more" type="button" id="me-more" hidden>{{ C.docTiep }}</button></div>
+  </section>
+
+  <section class="signup">
+    <h2 class="serif" style="font-size: 36px; line-height: 1.25; margin: 0 0 12px; color: #6E2A34; font-weight: 500">{{ C.moiDangKyTieuDe }}</h2>
+    <p style="margin: 0 0 22px">{{ m.moiDangKy }}</p>
+    {{ mform("em-quy", "Email của bạn", "Gửi cho mình", "chung", "margin: 0 auto; justify-content: center") }}
+  </section>
+
+  {% include "foot.njk" %}
+</div>

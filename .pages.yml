@@ -63,7 +63,7 @@ content:
         required: true
         options:
           values:
-            - { value: thuong-minh, label: Thương mình }
+            - { value: quy-minh, label: Quý mình }
             - { value: tung-chut-mot, label: Từng chút một }
             - { value: me-cung-dang-hoc, label: Yêu con }
       - name: tamTrang
@@ -77,14 +77,18 @@ content:
             - { value: vui, label: Vui ghê }
             - { value: hoc, label: Học một chút }
       - name: the
-        label: "Thẻ (chỉ cho Yêu con — chọn 1 hoặc 2)"
+        label: "Thẻ (cho Quý mình hoặc Yêu con — chọn 1 hoặc 2 thẻ của đúng môn đó)"
         type: select
         options:
           multiple: true
           values:
-            - { value: me-tho, label: "Mẹ thở đã" }
-            - { value: con-gap-chuyen, label: "Con đang gặp chuyện gì?" }
-            - { value: gan-nhau, label: "Gần nhau hơn" }
+            - { value: me-tho, label: "Yêu con · Mẹ thở đã" }
+            - { value: con-gap-chuyen, label: "Yêu con · Con đang gặp chuyện gì?" }
+            - { value: gan-nhau, label: "Yêu con · Gần nhau hơn" }
+            - { value: long-roi, label: "Quý mình · Lòng đang rối" }
+            - { value: cung-than, label: "Quý mình · Cưng cái thân" }
+            - { value: minh-dang, label: "Quý mình · Mình đáng mà" }
+            - { value: ngoi-yen, label: "Quý mình · Tập ngồi yên" }
       - { name: excerpt, label: "Đoạn giới thiệu ngắn (hiện ở danh sách và trên Google)", type: text }
       - { name: image, label: Ảnh đầu bài, type: image }
       - { name: imageAlt, label: Tả ảnh trong một câu, type: string }
@@ -127,7 +131,7 @@ content:
             type: select
             options:
               values:
-                - { value: thuong-minh, label: Thương mình }
+                - { value: quy-minh, label: Quý mình }
                 - { value: tung-chut-mot, label: Từng chút một }
                 - { value: me-cung-dang-hoc, label: Yêu con }
                 - { value: mot-chuyen-thoi-me, label: Một chuyện thôi mẹ! }
@@ -184,14 +188,25 @@ content:
           - { name: cotVao, label: "Cột 4", type: string }
           - { name: vaoLop, label: "Chữ trên link vào lớp", type: string }
 
-  - name: trang-thuong-minh
-    label: "📄 Trang Thương mình — chữ đầu trang"
+  - name: trang-quy-minh
+    label: "📄 Trang Quý mình — chữ đầu trang và bốn thẻ"
     type: file
-    path: src/_data/thuongMinh.json
+    path: src/_data/quyMinh.json
     format: json
     fields:
       - { name: loiMoDau, label: Lời mở đầu, type: text }
-      - { name: ghiLe, label: Câu viết tay bên phải, type: string }
+      - { name: ghiLe, label: Câu viết tay dưới lời mở đầu, type: string }
+      - { name: tieuDeDanhSach, label: "Tiêu đề trên bốn thẻ (*chữ nghiêng* giữa hai dấu sao)", type: string }
+      - name: the
+        label: "Bốn thẻ (sửa tên, mô tả thoải mái; đừng đổi ô Mã)"
+        type: object
+        list: true
+        fields:
+          - { name: key, label: "Mã (đừng đổi)", type: string }
+          - { name: ten, label: Tên thẻ, type: string }
+          - { name: moTa, label: Mô tả ngắn, type: text }
+          - { name: anh, label: Ảnh (không bắt buộc), type: image }
+          - { name: moTaAnh, label: Tả ảnh trong một câu, type: string }
       - { name: moiDangKy, label: Lời mời đăng ký email cuối trang, type: text }
       - name: chu
         label: "Các chữ nhỏ khác trên trang"
@@ -199,7 +214,9 @@ content:
         fields:
           - { name: dongNho, label: "Dòng nhỏ trên tiêu đề", type: string }
           - { name: tieuDe, label: "Tiêu đề", type: string }
-          - { name: tatCaBai, label: "Chữ link tất cả bài", type: string }
+          - { name: toanBo, label: "Nút xem toàn bộ", type: string }
+          - { name: docTiep, label: "Nút đọc tiếp", type: string }
+          - { name: baiDauTien, label: "Chữ hiện ở thẻ chưa có bài", type: string }
           - { name: moiDangKyTieuDe, label: "Tiêu đề ô đăng ký", type: string }
 
   - name: trang-tung-chut-mot

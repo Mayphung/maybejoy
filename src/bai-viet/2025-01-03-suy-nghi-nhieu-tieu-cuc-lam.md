@@ -1,7 +1,9 @@
 ---
 title: 'Suy nghĩ nhiều – Tiêu cực lắm?'
 date: 2025-01-03
-category: thuong-minh
+category: quy-minh
+the:
+  - long-roi
 tamTrang: hoc
 excerpt: 'May là một người suy nghĩ rất rất nhiều. May đã luôn nghĩ rằng suy nghĩ nhiều là dấu hiệu của sự có trách nhiệm, trưởng thành và thông minh.'
 ---
