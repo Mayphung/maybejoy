@@ -1,10 +1,10 @@
 {
   "hienThuToiNay": false,
-  "loiMoDau": "Không ai sinh ra đã biết làm mẹ. Mình thì càng không. Có Lagi rồi, mình mới học lại từ đầu: sao con bướng, sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn. Ở đây là những gì mình đang học, đang thử, thử sai thì thử lại. Giáo viên chủ nhiệm: Lagi.",
+  "loiMoDau": "Không ai sinh ra đã biết làm mẹ, mình cũng vậy. Có Lagi rồi, mình mới bắt đầu học: vì sao con bướng, vì sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn lên. Ở đây là những điều mình đang học và đang thử mỗi ngày cùng Lagi, có cái làm được, có cái phải làm lại.",
   "cachDoc": [
     {
       "ten": "Có khi mẹ mệt",
-      "moTa": "Có hôm con khóc, mẹ cáu. Biết là không nên, mà miệng nói trước khi não kịp họp. Những lúc như vậy, mình làm gì?"
+      "moTa": "Có hôm con khóc, mẹ cáu. Biết là không nên, mà lời đã nói ra trước khi kịp nghĩ. Những lúc như vậy, mình làm gì?"
     },
     {
       "ten": "Chuyện của con, chuyện của mẹ",
@@ -12,7 +12,7 @@
     },
     {
       "ten": "Đọc thôi, chưa cần làm gì cả",
-      "moTa": "Có bài đọc xong muốn thử liền. Có bài cần để đó nghĩ thêm. Có cái hợp với nhà mình, có cái không, và vậy là bình thường."
+      "moTa": "Có bài đọc xong muốn thử liền. Có bài cần để đó nghĩ thêm. Có cái hợp với nhà mình, có cái không, và như vậy cũng bình thường."
     }
   ],
   "tieuDeDanhSach": "Mẹ muốn đọc gì *hôm nay?*",
@@ -20,21 +20,21 @@
     {
       "key": "me-tho",
       "ten": "Mẹ thở đã",
-      "moTa": "Đeo mặt nạ dưỡng khí cho mẹ trước, rồi mới tới con. Mẹ ổn thì con cũng dễ ổn hơn.",
+      "moTa": "Chăm cảm xúc của mẹ trước. Mẹ ổn thì con cũng dễ ổn hơn.",
       "anh": "/assets/images/me-dat-con.jpg",
       "moTaAnh": "Mẹ dắt con đi, nhìn từ phía sau"
     },
     {
       "key": "con-gap-chuyen",
       "ten": "Con đang gặp chuyện gì?",
-      "moTa": "Đằng sau một cơn khóc hay một lần bướng, não và cảm xúc của con đang làm gì. Nói trước: thường không phải con cố tình hỗn.",
+      "moTa": "Hiểu điều đang diễn ra trong não và cảm xúc của con, đằng sau một cơn khóc hay một lần bướng. Nhiều khi con không cố tình hỗn đâu.",
       "anh": "/assets/images/be-om-goc-cay.jpg",
       "moTaAnh": "Đứa trẻ ôm gốc cây"
     },
     {
       "key": "gan-nhau",
       "ten": "Gần nhau hơn",
-      "moTa": "Những cách nhỏ để gần con mỗi ngày: một cái ôm, một lần nghe con kể cho hết chuyện con khủng long.",
+      "moTa": "Những cách nhỏ để gần con mỗi ngày: một cái ôm, một lần ngồi nghe con kể hết câu chuyện về con khủng long.",
       "anh": "/assets/images/me-tap-xe-cho-con.jpg",
       "moTaAnh": "Mẹ giúp con tập xe"
     }
@@ -49,6 +49,6 @@
     "docTiep": "Đọc tiếp",
     "thuToiNayTieuDe": "Một việc nhỏ, *thử tối nay.*",
     "thuToiNayNhan": "thử tối nay",
-    "moiDangKy": "Cùng học với May nha. Không ai bị kiểm tra miệng đâu."
+    "moiDangKy": "Cùng học với May nhé!"
   }
 }

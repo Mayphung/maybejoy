@@ -29,7 +29,7 @@
     "deKhac": "Làm thêm đề khác",
     "anDanh": "May lưu câu trả lời ẩn danh để hiểu bạn đọc hơn. Email thì May chỉ lưu khi bạn tự để lại.",
     "trangDsTieuDe": "Vài bài test nhỏ để hiểu mình hơn",
-    "trangDsMoTa": "Vài bài test nhỏ để hiểu mình hơn trong tình yêu và lúc căng thẳng. Không chấm điểm, không dán nhãn, không ai bị ở lại lớp. Làm xong có kết quả liền.",
+    "trangDsMoTa": "Vài bài test nhỏ để hiểu mình hơn trong tình yêu và lúc căng thẳng. Không chấm điểm, không dán nhãn. Làm xong là có kết quả ngay.",
     "nhanXong": "Chấm xong rồi!",
     "khoaTieuDe": "Kết quả của bạn đã sẵn sàng",
     "dangGui": "May đang gửi…",
@@ -49,7 +49,7 @@
       "tieuDe": "Bạn yêu theo kiểu nào, và vì sao?",
       "moc": "Vì sao mình cứ lo khi người ấy im lặng, hay thấy ngột ngạt khi ai đó đến quá gần?",
       "thoiGian": "4 phút",
-      "moTa": "Trong tình yêu, mỗi người có một **phản xạ cảm xúc riêng**.\nCó người thấy tin nhắn \"đã xem\" mà chưa trả lời là đầu đã viết xong kịch bản chia tay. Có người cần nhiều không gian. Có người vừa muốn gần, vừa sợ bị tổn thương.\nNhững phản ứng này thường liên quan đến **phong cách gắn kết** (attachment style): cách hệ thần kinh của bạn phản ứng với sự gần gũi và những lúc mất kết nối.\nBài test giúp bạn nhận ra kiểu quen thuộc của mình trong tình yêu. Không có đúng hay sai. Bạn cứ chọn **phản ứng giống mình nhất** nha.",
+      "moTa": "Trong tình yêu, mỗi người có một **phản xạ cảm xúc riêng**.\nCó người chỉ cần người ấy \"đã xem\" mà không trả lời là đã nghĩ tới chuyện chia tay. Có người cần nhiều không gian. Có người vừa muốn gần, vừa sợ bị tổn thương.\nNhững phản ứng này thường liên quan đến **phong cách gắn kết** (attachment style): cách hệ thần kinh của bạn phản ứng với sự gần gũi và những lúc mất kết nối.\nBài test giúp bạn nhận ra kiểu quen thuộc của mình trong tình yêu. Không có đúng hay sai. Bạn cứ chọn **phản ứng giống mình nhất** nhé.",
       "nguon": "Dựa trên nghiên cứu về Attachment Theory của John Bowlby (1969), Mary Ainsworth (1978) và nghiên cứu về tình yêu trưởng thành của Hazan & Shaver (1987).",
       "luuY": "Bài này giúp bạn tự soi mình, không phải chẩn đoán tâm lý và không thay thế đánh giá của chuyên gia. Phong cách gắn kết có thể khác nhau theo từng mối quan hệ và thay đổi theo thời gian.",
       "kieu": "chon",
@@ -677,7 +677,7 @@
         ]
       },
       "buocTiep": {
-        "chu": "Nếu bạn hay thấy mình yêu trong lo sợ, sổ tay *Khi Sợ Hãi Điều Khiển Tình Yêu* là bước tiếp theo vừa vặn. May tặng bạn, miễn phí.",
+        "chu": "Nếu bạn hay thấy mình yêu trong lo sợ, mời bạn đọc tiếp sổ tay *Khi Sợ Hãi Điều Khiển Tình Yêu*. May tặng bạn, miễn phí.",
         "nut": "Nhận sổ tay",
         "link": "/#bai-tap"
       },
@@ -1063,7 +1063,7 @@
       "tieuDe": "Bạn thấy được yêu nhất theo cách nào?",
       "moc": "Bạn cần được nghe, được ở bên, hay chỉ cần một cái ôm?",
       "thoiGian": "4 phút",
-      "moTa": "Không có đúng hay sai. Không chấm điểm, không dán nhãn.\nBài test giúp bạn hiểu vì sao mình yêu theo cách đó, vì sao có lúc được yêu rất nhiều mà vẫn thấy thiếu, và điều mình thật sự cần, thay vì trách mình hay người kia “quá đáng”.\nMỗi câu có hai lựa chọn. Bạn chọn câu đúng với mình nhất lúc này, kể cả khi cả hai đều đúng (biết là khó, cố lên). Làm theo cảm giác đầu tiên nha ❤️",
+      "moTa": "Không có đúng hay sai. Không chấm điểm, không dán nhãn.\nBài test giúp bạn hiểu vì sao mình yêu theo cách đó, vì sao có lúc được yêu rất nhiều mà vẫn thấy thiếu, và điều mình thật sự cần, thay vì trách mình hay người kia “quá đáng”.\nMỗi câu có hai lựa chọn. Bạn chọn câu đúng với mình nhất lúc này, kể cả khi thấy cả hai đều đúng. Cứ làm theo cảm giác đầu tiên nhé ❤️",
       "nguon": "Dựa trên khung 5 ngôn ngữ yêu thương của Gary Chapman.",
       "luuY": "Bài này giúp bạn tự soi mình, không phải một phép đo khoa học. Ai cũng cần cả năm ngôn ngữ; chỉ là có một hai thứ làm “bình yêu thương” của mình đầy nhanh nhất.",
       "kieu": "chon",

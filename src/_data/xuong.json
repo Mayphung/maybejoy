@@ -1,5 +1,5 @@
 {
-  "loiMoDau": "Đây là bàn may của May. Có món đã xong, gấp gọn chờ bạn xem thử. Có món sắp lên kệ. Có món còn ghim kim, như cuốn tiểu thuyết. Món nào cũng may tay, từng mũi một.",
+  "loiMoDau": "Những thứ May đã làm xong, và vài thứ còn đang làm dở trên bàn: khoá học, sổ viết, sách thiếu nhi, tiểu thuyết. Món nào cũng làm từng chút một.",
   "ghiLe": "xưởng nhỏ thủ công",
   "banMay": [
     {
@@ -21,7 +21,7 @@
       "trangThai": "mời xem thử",
       "loai": "Khóa học video · 14 bài + workbook",
       "ten": "Cáu xong mới tiếc",
-      "moTa": "Cho những lần quát xong, nhắn tin xong, rồi mới ngồi tiếc. 14 bài ngắn và một workbook để hiểu chuyện gì đang diễn ra bên trong, và có thêm một nhịp dừng trước phản ứng đầu tiên.",
+      "moTa": "Cho những lần lỡ quát, lỡ nhắn rồi mới ngồi tiếc. 14 bài ngắn và một workbook giúp bạn hiểu chuyện gì đang diễn ra bên trong, và có thêm một nhịp dừng trước phản ứng đầu tiên.",
       "gia": "",
       "giaGhiChu": "giá khởi điểm",
       "nutChu": "Xem thử",
@@ -35,7 +35,7 @@
       "trangThai": "sắp lên kệ",
       "loai": "Sổ viết · 5 tuần",
       "ten": "Tâm sự với chính chủ",
-      "moTa": "Cho người nghĩ nhiều mà không biết mình đang nghĩ gì. 5 tuần, mỗi tuần mở một căn phòng trong lòng, ngồi xuống xem trong đó có gì. Có chuyện tưởng quên rồi, viết ra mới thấy nó vẫn ngồi đó, chưa chịu về.",
+      "moTa": "Cho người nghĩ nhiều mà không biết mình đang nghĩ gì. Sổ viết 5 tuần, mỗi tuần mở một căn phòng trong lòng, ngồi xuống xem trong đó có gì. Có chuyện tưởng đã quên, viết ra mới thấy nó vẫn còn đó.",
       "gia": "69k · 96k",
       "giaGhiChu": "mời latte · tặng sách",
       "nutChu": "Báo khi mở",
@@ -50,7 +50,7 @@
       "trangThai": "sắp phát hành · cuối 2026",
       "loai": "Sách tranh · NXB Kim Đồng",
       "ten": "Cappu & Lucia",
-      "moTa": "Ba nỗi sợ quen thuộc của trẻ nhỏ: đi học, bóng tối, hồ bơi. Cappu và Lucia cũng có lúc sợ, lúc chưa dám, rồi tìm cách đi qua theo kiểu của riêng mình.",
+      "moTa": "Ba nỗi sợ quen thuộc của trẻ nhỏ: đi học, bóng tối, hồ bơi. Cappu và Lucia cũng có lúc sợ, lúc chưa dám, rồi tìm cách vượt qua theo kiểu của riêng mình.",
       "nutChu": "Xem sách",
       "nutLink": "/mot-chuyen-thoi-me/#sach",
       "nutPhu": true,
@@ -87,14 +87,14 @@
   ],
   "baoTin": {
     "tieuDe": "Món mới ra lò, *May báo bạn trước.*",
-    "loi": "Tâm sự với chính chủ sắp mở bán, Anne & Ren sắp mở đọc sớm. Để lại email, món nào ra lò là May báo bạn đầu tiên."
+    "loi": "Tâm sự với chính chủ sắp mở bán, Anne & Ren sắp mở đọc sớm. Để lại email, món nào xong là May báo bạn trước nhé."
   },
   "nguoiMay": {
     "anh": "/assets/images/may-quat-do.jpg",
     "moTaAnh": "May cầm quạt đỏ che mặt",
     "chuThich": "thích nhất là trốn đi chơi",
     "tieuDe": "Chào bạn, mình là May 😊",
-    "loi": "Mọi thứ ở xưởng này bắt đầu từ những lần mình loay hoay với chính mình. Có lúc vấp, có lúc vụn vỡ, có lúc đứng giữa nhà không biết làm gì tiếp. Mình học, thử, sai, rồi nhặt nhạnh từng cách nhỏ để hiểu mình hơn, để đi qua những ngày khó dễ hơn một chút.\n\nRồi mình may những điều đó thành thứ dùng được: sách thiếu nhi cùng NXB Kim Đồng, một cuốn tiểu thuyết đang viết dở, vài món nhỏ cho người phụ nữ đang đi qua một đoạn không dễ. Món nào cũng là thứ mình từng cần mà không biết tìm ở đâu.\n\nNếu bạn cũng đang ở giữa một cơn sóng nào đó, ghé xưởng ngồi chơi một chút nha. Cảm ơn bạn đã ghé!"
+    "loi": "Mọi thứ ở đây bắt đầu từ những lần mình loay hoay với chính mình. Có lúc vấp ngã, có lúc vụn vỡ, có lúc chẳng biết phải làm gì tiếp. Mình học, thử, có khi sai, rồi nhặt nhạnh từng cách nhỏ để hiểu mình hơn và đi qua những ngày khó dễ dàng hơn một chút.\n\nNhững gì học được, mình muốn chia sẻ ở đây. Có khi là một cuốn sách thiếu nhi cùng NXB Kim Đồng, một cuốn tiểu thuyết đang viết dở, có khi là một món nhỏ cho những người phụ nữ đang đi qua một đoạn không dễ. Món nào cũng bắt đầu từ một điều mình từng cần mà không biết tìm ở đâu.\n\nNếu bạn cũng đang ở giữa một cơn sóng nào đó, ghé đây ngồi với May một chút nhé. Cảm ơn bạn đã ghé nhà!"
   },
   "chu": {
     "dongNho": "khung cửi",
