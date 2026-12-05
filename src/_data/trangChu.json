@@ -6,7 +6,7 @@
     },
     {
       "nhan": "Lớp",
-      "giaTri": "quậy tung đời cùng một em bé cưng"
+      "giaTri": "quậy tung đời với em bé cưng"
     },
     {
       "nhan": "Trường",
@@ -27,29 +27,29 @@
   "loiChao": "Ba môn mình đang học: thương mình, yêu con, và \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
   "viecDau": {
     "viec": "Dậy sớm.",
-    "ghiChu": "Hôm nay dậy được. Mai tính tiếp."
+    "ghiChu": "Hôm nay dậy được nè!"
   },
   "viecChuyenMuc": [
     {
       "chuyenMuc": "thuong-minh",
-      "viec": "Hỏi mình một câu: hôm nay mình thấy sao?",
-      "ghiChu": "Môn Thương mình: hiểu cảm xúc của mình, nghỉ ngơi mà không thấy có lỗi, thiền cho người khó ngồi yên, và yêu người khác mà không quên mất mình."
+      "viec": "Mình hôm nay có ổn hông?",
+      "ghiChu": "Thương mình: hẹn hò với chính mình, hiểu cảm xúc của mình, cưỡi con sóng tâm trí và tập thiền khi thật khó ngồi yên"
     },
     {
       "chuyenMuc": "tung-chut-mot",
-      "viec": "Nhích thêm một chút, kể cả hôm chẳng muốn.",
-      "ghiChu": "Môn Từng chút một: chuyện lười, chuyện trì hoãn, chuyện muốn bỏ ngang giữa chừng, và cách quay lại mà không tự trách mình. Môn nào cũng cần môn này.",
+      "viec": "Nhích thêm một chút mỗi ngày.",
+      "ghiChu": "Bit by Bit: làm sao đối phó với cơn lười không cưỡng nổi, thói trì hoãn đáng ghét, ý định bỏ ngang giữa chừng",
       "ghiLe": "việc này quan trọng nhất →"
     },
     {
       "chuyenMuc": "me-cung-dang-hoc",
-      "viec": "Ôm con lâu hơn một chút.",
-      "ghiChu": "Môn Yêu con: con đang gặp chuyện gì, mẹ mệt hay mẹ cáu thì làm sao, và những cách nhỏ để hai mẹ con gần nhau hơn."
+      "viec": "Ôm con lâu hơn...",
+      "ghiChu": "Yêu Con: con đang gặp chuyện gì, mẹ mệt hay mẹ cáu thì làm sao, và những cách nhỏ để hai mẹ con gần nhau hơn."
     },
     {
       "chuyenMuc": "mot-chuyen-thoi-me",
       "viec": "Kể cho con một chuyện. (Rồi thêm một chuyện nữa.)",
-      "ghiChu": "Truyện kể trước giờ ngủ, sách Cappu & Lucia, và một ngôi làng có cây biết nói cùng mười con mèo màu lạ."
+      "ghiChu": "Truyện kể trước giờ ngủ, sách Cappu & Lucia, và một ngôi làng có cây biết nói cùng mười chú mèo dễ thương."
     },
     {
       "chuyenMuc": "o-xuong-may",
