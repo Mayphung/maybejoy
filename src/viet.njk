@@ -24,6 +24,18 @@ bodyClass: p-page
     </section>
     {% endif %}
     {% endfor %}
+    {% set cu = collections.posts | byCategory("luu-tru") %}
+    {% if cu.length %}
+    <section class="archive">
+      <h2>{{ site.chu.nhatKyCu or "Nhật ký cũ" }} <span class="sub">· chuyện lặt vặt mỗi ngày</span></h2>
+      {% set lastY = "" %}
+      {% for p in cu %}
+      {% set y = p.date | isoDate | truncate(4, true, "") %}
+      {% if y != lastY %}<div class="year">{{ y }}</div>{% set lastY = y %}{% endif %}
+      <a class="arow" href="{{ p.url }}"><span class="t">{{ p.data.title }}</span><span class="m">{{ p.date | dateDots }} · {{ p.content | readMin }} phút</span></a>
+      {% endfor %}
+    </section>
+    {% endif %}
   </main>
   {% include "foot.njk" %}
 </div>

@@ -10,7 +10,6 @@ navKey: quy-minh
 {% from "macros.njk" import mform with context %}
 {% set m = quyMinh %}
 {% set C = quyMinh.chu %}
-{% set moods = m.nhanNgay | toMap("ma", "ten") %}
 {% set bai = collections.posts | byCategory("quy-minh") %}
 {% set wall = bai | weave(collections.nhatKy, 3) %}
 {% set rots = ["-1.6", "1.2", "-0.6", "2", "-1.1"] %}
@@ -55,7 +54,7 @@ navKey: quy-minh
     {% set t0 = m.the | findBy("key", (d.the or [])[0]) %}
     <div class="cell me-row" data-the="{{ (d.the or []) | join(' ') }}">
       <a class="it page" href="{{ it.url }}" style="transform: rotate({{ r }}deg)">
-        <div class="mood">{% if t0 %}{{ t0.ten }}{% else %}{{ moods[d.tamTrang or 'nhich'] }}{% endif %}</div>
+        {% if t0 %}<div class="mood">{{ t0.ten }}</div>{% endif %}
         <div style="font-size: 13px; line-height: 32px; color: #6E2A34">{{ it.date | dateDots }} · {{ it.content | readMin }} phút đọc</div>
         <h3 class="serif" style="font-size: 24px; line-height: 32px; margin: 0 0 10px; color: #6E2A34; font-weight: 600">{{ d.title }}</h3>
         {% if d.excerpt %}<p style="margin: 0 0 12px; font-size: 16px; line-height: 32px">{{ d.excerpt }}</p>{% endif %}
@@ -67,13 +66,12 @@ navKey: quy-minh
       <figure class="it pol" style="transform: rotate({{ r }}deg)">
         <div class="tape"></div>
         <img src="{{ d.anh }}" alt="{{ d.moTaAnh }}" loading="lazy" style="height: {{ heights[loop.index0 % 5] }}px">
-        <figcaption><span class="hand" style="font-size: 21px">{{ d.chu }}</span><span class="mood">{{ moods[d.tamTrang] }}</span></figcaption>
+        <figcaption><span class="hand" style="font-size: 21px">{{ d.chu }}</span></figcaption>
       </figure>
     </div>
     {% elif d.kieu == "cau" %}
     <div class="cell me-row" data-the="nhat-ky">
       <blockquote class="it quote" style="transform: rotate({{ r }}deg)">
-        <div class="mood" style="color: #F0B892; border-color: #F0B892">{{ moods[d.tamTrang] }}</div>
         <p class="serif" style="font-style: italic; font-size: 27px; line-height: 38px; margin: 0">“{{ d.chu }}”</p>
       </blockquote>
     </div>
@@ -81,7 +79,6 @@ navKey: quy-minh
     <div class="cell me-row" data-the="nhat-ky">
       <div class="it note{% if loop.index % 2 == 0 %} pink{% endif %}" style="transform: rotate({{ r }}deg)">
         <span class="pin"></span>
-        <div class="mood">{{ moods[d.tamTrang] }}</div>
         <p class="hand" style="font-size: 27px; line-height: 34px; margin: 0">{{ d.chu }}</p>
       </div>
     </div>

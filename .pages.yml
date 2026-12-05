@@ -64,9 +64,10 @@ content:
         options:
           values:
             - { value: quy-minh, label: Quý mình }
+            - { value: luu-tru, label: "Nhật ký cũ (chỉ hiện ở Tất cả bài viết)" }
             - { value: me-cung-dang-hoc, label: Yêu con }
       - name: tamTrang
-        label: "Nhãn ngày (cho bài Quý mình chưa có thẻ)"
+        label: "Nhãn ngày (không còn hiện trên web, có thể bỏ trống)"
         type: select
         options:
           values:
@@ -206,13 +207,6 @@ content:
           - { name: moTa, label: Mô tả ngắn, type: text }
           - { name: anh, label: Ảnh (không bắt buộc), type: image }
           - { name: moTaAnh, label: Tả ảnh trong một câu, type: string }
-      - name: nhanNgay
-        label: "Nhãn ngày trên tường (cho trang ngắn và bài chưa có thẻ; đừng đổi ô Mã)"
-        type: object
-        list: true
-        fields:
-          - { name: ma, label: "Mã (đừng đổi)", type: string }
-          - { name: ten, label: Tên nhãn, type: string }
       - { name: moiDangKy, label: Lời mời đăng ký email cuối trang, type: text }
       - name: chu
         label: "Các chữ nhỏ khác trên trang"

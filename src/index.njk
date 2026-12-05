@@ -118,7 +118,7 @@ bodyClass: p-home
       <h2 class="script sec-h" id="moi-h"><span class="ul">{{ C.baiMoiNhat }}</span></h2>
       <ul class="moi">
         {% for it in moi %}
-        {% set c = site.nav | navItem(it.data.category or "quy-minh") %}
+        {% set c = site.nav | navItem(it.data.category or "quy-minh") %}{% if not c %}{% set c = site.nav | navItem("quy-minh") %}{% endif %}
         <li>
           <a href="{{ it.url if it.data.title else c.url }}">
             <span class="moi-t">{{ it.data.title or it.data.chu }}</span>
