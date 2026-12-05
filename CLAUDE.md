@@ -20,6 +20,7 @@ Web của May (Phương Phùng): viết lách, làm mẹ, truyện cho trẻ, kh
 - giá, mã sản phẩm, dữ liệu bài test, người chọn toàn kiểu X phải ra X;
 - nội dung chính sách đổi mà chưa nâng phiên bản;
 - thứ trông giống khoá bí mật trong repo;
+- `.pages.yml` phải đọc được, mọi ô trong các file chữ JSON phải có chỗ trong trình soạn thảo, và mỗi mục phải trỏ tới file có thật (sửa `.pages.yml` bằng tay thì chạy `npm run kiem-tra` trước khi đẩy);
 - trên trang đã dựng: chữ tạm, may.lat, workers.dev, undefined/NaN, lời ký cũ, trang thiếu tiêu đề hay mô tả, giá khoá học lệch;
 - ảnh trong `/assets/images/`: file phải có thật, nặng tối đa 500 KB (`ANH_TOI_DA_KB`), và có câu tả ảnh (alt). Ảnh giữa bài viết dạng `![câu tả](/assets/images/...)`.
 

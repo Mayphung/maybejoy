@@ -13,7 +13,7 @@ content:
     path: src/nhat-ky
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
-      fields: [chu, kieu, tamTrang, date]
+      fields: [chu, kieu, date]
       primary: chu
       sort: [date]
       default: { sort: date, order: desc }
@@ -29,9 +29,8 @@ content:
             - { value: anh, label: "Ảnh polaroid + một dòng" }
             - { value: cau, label: "Câu tâm đắc (nền đỏ đô)" }
       - name: tamTrang
-        label: Ngày hôm nay…
+        label: "Nhãn ngày (không còn hiện trên web, có thể bỏ trống)"
         type: select
-        required: true
         options:
           values:
             - { value: nhich, label: Nhích được }
@@ -123,7 +122,7 @@ content:
           - { name: viec, label: Việc, type: string }
           - { name: ghiChu, label: Dòng nhỏ bên dưới, type: string }
       - name: viecChuyenMuc
-        label: Năm việc dẫn vào năm chuyên mục
+        label: "Các việc dẫn vào từng mục (Quý mình, Yêu con, Một chuyện thôi mẹ!, Ở xưởng May)"
         type: object
         list: true
         fields:
@@ -133,7 +132,7 @@ content:
             options:
               values:
                 - { value: quy-minh, label: Quý mình }
-                    - { value: me-cung-dang-hoc, label: Yêu con }
+                - { value: me-cung-dang-hoc, label: Yêu con }
                 - { value: mot-chuyen-thoi-me, label: Một chuyện thôi mẹ! }
                 - { value: o-xuong-may, label: Ở xưởng May }
           - { name: viec, label: Việc, type: string }
@@ -196,7 +195,7 @@ content:
     fields:
       - { name: loiMoDau, label: Lời mở đầu, type: text }
       - { name: ghiLe, label: Câu viết tay dưới lời mở đầu, type: string }
-      - { name: tieuDeDanhSach, label: "Tiêu đề trên bốn thẻ (*chữ nghiêng* giữa hai dấu sao)", type: string }
+      - { name: tieuDeDanhSach, label: "Tiêu đề trên năm thẻ (*chữ nghiêng* giữa hai dấu sao)", type: string }
       - name: the
         label: "Năm thẻ (sửa tên, mô tả thoải mái; đừng đổi ô Mã)"
         type: object
@@ -458,6 +457,7 @@ content:
           - { name: oEmail, label: "Nhãn ô email cuối bài", type: string }
           - { name: nutGui, label: "Nút gửi cuối bài", type: string }
           - { name: trangTatCaBai, label: "Tiêu đề trang tất cả bài viết", type: string }
+          - { name: nhatKyCu, label: "Tên nhóm Nhật ký cũ ở trang tất cả bài viết", type: string }
           - { name: loi404TieuDe, label: "Trang 404: tiêu đề", type: string }
           - { name: loi404GhiTay, label: "Trang 404: dòng viết tay", type: string }
           - { name: loi404Nut, label: "Trang 404: nút", type: string }

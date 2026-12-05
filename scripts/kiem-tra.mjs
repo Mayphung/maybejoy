@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import yaml from "js-yaml";
 
 const GOC = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const doc = (p) => fs.readFileSync(path.join(GOC, p), "utf8");
@@ -30,6 +31,25 @@ export function kiemTraNguon() {
   const xuong = json("src/_data/xuong.json");
   const kiemTra = json("src/_data/kiemTra.json");
   const phapLy = json("src/_data/phapLy.json");
+
+  // Trình soạn thảo Pages CMS: .pages.yml phải đọc được, mỗi ô trong các file chữ phải có chỗ trong trình soạn thảo
+  let cfg = null;
+  try { cfg = yaml.load(doc(".pages.yml")); } catch (e) { loi.push(`Pages CMS: file .pages.yml bị lỗi cú pháp, trình soạn thảo sẽ không mở được (${String(e.message).split("\n")[0]}).`); }
+  if (cfg) {
+    const soSanh = (fields, data, duong) => {
+      if (!data || typeof data !== "object" || Array.isArray(data)) return;
+      const ten = new Map((fields || []).map((f) => [f.name, f]));
+      for (const [k, v] of Object.entries(data)) {
+        const f = ten.get(k);
+        if (!f) { loi.push(`Pages CMS: ô "${duong}.${k}" có trong file chữ nhưng không có trong .pages.yml, May sửa trang đó là ô này có thể mất.`); continue; }
+        if (f.type === "object" && f.fields) (Array.isArray(v) ? v : [v]).forEach((it, i) => soSanh(f.fields, it, `${duong}.${k}${Array.isArray(v) ? "[" + i + "]" : ""}`));
+      }
+    };
+    for (const e of cfg.content || []) {
+      if (e.type === "file" && e.format === "json" && fs.existsSync(path.join(GOC, e.path))) soSanh(e.fields, json(e.path), e.path);
+      if (e.type === "file" && e.path && !fs.existsSync(path.join(GOC, e.path))) loi.push(`Pages CMS: mục "${e.label}" trỏ tới file ${e.path} không còn tồn tại.`);
+    }
+  }
 
   // Giá: chỉ một chỗ, phải là số
   for (const sp of banHang.sanPham || []) {
