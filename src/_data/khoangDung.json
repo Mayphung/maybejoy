@@ -1,7 +1,7 @@
 {
   "ten": "Cáu xong mới tiếc",
   "phuDe": "Khoảng Dừng · 14 bài học dừng một nhịp, để lần sau đỡ tiếc hơn",
-  "moTaNgan": "Khóa học giúp bạn hiểu cảm xúc của mình và chọn cách phản ứng, thay vì bị nó cuốn đi.",
+  "moTaNgan": "Khoá học cho người hay cáu xong mới tiếc: hiểu chuyện gì đang diễn ra bên trong, và tập dừng một nhịp trước khi phản ứng.",
   "dongMeta": [
     "14 bài video, mỗi bài dưới 10 phút",
     "Workbook thực hành",
@@ -11,9 +11,9 @@
   "anhDauMoTa": "Một người bước chậm vào con đường đầy sương",
   "anhDauGhiTay": "giữa chuyện xảy ra và điều mình làm, có một khoảng dừng.",
   "ghiChuMua": "Link vào học được gửi qua email sau khi thanh toán. Hoàn tiền 100% trong 7 ngày nếu bạn thấy không hợp, vì bất kỳ lý do gì.",
-  "moDau": "Bạn biết mình muốn phản ứng khác đi. Nhưng đến lúc chuyện xảy ra, *mọi thứ lại như cũ*.",
-  "moDauThem": "Một lời nhận xét khiến bạn nghĩ cả ngày. Một lần nổi nóng khiến bạn tự trách mãi. Một việc muốn làm nhưng cứ trì hoãn, rồi lại thấy mình chẳng ra sao.",
-  "gioiThieu": "**Cáu xong mới tiếc** là 14 bài học ngắn và một workbook thực hành, giúp bạn hiểu điều gì đang diễn ra bên trong, và có thêm một lựa chọn trước khi làm theo phản ứng đầu tiên.",
+  "moDau": "Lúc chuyện xảy ra thì nhanh như chớp. Lúc tiếc thì *kéo dài cả buổi tối*.",
+  "moDauThem": "Bạn biết mình muốn phản ứng khác đi. Bạn còn tập sẵn trong đầu câu sẽ nói. Rồi chuyện xảy ra, và mọi thứ lại y như cũ.",
+  "gioiThieu": "**Cáu xong mới tiếc** là 14 bài học ngắn và một workbook thực hành, giúp bạn hiểu điều gì đang diễn ra bên trong, và có thêm một lựa chọn trước khi làm theo phản ứng đầu tiên. Mục tiêu nhỏ thôi: lần sau đỡ tiếc hơn một chút.",
   "ngheQuen": [
     {
       "nhan": "8:42 sáng",
@@ -25,15 +25,15 @@
     },
     {
       "nhan": "40 phút sau",
-      "chu": "Bạn mở máy để làm việc quan trọng. Bốn mươi phút sau vẫn đang lướt điện thoại. Rồi ghét mình vì điều đó."
+      "chu": "Bạn mở máy để làm việc quan trọng. Bốn mươi phút sau, bạn đã thuộc công thức bánh chuối của ba người lạ. Rồi ghét mình vì điều đó."
     },
     {
       "nhan": "tối hôm đó",
       "chu": "Bạn nổi nóng với người mình thương, rồi nằm đó tự hỏi: *sao mình lại như vậy nữa rồi?*"
     },
     {
-      "nhan": "lúc nào cũng vậy",
-      "chu": "Bạn biết mình cần thay đổi. Chỉ là không biết bắt đầu từ đâu."
+      "nhan": "trong mục Đã lưu",
+      "chu": "Bạn đã lưu cả chục bài \"cách kiểm soát cảm xúc\". Chưa mở lại bài nào. Vì không biết bắt đầu từ đâu."
     },
     {
       "nhan": "giờ cơm tối",
@@ -42,14 +42,14 @@
   ],
   "khongPhaiLoiBan": "Nếu bạn gật đầu với vài dòng trên, mình muốn nói với bạn một điều: *đó không phải vì bạn yếu đuối hay thiếu ý chí.*",
   "khongPhaiLoiBanThem": [
-    "Phản ứng của bạn là một tín hiệu đáng để lắng nghe. Có thể nó đang chạm vào một nhu cầu, một nỗi lo, hay một trải nghiệm cũ. Còn cứ tự trách “sao mình không bình tĩnh hơn” thì có lẽ cũng chẳng giúp được bao nhiêu.",
+    "Phản ứng của bạn là một tín hiệu đáng để lắng nghe. Có thể nó đang chạm vào một nhu cầu, một nỗi lo, hay một chuyện cũ. Còn tự mắng mình \"sao không bình tĩnh hơn\" thì, nói thật, mình chưa thấy ai bình tĩnh hơn nhờ bị mắng.",
     "Điều bạn cần là hiểu chuyện gì đang diễn ra bên trong, rồi có thêm vài cách để không phải lúc nào cũng làm theo phản ứng đầu tiên."
   ],
-  "mangTheo": "Mình không muốn hứa quá nhiều. Cảm xúc không phải công tắc để bật tắt, nên mình sẽ không hứa bạn hết buồn, giận hay lo. Điều mình muốn mang đến thật hơn: *một khoảng dừng để bạn có thêm lựa chọn.*",
+  "mangTheo": "Mình không hứa nhiều đâu. Cảm xúc đâu phải công tắc đèn, nên mình sẽ không hứa bạn hết buồn, hết giận, hết lo. Điều mình mang tới thật hơn: *một khoảng dừng, để bạn có thêm lựa chọn.*",
   "mangTheoDs": [
     {
-      "ten": "Trigger Map (những thứ kích thích cảm xúc) của riêng bạn",
-      "moTa": "Biết chuyện gì hay làm mình bật lên, và mình thường phản ứng ra sao."
+      "ten": "Trigger Map: bản đồ \"nút bấm\" của riêng bạn",
+      "moTa": "Biết chuyện gì hay làm mình bật lên, và mình thường phản ứng ra sao. Biết nút ở đâu thì đỡ bị bấm trúng."
     },
     {
       "ten": "Nhịp 5 bước",
@@ -61,11 +61,11 @@
     },
     {
       "ten": "Bộ công cụ của riêng bạn",
-      "moTa": "Những thực hành, những công cụ bạn thấy hợp và muốn giữ lại"
+      "moTa": "Những thực hành, những công cụ bạn thấy hợp và muốn giữ lại."
     },
     {
       "ten": "Kế hoạch dịu lại 7 ngày",
-      "moTa": "Để bạn tiếp tục nhẹ nhàng ôm ấp bản thân sau khi học xong."
+      "moTa": "Bảy ngày sau khi học xong, mỗi ngày một việc nhỏ, để những gì vừa tập không bị cất lên kệ."
     }
   ],
   "nhip": [
@@ -75,7 +75,7 @@
     },
     {
       "ten": "Thở",
-      "moTa": "Vài vòng thở để cơ thể bớt dịu lại."
+      "moTa": "Vài hơi thở để cơ thể dịu xuống."
     },
     {
       "ten": "Nhận ra",
@@ -113,7 +113,7 @@
         },
         {
           "so": "EP02",
-          "ten": "Chuyện gì thường làm mình bị kích thích?",
+          "ten": "Chuyện gì thường làm mình bật lên?",
           "moTa": "Nhận diện yếu tố kích thích (trigger)."
         }
       ]
@@ -198,14 +198,14 @@
       ]
     }
   ],
-  "workbook": "Xem xong rồi để đó thì chẳng đổi được gì. Vì vậy mỗi bài đều có một trang để bạn ghi lại điều mình nhận ra, kèm một dòng *“điều mình muốn nhớ nhất”*.",
+  "workbook": "Xem xong rồi để đó thì cũng giống mua máy chạy bộ về phơi đồ. Nên mỗi bài đều có một trang để bạn ghi lại điều mình nhận ra, kèm một dòng *“điều mình muốn nhớ nhất”*.",
   "workbookDs": [
     "Trigger Map: bản đồ những điều khiến cảm xúc của bạn bật lên",
     "Reframing: một tình huống, nhiều cách nhìn",
     "Coffee with my emotion: cuộc hẹn 10 phút với cảm xúc của bạn",
     "Bộ công cụ của mình: chọn vài thực hành thật sự hợp để giữ lại",
     "Kế hoạch dịu dàng 7 ngày",
-    "Một lá thư gửi chính mình khi đi hết hành trình"
+    "Một lá thư gửi chính mình sau bài cuối"
   ],
   "workbookGhiTay": "bạn không cần viết hay, không cần làm hết. câu nào chưa sẵn sàng thì cứ bỏ qua, khi nào muốn thì quay lại.",
   "anhWorkbook": "/assets/images/tay-viet-so.jpg",
@@ -217,9 +217,9 @@
   "anhMay2MoTa": "May đội mũ bảo hộ, dang tay cười lớn khi nhảy từ trên cao xuống",
   "anhMay2GhiTay": "cô bé nhút nhát ngày xưa, giờ dám nhảy.",
   "veMay": [
-    "Có một thời gian rất dài, mình bị cuốn vào những cơn sóng cảm xúc mà chính mình cũng không hiểu. Đó là một khoảng thời gian rất khó khăn.",
+    "Có một thời gian rất dài, mình bị cuốn vào những cơn sóng cảm xúc mà chính mình cũng không hiểu. Đó là một giai đoạn rất khó khăn.",
     "Mình đi khám, đi trị liệu, và thử rất nhiều cách để thoát ra. Có cách giúp, có cách không. Khóa học này là những gì giúp được, mình gom lại thành từng bước rõ ràng, đơn giản.",
-    "Mình từng là một cô bé thỏ con rất nhút nhát, lúc nào cũng lo sợ. Giờ mình đã vươn mình thành cáo rồi, tự tin hơn nhiều, đi khắp nơi và ngày ngày bền bỉ trên con đường thực hiện ước mơ của mình. Cảm xúc khó chịu vẫn đến đôi khi, và mình đã biết cách ở bên chúng, lắng nghe chúng và điều chỉnh bản thân."
+    "Ngày xưa mình là một cô thỏ con rất nhút nhát, lúc nào cũng lo. Giờ thỏ đã lớn thành cáo: tự tin hơn, đi nhiều nơi hơn, và vẫn bền bỉ theo ước mơ của mình, từng chút một. Cảm xúc khó chịu thỉnh thoảng vẫn ghé. Khác là giờ mình biết mời nó ngồi xuống, nghe nó nói, rồi tự chọn mình làm gì tiếp."
   ],
   "veMayChungChi": [
     "Master Practitioner NLP",
@@ -232,7 +232,7 @@
   "hop": [
     "Bạn hay nghĩ nhiều, khó ngắt dòng suy nghĩ.",
     "Bạn hay tự trách, tự phê phán, thấy mình chưa đủ tốt.",
-    "Bạn phản ứng xong mới thấy hối hận.",
+    "Bạn hay cáu xong mới tiếc. (Tên khoá học lấy từ đây đó.)",
     "Bạn muốn hiểu những vòng lặp của mình và có thêm cách để thực hành.",
     "Bạn là cha mẹ, thương con rất nhiều nhưng đôi khi không giữ được bình tĩnh trước con."
   ],
@@ -264,11 +264,11 @@
     },
     {
       "hoi": "Mình học xong có hết buồn, hết lo không?",
-      "dap": "Mình không hứa vậy. Điều bạn có là thêm một khoảng dừng và vài công cụ để chọn cách phản ứng. Và chắc chắn bạn sẽ vui hơn sau đó vì đã có thể tự chủ bản thân và ra quyết định tốt nhất cho mình."
+      "dap": "Mình không hứa vậy, và bạn cũng nên dè chừng ai hứa vậy. Điều bạn có là thêm một khoảng dừng và vài công cụ để chọn cách phản ứng. Buồn, lo vẫn sẽ ghé, nhưng bạn có thêm cách để ở bên chúng."
     },
     {
       "hoi": "Mình là mẹ, khóa này có dạy cách dạy con không?",
-      "dap": "Không. Đây là khóa về cảm xúc của chính bạn. Khi bạn hiểu mình hơn và có thêm một khoảng dừng, bạn sẽ có thêm lựa chọn trong những lúc ở bên con, không để cơn cảm xúc nhất thời cuốn bản thân đi và hối hận vì đã lỡ tổn thương con lúc mình giận dữ. Khoá học này cũng sẽ giúp bạn hiểu hơn cách cảm xúc vận hành và hiểu cho con hơn, có những công cụ để hướng dẫn con khi con bị kích thích."
+      "dap": "Không. Đây là khoá về cảm xúc của chính bạn. Nhưng khi bạn hiểu mình hơn và có thêm một nhịp dừng, những lúc ở bên con cũng có thêm lựa chọn, bớt những lần cơn giận chạy trước rồi mình ngồi tiếc sau. Hiểu cảm xúc vận hành ra sao cũng giúp bạn hiểu con hơn, và có thêm cách đỡ con khi con đang bùng lên."
     },
     {
       "hoi": "Khóa học có thay thế trị liệu tâm lý không?",
@@ -282,7 +282,7 @@
   "ket": [
     "Bạn không cần trở thành người không còn buồn, giận, sợ hay lo.",
     "Có lẽ điều mình đang học, và muốn học cùng bạn, là cách ở bên chính mình khi những cảm xúc ấy đến: thêm một chút tò mò, một chút khoảng thở, và một chút dịu dàng.",
-    "Bạn không cần chờ đến một ngày mình hoàn hảo hơn mới bắt đầu. Hôm nay, chỉ cần hiểu thêm một chút về điều đang diễn ra bên trong."
+    "Bạn không cần đợi tới ngày mình hoàn hảo mới bắt đầu (ngày đó hơi khó hẹn). Hôm nay, chỉ cần hiểu thêm một chút về điều đang diễn ra bên trong."
   ],
   "chu": {
     "nutMua": "Vào học {ten} — {gia}",

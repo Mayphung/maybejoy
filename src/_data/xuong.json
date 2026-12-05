@@ -1,5 +1,5 @@
 {
-  "loiMoDau": "Những thứ May đã làm xong, và vài thứ còn nằm trên bàn: khóa học, sổ viết, sách thiếu nhi, tiểu thuyết. Món nào cũng làm từng chút một.",
+  "loiMoDau": "Đây là bàn may của May. Có món đã xong, gấp gọn chờ bạn xem thử. Có món sắp lên kệ. Có món còn ghim kim, như cuốn tiểu thuyết. Món nào cũng may tay, từng mũi một.",
   "ghiLe": "xưởng nhỏ thủ công",
   "banMay": [
     {
@@ -21,7 +21,7 @@
       "trangThai": "mời xem thử",
       "loai": "Khóa học video · 14 bài + workbook",
       "ten": "Cáu xong mới tiếc",
-      "moTa": "Biết mình muốn phản ứng khác đi, mà đến lúc chuyện xảy ra mọi thứ lại như cũ. 14 bài ngắn và một workbook để hiểu điều đang diễn ra bên trong, và có thêm một lựa chọn trước phản ứng đầu tiên.",
+      "moTa": "Cho những lần quát xong, nhắn tin xong, rồi mới ngồi tiếc. 14 bài ngắn và một workbook để hiểu chuyện gì đang diễn ra bên trong, và có thêm một nhịp dừng trước phản ứng đầu tiên.",
       "gia": "",
       "giaGhiChu": "giá khởi điểm",
       "nutChu": "Xem thử",
@@ -35,7 +35,7 @@
       "trangThai": "sắp lên kệ",
       "loai": "Sổ viết · 5 tuần",
       "ten": "Tâm sự với chính chủ",
-      "moTa": "Cho người nghĩ nhiều mà không biết mình nghĩ gì. Sổ viết 5 tuần, mỗi tuần mở một căn phòng trong lòng, ngồi xuống xem trong đó có gì. Có chuyện tưởng đã quên, viết ra mới thấy vẫn còn đó.",
+      "moTa": "Cho người nghĩ nhiều mà không biết mình đang nghĩ gì. 5 tuần, mỗi tuần mở một căn phòng trong lòng, ngồi xuống xem trong đó có gì. Có chuyện tưởng quên rồi, viết ra mới thấy nó vẫn ngồi đó, chưa chịu về.",
       "gia": "69k · 96k",
       "giaGhiChu": "mời latte · tặng sách",
       "nutChu": "Báo khi mở",
@@ -50,7 +50,7 @@
       "trangThai": "sắp phát hành · cuối 2026",
       "loai": "Sách tranh · NXB Kim Đồng",
       "ten": "Cappu & Lucia",
-      "moTa": "Ba nỗi sợ thường gặp ở trẻ nhỏ: đi học, bóng tối, hồ bơi. Cappu và Lucia cũng có lúc sợ, lúc chưa dám — rồi tìm cách đi qua theo cách của mình.",
+      "moTa": "Ba nỗi sợ quen thuộc của trẻ nhỏ: đi học, bóng tối, hồ bơi. Cappu và Lucia cũng có lúc sợ, lúc chưa dám, rồi tìm cách đi qua theo kiểu của riêng mình.",
       "nutChu": "Xem sách",
       "nutLink": "/mot-chuyen-thoi-me/#sach",
       "nutPhu": true,
@@ -87,14 +87,14 @@
   ],
   "baoTin": {
     "tieuDe": "Món mới ra lò, *May báo bạn trước.*",
-    "loi": "Tâm sự với chính chủ sắp mở bán, Anne & Ren sắp mở đọc sớm. Để lại email, có tin là May báo."
+    "loi": "Tâm sự với chính chủ sắp mở bán, Anne & Ren sắp mở đọc sớm. Để lại email, món nào ra lò là May báo bạn đầu tiên."
   },
   "nguoiMay": {
     "anh": "/assets/images/may-quat-do.jpg",
     "moTaAnh": "May cầm quạt đỏ che mặt",
-    "chuThich": "thích nhất là trốn đi chơi ",
+    "chuThich": "thích nhất là trốn đi chơi",
     "tieuDe": "Chào bạn, mình là May 😊",
-    "loi": "Bắt đầu từ những lần mình loay hoay với chính mình, có lúc vấp ngã, có lúc vụn vỡ, có lúc chẳng biết phải làm gì tiếp theo, May học, thử rồi sai, nhặt nhạnh cách để hiểu mình hơn, đi qua những ngày khó khăn dễ hơn một chút. Và mình muốn chia sẻ những điều ấy ở đây. Có khi là một cuốn sách thiếu nhi cùng NXB Kim Đồng, một cuốn tiểu thuyết mình đang viết, có khi là một món nhỏ dành cho những người phụ nữ đang đi qua một đoạn không dễ dàng. Mỗi thứ đều bắt đầu từ một chuyện mình từng gặp, một điều mình từng cần mà không biết tìm ở đâu.\n\nNhà May có những câu chuyện, góc nhìn và công cụ mình đã thử, vẫn đang thử, để tụi mình hiểu mình hơn, thương mình hơn và có thêm chút can đảm đi tiếp. Nếu bạn cũng đang ở giữa một cơn sóng nào đó, ghé May nhé. Mình cùng ngồi xuống một chút nhé! Cảm ơn bạn đã ghé nhà. \nÔm ôm ❤️"
+    "loi": "Mọi thứ ở xưởng này bắt đầu từ những lần mình loay hoay với chính mình. Có lúc vấp, có lúc vụn vỡ, có lúc đứng giữa nhà không biết làm gì tiếp. Mình học, thử, sai, rồi nhặt nhạnh từng cách nhỏ để hiểu mình hơn, để đi qua những ngày khó dễ hơn một chút.\n\nRồi mình may những điều đó thành thứ dùng được: sách thiếu nhi cùng NXB Kim Đồng, một cuốn tiểu thuyết đang viết dở, vài món nhỏ cho người phụ nữ đang đi qua một đoạn không dễ. Món nào cũng là thứ mình từng cần mà không biết tìm ở đâu.\n\nNếu bạn cũng đang ở giữa một cơn sóng nào đó, ghé xưởng ngồi chơi một chút nha. Cảm ơn bạn đã ghé!"
   },
   "chu": {
     "dongNho": "khung cửi",
