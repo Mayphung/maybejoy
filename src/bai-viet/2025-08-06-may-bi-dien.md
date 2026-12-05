@@ -1,7 +1,7 @@
 ---
 title: '“mày bị điên!”'
 date: 2025-08-06
-category: tung-chut-mot
+category: quy-minh
 tamTrang: vui
 excerpt: 'Bạn thốt lên như thế! Và mình đồng ý. Mình điên chắc luôn! Vì mình đang không sống theo cái “bình thường” mà bạn đang sống chút nào.'
 ---

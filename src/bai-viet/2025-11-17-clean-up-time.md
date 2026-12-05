@@ -1,7 +1,9 @@
 ---
 title: 'Clean up time!'
 date: 2025-11-17
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'Có lẽ gần cuối năm và cơ thể tự biết nhịp điệu của chính nó, hay vũ trụ đã hết chịu nổi sự hỗn độn gần đây, nên cái voice: “Clean up your mess!” cứ gào lên váng cả óc…'
 ---

@@ -1,7 +1,9 @@
 ---
 title: 'Thật là chill'
 date: 2026-02-28
-category: tung-chut-mot
+category: quy-minh
+the:
+  - cung-than
 tamTrang: met
 excerpt: 'Đợt phát hiện bệnh, mình biết chắc cơ thể stress. Nghĩ mãi không ra sao lại thế nhỉ!'
 ---

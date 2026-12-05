@@ -1,5 +1,5 @@
 {
-  "loiMoDau": "Môn này mình học mải miết, vẫn chưa hết bài. Ở đây có những bài viết về cảm xúc, như vì sao mình buồn, vì sao mình cáu. Cũng có bài về chuyện chăm cơ thể và nghỉ ngơi mà không thấy có lỗi, về việc tin rằng mình đáng được sống tốt, và về thiền cho người khó ngồi yên.",
+  "loiMoDau": "Môn này mình học mải miết, vẫn chưa hết bài. Ở đây có những bài viết về cảm xúc, như vì sao mình buồn, vì sao mình cáu. Cũng có bài về chuyện chăm cơ thể và nghỉ ngơi mà không thấy có lỗi, về việc tin rằng mình đáng được sống tốt, và về thiền cho người khó ngồi yên. Và cả chuyện lười, chuyện trì hoãn, chuyện muốn bỏ ngang: ở đây mình không cố trở thành một người thật kỷ luật, mình chỉ tập quay lại.",
   "ghiLe": "chậm mà chắc",
   "tieuDeDanhSach": "Hôm nay bạn cần *gì?*",
   "the": [
@@ -19,6 +19,11 @@
       "moTa": "Tập tin mình, tập đặt ranh giới, và dám muốn một cuộc sống tốt hơn. Bạn đáng được đối xử tử tế, và người đầu tiên nên làm vậy là chính bạn."
     },
     {
+      "key": "nhich-xiu",
+      "ten": "Nhích thêm xíu",
+      "moTa": "Cho những hôm lười, ngại, muốn bỏ ngang giữa chừng. Không cần kỷ luật thép, chỉ cần quay lại, nhích thêm một chút."
+    },
+    {
       "key": "ngoi-yen",
       "ten": "Tập ngồi yên",
       "moTa": "Nhật ký thiền của một người thấy ngồi yên khó ghê. Ở đây có những kiểu thiền May đã thử, và cả những hôm vừa ngồi xuống đã muốn đứng dậy."
@@ -29,8 +34,33 @@
     "dongNho": "học cách tử tế với chính mình",
     "tieuDe": "Quý *mình*",
     "toanBo": "Toàn bộ",
-    "docTiep": "Đọc tiếp",
+    "docTiep": "Lật tiếp vài trang",
     "baiDauTien": "bài đầu tiên May đang viết",
-    "moiDangKyTieuDe": "Học cùng May nhé?"
-  }
+    "moiDangKyTieuDe": "Học cùng May nhé?",
+    "tuongTieuDe": "Trang vở *mới nhất*",
+    "nutDangKy": "Học cùng",
+    "docBai": "Đọc bài"
+  },
+  "nhanNgay": [
+    {
+      "ma": "nhich",
+      "ten": "Nhích được"
+    },
+    {
+      "ma": "bo",
+      "ten": "Muốn bỏ"
+    },
+    {
+      "ma": "met",
+      "ten": "Mệt"
+    },
+    {
+      "ma": "vui",
+      "ten": "Vui ghê"
+    },
+    {
+      "ma": "hoc",
+      "ten": "Học một chút"
+    }
+  ]
 }

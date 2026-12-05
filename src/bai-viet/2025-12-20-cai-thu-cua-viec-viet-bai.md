@@ -1,7 +1,9 @@
 ---
 title: 'cái thú của việc viết bài'
 date: 2025-12-20
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: vui
 excerpt: 'là thực sự mình chẳng biết nó dẫn mình đi đâu ;)))). Mình phát hiện ra, nếu mình có khung trước, kiểu như dàn ý trước, viết theo yêu cầu, ý tứ chỉnh chu, mình viết chán…'
 ---

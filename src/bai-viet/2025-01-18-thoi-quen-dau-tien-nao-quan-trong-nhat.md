@@ -1,7 +1,9 @@
 ---
 title: 'Thói quen đầu tiên nào quan trọng nhất?'
 date: 2025-01-18
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: hoc
 excerpt: 'Tham Thì Thâm Nếu đã đọc những bài viết khác ở đây, chắc bạn cũng đã biết mình là người nghĩ nhiều, cầu toàn và hay…tham.'
 ---

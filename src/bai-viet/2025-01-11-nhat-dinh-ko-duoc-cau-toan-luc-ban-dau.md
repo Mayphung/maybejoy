@@ -1,7 +1,9 @@
 ---
 title: 'nhất định ko được cầu toàn lúc ban đầu!'
 date: 2025-01-11
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: hoc
 excerpt: 'khi định làm bất cứ chuyện gì, nhất là muốn tạo một thói quen mới, mình ko thể tin nổi một đứa (dù ẩu) theo chủ nghĩa cầu toàn như mình lại viết ra những dòng này, nhưng…'
 ---

@@ -1,7 +1,9 @@
 ---
 title: 'Tại sao vụ “cải tổ đầu năm” dễ đứt gánh?'
 date: 2025-01-05
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: hoc
 excerpt: 'Mình chắc chẳng phải người duy nhất có cảm giác cần “quyết tâm cải tổ” bản thân mỗi lẫn năm mới tết đến.'
 ---

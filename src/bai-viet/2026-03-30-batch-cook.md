@@ -1,7 +1,9 @@
 ---
 title: 'Batch cook!'
 date: 2026-03-30
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'Mình choáng váng với bản thân vì có ngày cũng batch cook – “nấu một lần ăn cả tuần”.'
 ---

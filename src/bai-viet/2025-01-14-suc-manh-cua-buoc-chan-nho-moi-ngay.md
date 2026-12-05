@@ -1,7 +1,9 @@
 ---
 title: 'Sức mạnh của bước chân nhỏ mỗi ngày'
 date: 2025-01-14
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: hoc
 excerpt: 'Theo nghiên cứu “Habits—A Repeat Performance” của David T. Neal, Wendy Wood, và Jeffrey M. Quinn thì: Khoảng 45% hành động hàng ngày của tụi mình là thói quen.'
 ---

@@ -1,7 +1,9 @@
 ---
 title: 'Hào quang của tác giả'
 date: 2025-12-23
-category: tung-chut-mot
+category: quy-minh
+the:
+  - minh-dang
 tamTrang: hoc
 excerpt: 'Hôm qua lần đầu “hội viết” tình cờ giao lưu với 1 tác giả, một cây viết trẻ, rất dễ thương. Ngồi trước mặt mình là hai nhân vật đã xuất bản trên dưới chục tác phẩm.'
 ---

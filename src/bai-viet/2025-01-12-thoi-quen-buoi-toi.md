@@ -1,7 +1,9 @@
 ---
 title: 'thói quen buổi tối'
 date: 2025-01-12
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'mấy nay mình để ý, từ khi lên núi mất sóng ko nghe bác Wayne Dyer buổi tối được, về thì mệt quá rũ rượi cũng quên nghe, y rằng sáng ko dậy được, kỳ ghê ha!'
 ---

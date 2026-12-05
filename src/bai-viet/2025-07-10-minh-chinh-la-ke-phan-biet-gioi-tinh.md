@@ -1,7 +1,9 @@
 ---
 title: 'Mình là kẻ phân biệt giới tính'
 date: 2025-07-10
-category: tung-chut-mot
+category: quy-minh
+the:
+  - long-roi
 tamTrang: hoc
 excerpt: 'Sáng nay, sau khi mãi mới nghe hết cái podcast của hai phụ nữ mình ngưỡng mộ, mình đã phát hiện ra một sự thật kinh hoàng – mình đích thị là kẻ phân biệt giới tính!'
 ---

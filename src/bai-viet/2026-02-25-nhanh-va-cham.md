@@ -1,7 +1,9 @@
 ---
 title: 'Nhanh và Chậm'
 date: 2026-02-25
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'Chat với Khoa lúc 4g sáng, mình cảm thấy: ừa mình chậm ghê. Lúc nào chat với genZ cũng hơi thoang thoáng cảm giác mình chậm chạp và ù lì.'
 ---

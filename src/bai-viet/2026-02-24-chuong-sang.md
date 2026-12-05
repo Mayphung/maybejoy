@@ -1,7 +1,9 @@
 ---
 title: 'Chuông sáng'
 date: 2026-02-24
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'Mình đang thao thức trong một căn phòng bao quanh toàn những ngôi chùa cổ kính. Khuya này bị bà Lagi cụng đầu cho một cái tỉnh giấc rồi không thể ngủ lại được.'
 ---

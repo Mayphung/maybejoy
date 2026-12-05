@@ -303,13 +303,14 @@
     count();
   }
 
-  /* ---------- Yêu con: lọc theo thẻ, hiện 5 bài mỗi lần ---------- */
+  /* ---------- Yêu con, Quý mình: lọc theo thẻ, hiện 5 bài mỗi lần ---------- */
   var tagBtns = document.querySelectorAll('.door-f[data-the], .chip-all[data-the]');
   if (tagBtns.length) {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.me-row'));
     var tline = document.getElementById('the-line');
     var more = document.getElementById('me-more');
-    var STEP = 5, curKey = 'all', shown = STEP;
+    var stepEl = document.querySelector('[data-step]');
+    var STEP = stepEl ? parseInt(stepEl.getAttribute('data-step'), 10) || 5 : 5, curKey = 'all', shown = STEP;
     var match = function (r) { return curKey === 'all' || (' ' + r.dataset.the + ' ').indexOf(' ' + curKey + ' ') > -1; };
     var render = function () {
       var n = 0, total = 0;
@@ -342,7 +343,7 @@
     render();
   }
 
-  /* ---------- Từng chút một: lọc theo kiểu ngày ---------- */
+  /* ---------- (cũ) lọc theo kiểu ngày ---------- */
   var chips = document.querySelectorAll('.chip[data-mood]');
   if (chips.length) {
     var cells = document.querySelectorAll('.mas .cell');

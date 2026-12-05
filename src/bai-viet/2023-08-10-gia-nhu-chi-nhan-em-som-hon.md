@@ -1,7 +1,9 @@
 ---
 title: 'giá như chị nhắn em sớm hơn…'
 date: 2023-08-10
-category: tung-chut-mot
+category: quy-minh
+the:
+  - long-roi
 tamTrang: hoc
 excerpt: 'về những biến cố chị gặp phải, về những đau khổ, dằn vặt của chị, về những hoài nghi, những chất vấn, và những gì chị đã học được.'
 ---

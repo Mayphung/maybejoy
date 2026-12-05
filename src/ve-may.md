@@ -16,6 +16,6 @@ Có những thứ mình làm ra vì chính mình từng cần chúng. Khoá *Cá
 
 Nói thật là không phải lúc nào mình cũng làm được những điều mình viết. Có chuyện hiểu rồi mà vẫn làm sai. Có chuyện tưởng đã qua, một hôm lại thấy mình mắc vào. Nhưng mình vẫn viết, vẫn thử, vẫn làm lại.
 
-Nếu ở đây có một bài viết, một câu chuyện hay một món đồ nào có ích với bạn, May vui lắm! Bạn có thể ghé [Quý mình](/quy-minh/) hay [Từng chút một](/tung-chut-mot/) đọc những chuyện May đang học, hoặc sang [Ở xưởng May](/o-xuong-may/) xem những thứ đã làm xong.
+Nếu ở đây có một bài viết, một câu chuyện hay một món đồ nào có ích với bạn, May vui lắm! Bạn có thể ghé [Quý mình](/quy-minh/) hay [Yêu con](/me-cung-dang-hoc/) đọc những chuyện May đang học, hoặc sang [Ở xưởng May](/o-xuong-may/) xem những thứ đã làm xong.
 
 Cứ thong thả nhé!

@@ -8,7 +8,7 @@ media:
 content:
   # ---------- VIẾT ----------
   - name: nhat-ky
-    label: "✏️ Từng chút một — trang ngắn (ghi chú, ảnh, câu tâm đắc)"
+    label: "✏️ Trang ngắn trên tường Quý mình (ghi chú, ảnh, câu tâm đắc)"
     type: collection
     path: src/nhat-ky
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -64,10 +64,9 @@ content:
         options:
           values:
             - { value: quy-minh, label: Quý mình }
-            - { value: tung-chut-mot, label: Từng chút một }
             - { value: me-cung-dang-hoc, label: Yêu con }
       - name: tamTrang
-        label: "Nhãn trên tường (chỉ cho Từng chút một)"
+        label: "Nhãn ngày (cho bài Quý mình chưa có thẻ)"
         type: select
         options:
           values:
@@ -88,6 +87,7 @@ content:
             - { value: long-roi, label: "Quý mình · Lòng đang rối" }
             - { value: cung-than, label: "Quý mình · Cưng cái thân" }
             - { value: minh-dang, label: "Quý mình · Mình đáng mà" }
+            - { value: nhich-xiu, label: "Quý mình · Nhích thêm xíu" }
             - { value: ngoi-yen, label: "Quý mình · Tập ngồi yên" }
       - { name: excerpt, label: "Đoạn giới thiệu ngắn (hiện ở danh sách và trên Google)", type: text }
       - { name: image, label: Ảnh đầu bài, type: image }
@@ -132,8 +132,7 @@ content:
             options:
               values:
                 - { value: quy-minh, label: Quý mình }
-                - { value: tung-chut-mot, label: Từng chút một }
-                - { value: me-cung-dang-hoc, label: Yêu con }
+                    - { value: me-cung-dang-hoc, label: Yêu con }
                 - { value: mot-chuyen-thoi-me, label: Một chuyện thôi mẹ! }
                 - { value: o-xuong-may, label: Ở xưởng May }
           - { name: viec, label: Việc, type: string }
@@ -189,7 +188,7 @@ content:
           - { name: vaoLop, label: "Chữ trên link vào lớp", type: string }
 
   - name: trang-quy-minh
-    label: "📄 Trang Quý mình — chữ đầu trang và bốn thẻ"
+    label: "📄 Trang Quý mình — chữ đầu trang và năm thẻ"
     type: file
     path: src/_data/quyMinh.json
     format: json
@@ -198,7 +197,7 @@ content:
       - { name: ghiLe, label: Câu viết tay dưới lời mở đầu, type: string }
       - { name: tieuDeDanhSach, label: "Tiêu đề trên bốn thẻ (*chữ nghiêng* giữa hai dấu sao)", type: string }
       - name: the
-        label: "Bốn thẻ (sửa tên, mô tả thoải mái; đừng đổi ô Mã)"
+        label: "Năm thẻ (sửa tên, mô tả thoải mái; đừng đổi ô Mã)"
         type: object
         list: true
         fields:
@@ -207,6 +206,13 @@ content:
           - { name: moTa, label: Mô tả ngắn, type: text }
           - { name: anh, label: Ảnh (không bắt buộc), type: image }
           - { name: moTaAnh, label: Tả ảnh trong một câu, type: string }
+      - name: nhanNgay
+        label: "Nhãn ngày trên tường (cho trang ngắn và bài chưa có thẻ; đừng đổi ô Mã)"
+        type: object
+        list: true
+        fields:
+          - { name: ma, label: "Mã (đừng đổi)", type: string }
+          - { name: ten, label: Tên nhãn, type: string }
       - { name: moiDangKy, label: Lời mời đăng ký email cuối trang, type: text }
       - name: chu
         label: "Các chữ nhỏ khác trên trang"
@@ -215,36 +221,12 @@ content:
           - { name: dongNho, label: "Dòng nhỏ trên tiêu đề", type: string }
           - { name: tieuDe, label: "Tiêu đề", type: string }
           - { name: toanBo, label: "Nút xem toàn bộ", type: string }
-          - { name: docTiep, label: "Nút đọc tiếp", type: string }
+          - { name: docTiep, label: "Nút lật thêm trang", type: string }
+          - { name: docBai, label: "Chữ dưới mỗi bài", type: string }
+          - { name: tuongTieuDe, label: "Tiêu đề trên tường bài viết", type: string }
+          - { name: nutDangKy, label: "Nút đăng ký", type: string }
           - { name: baiDauTien, label: "Chữ hiện ở thẻ chưa có bài", type: string }
           - { name: moiDangKyTieuDe, label: "Tiêu đề ô đăng ký", type: string }
-
-  - name: trang-tung-chut-mot
-    label: "📄 Trang Từng chút một — chữ đầu trang"
-    type: file
-    path: src/_data/tungChutMot.json
-    format: json
-    fields:
-      - { name: loiMoDau, label: Lời mở đầu, type: text }
-      - { name: ghiLe, label: Câu viết tay bên phải, type: string }
-      - { name: moiDangKy, label: Lời mời đăng ký email cuối trang, type: text }
-      - name: chu
-        label: "Các chữ nhỏ khác trên trang"
-        type: object
-        fields:
-          - { name: dongNho, label: "Dòng nhỏ trên tiêu đề", type: string }
-          - { name: tatCaBai, label: "Link tất cả bài viết", type: string }
-          - { name: ngayHomNay, label: "Chữ trước các nhãn lọc", type: string }
-          - { name: tatCa, label: "Nút xem tất cả", type: string }
-          - { name: docTiep, label: "Chữ đọc tiếp trên thẻ bài", type: string }
-          - { name: moiDangKyTieuDe, label: "Tiêu đề ô đăng ký cuối trang", type: string }
-      - name: nhanNgay
-        label: "Các nhãn ngày (đổi tên thoải mái; đừng đổi ô Mã)"
-        type: object
-        list: true
-        fields:
-          - { name: ma, label: Mã, type: string }
-          - { name: ten, label: Tên nhãn, type: string }
 
   - name: trang-me
     label: "📄 Trang Yêu con — chữ và các chương"

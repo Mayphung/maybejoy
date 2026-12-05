@@ -1,7 +1,9 @@
 ---
 title: 'Ra quyết định để mình không hối hận'
 date: 2025-01-16
-category: tung-chut-mot
+category: quy-minh
+the:
+  - minh-dang
 tamTrang: hoc
 excerpt: 'Ước gì trường học đã dạy tụi mình những gì cần thiết nhất cho cuộc sống thực tế như là: làm sao làm chủ cảm xúc, não tụi mình hoạt động ra sao và ra quyết định như thê…'
 ---

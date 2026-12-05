@@ -24,7 +24,7 @@
   "anhThe": "/assets/images/anh-the-bai-bien.jpg",
   "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
   "anhTheChuThich": "đang nghĩ xem mai nhích hướng nào",
-  "loiChao": "Ba môn mình đang học: quý mình, yêu con, và \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
+  "loiChao": "Hai môn mình đang học: quý mình và yêu con. Học chậm thôi, \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
   "viecDau": {
     "viec": "Dậy sớm.",
     "ghiChu": "Hôm nay dậy được nè!"
@@ -36,7 +36,7 @@
       "ghiChu": "Quý mình: hẹn hò với chính mình, hiểu cảm xúc của mình, cưỡi con sóng tâm trí và tập thiền khi thật khó ngồi yên"
     },
     {
-      "chuyenMuc": "tung-chut-mot",
+      "chuyenMuc": "quy-minh",
       "viec": "Nhích thêm một chút mỗi ngày.",
       "ghiChu": "Bit by Bit: làm sao đối phó với cơn lười không cưỡng nổi, thói trì hoãn đáng ghét, ý định bỏ ngang giữa chừng",
       "ghiLe": "việc này quan trọng nhất →"
@@ -74,7 +74,7 @@
     {
       "mon": "Viết dài",
       "noi": "Facebook",
-      "hoc": "Bài mới của ba môn: Quý mình, Từng chút một, Yêu con"
+      "hoc": "Bài mới của hai môn: Quý mình và Yêu con"
     },
     {
       "mon": "Kể chuyện",

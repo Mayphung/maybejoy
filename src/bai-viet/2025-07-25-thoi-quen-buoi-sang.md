@@ -1,7 +1,9 @@
 ---
 title: 5 cách thói quen buổi sáng đã thay đổi cuộc đời mình
 date: 2025-07-25
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: nhich
 excerpt: 'Mình vốn nôn nóng, dễ chán, mau nản, hay trì hoãn và thức khuya. Không phải sáng nào dậy sớm đời cũng tươi hơn. Nhưng giữ vài thói quen nhỏ một thời gian, mình thấy có những thứ đã khác. Đây là năm điều May đã thử.'
 ---

@@ -1,7 +1,9 @@
 ---
 title: 'bỗng sáng nay chọn ăn một tô miến thật thong thả'
 date: 2024-11-03
-category: tung-chut-mot
+category: quy-minh
+the:
+  - cung-than
 tamTrang: hoc
 excerpt: 'tất nhiên là mình chẳng viết gì nguyên cả tuần hay 10 ngày nay rồi, đau ốm, bận rộn, ham ngủ, đủ thứ cả, đủ lý do, sáng nay, mình ngủ đủ, dậy rất sớm, rất rảnh, nhưng…'
 ---

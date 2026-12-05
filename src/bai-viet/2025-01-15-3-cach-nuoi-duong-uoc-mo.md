@@ -1,7 +1,9 @@
 ---
 title: '3 cách nuôi dưỡng ước mơ'
 date: 2025-01-15
-category: tung-chut-mot
+category: quy-minh
+the:
+  - nhich-xiu
 tamTrang: hoc
 excerpt: 'Những năm ở độ tuổi 20, tràn đầy sức sống nhưng cũng hơi bận chống chọi với trầm cảm, dù vẫn phải kiếm sống nhưng cũng chẳng mấy áp lực, mình chẳng biết mình muốn gì…'
 ---

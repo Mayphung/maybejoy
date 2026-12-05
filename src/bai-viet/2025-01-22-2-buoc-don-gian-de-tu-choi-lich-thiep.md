@@ -1,7 +1,9 @@
 ---
 title: '2 bước đơn giản để từ chối lịch thiệp'
 date: 2025-01-22
-category: tung-chut-mot
+category: quy-minh
+the:
+  - minh-dang
 tamTrang: hoc
 excerpt: 'Tại sao nói không khó dữ ta ơi? Hầu hết tụi mình, dù it hay nhiều, trong một hoàn cảnh nào đó, đều gặp khó khăn khi nói không.'
 ---

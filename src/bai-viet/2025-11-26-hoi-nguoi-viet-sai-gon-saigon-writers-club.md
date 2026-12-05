@@ -1,7 +1,7 @@
 ---
 title: 'hội người viết Sài Gòn – Saigon writers club'
 date: 2025-11-26
-category: tung-chut-mot
+category: quy-minh
 tamTrang: vui
 excerpt: 'Hội được thành lập một cách ngẫu nhiên, ngẫu hứng không có chút kế hoạch nào, cũng không được công bố, và gồm 2 thành viên: Phương và Hường.'
 ---
