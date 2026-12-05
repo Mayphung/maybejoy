@@ -7,11 +7,11 @@ https://claude.ai/artifact/TptLkHNpwFZjLnDyDgb5Ws
 Vào **app.pagescms.org** → đăng nhập bằng GitHub → chọn **maybejoy**.
 
 - **✏️ Từng chút một — trang ngắn**: ghi chú, ảnh, câu tâm đắc lên tường nhật ký.
-- **📖 Bài viết dài**: bài cho *Từng chút một* hoặc *Mẹ cũng đang học*.
+- **📖 Bài viết dài**: bài cho *Thương mình*, *Từng chút một* hoặc *Yêu con*.
 - **🏠 Trang chủ**, **📄 các trang chuyên mục**: sửa chữ, thêm video, thêm link mua sách.
 - **⚙️ Cài đặt**: link TikTok / Facebook / YouTube, email liên hệ, số form Kit, chữ dùng chung.
 - **💳 Bán hàng**: tài khoản nhận tiền, giá thu tiền, quà tặng, chữ trên trang thanh toán và thư tự động.
-- **🎓 Phòng học**, **🎓 Trang bán khóa Khoảng Dừng Cảm Xúc**, **⚖️ Thông tin người bán**, **📝 Bài kiểm tra**.
+- **🎓 Phòng học**, **🎓 Trang bán khóa Cáu xong mới tiếc**, **⚖️ Thông tin người bán**, **📝 Bài kiểm tra**.
 
 Bấm **Save** → khoảng 1–2 phút sau web tự cập nhật.
 Nút hay mục nào chưa có link thì tự ẩn, có link là tự hiện.

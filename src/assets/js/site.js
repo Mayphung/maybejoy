@@ -86,7 +86,7 @@
     capNhat();
   }
 
-  /* ---------- Khoảng Dừng Cảm Xúc ---------- */
+  /* ---------- Cáu xong mới tiếc ---------- */
   var qs = document.querySelectorAll('.kd-q');
   if (qs.length) {
     var dem = document.getElementById('kd-dem');
@@ -303,7 +303,7 @@
     count();
   }
 
-  /* ---------- Mẹ cũng đang học: lọc theo thẻ, hiện 5 bài mỗi lần ---------- */
+  /* ---------- Yêu con: lọc theo thẻ, hiện 5 bài mỗi lần ---------- */
   var tagBtns = document.querySelectorAll('.door-f[data-the], .chip-all[data-the]');
   if (tagBtns.length) {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.me-row'));

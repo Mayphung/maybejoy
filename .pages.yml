@@ -717,13 +717,13 @@ content:
           - { name: chanThu, label: Dòng nhỏ dưới thư, type: string }
 
   - name: phong-hoc
-    label: "🎓 Phòng học: video Emotion Course, file Soi Chiếu"
+    label: "🎓 Phòng học: video Cáu xong mới tiếc, file Tâm sự với chính chủ"
     type: file
     path: src/_data/khoaHoc.json
     format: json
     fields:
       - name: emotionCourse
-        label: Emotion Course
+        label: Cáu xong mới tiếc
         type: object
         fields:
           - { name: loiChao, label: Lời chào đầu phòng học, type: text }
@@ -742,7 +742,7 @@ content:
               - { name: ten, label: Tên tập, type: string }
               - { name: driveId, label: "Mã file video trên Google Drive", type: string }
       - name: soiChieu
-        label: Soi Chiếu
+        label: Tâm sự với chính chủ
         type: object
         fields:
           - { name: loiChao, label: Lời chào, type: text }
@@ -751,18 +751,18 @@ content:
         label: "Chữ trên phòng học"
         type: object
         fields:
-          - { name: dongNho, label: "Emotion Course: dòng nhỏ", type: string }
-          - { name: tieuDe, label: "Emotion Course: tiêu đề", type: string }
+          - { name: dongNho, label: "Cáu xong mới tiếc: dòng nhỏ", type: string }
+          - { name: tieuDe, label: "Cáu xong mới tiếc: tiêu đề", type: string }
           - { name: moSoTay, label: "Nút mở workbook", type: string }
           - { name: daXem, label: "Ô đánh dấu đã xem", type: string }
           - { name: videoLoi, label: "Ghi chú khi video lỗi", type: text }
-          - { name: soiChieuDongNho, label: "Soi Chiếu: dòng nhỏ", type: string }
-          - { name: soiChieuTieuDe, label: "Soi Chiếu: tiêu đề", type: string }
-          - { name: soiChieuNut, label: "Soi Chiếu: nút tải", type: string }
-          - { name: soiChieuLoi, label: "Soi Chiếu: ghi chú khi nút lỗi", type: text }
+          - { name: soiChieuDongNho, label: "Tâm sự với chính chủ: dòng nhỏ", type: string }
+          - { name: soiChieuTieuDe, label: "Tâm sự với chính chủ: tiêu đề", type: string }
+          - { name: soiChieuNut, label: "Tâm sự với chính chủ: nút tải", type: string }
+          - { name: soiChieuLoi, label: "Tâm sự với chính chủ: ghi chú khi nút lỗi", type: text }
 
   - name: khoang-dung
-    label: "🎓 Trang bán khóa Khoảng Dừng Cảm Xúc"
+    label: "🎓 Trang bán khóa Cáu xong mới tiếc"
     type: file
     path: src/_data/khoangDung.json
     format: json
