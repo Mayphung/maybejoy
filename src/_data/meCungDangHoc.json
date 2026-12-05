@@ -1,18 +1,18 @@
 {
   "hienThuToiNay": false,
-  "loiMoDau": "Không ai sinh ra đã biết làm mẹ, mình cũng vậy. Có Lagi rồi, mình mới bắt đầu học: vì sao con bướng, vì sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn lên. Ở đây là những điều mình đang học và đang thử mỗi ngày cùng Lagi, có cái làm được, có cái phải làm lại.",
+  "loiMoDau": "Không ai sinh ra đã biết làm mẹ, mình cũng vậy. Có Lagi rồi, mình mới bắt đầu học: vì sao con bướng, vì sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn lên. Ở đây là những điều mình đang học và thử mỗi ngày cùng con, có điều làm được, cũng có điều phải làm lại.",
   "cachDoc": [
     {
       "ten": "Có khi mẹ mệt",
-      "moTa": "Có hôm con khóc, mẹ cáu. Biết là không nên, mà lời đã nói ra trước khi kịp nghĩ. Những lúc như vậy, mình làm gì?"
+      "moTa": "Có hôm con khóc, mẹ cáu. Biết là không nên, vậy mà lời đã buột ra trước khi kịp nghĩ. Những lúc như vậy, mình có thể làm gì?"
     },
     {
       "ten": "Chuyện của con, chuyện của mẹ",
-      "moTa": "May viết về con, và viết cả những gì đang diễn ra bên trong mẹ. Có chuyện nhìn từ phía con sẽ khác hẳn. Nhìn lại mình cũng vậy."
+      "moTa": "May viết về con, và viết cả những gì đang diễn ra bên trong mẹ. Có chuyện nhìn từ phía con sẽ thấy khác hẳn, và nhìn lại mình cũng vậy."
     },
     {
       "ten": "Đọc thôi, chưa cần làm gì cả",
-      "moTa": "Có bài đọc xong muốn thử liền. Có bài cần để đó nghĩ thêm. Có cái hợp với nhà mình, có cái không, và như vậy cũng bình thường."
+      "moTa": "Có bài đọc xong là muốn thử liền, có bài cần để đó nghĩ thêm. Điều này hợp với nhà mình, điều kia thì không, và như vậy cũng bình thường thôi."
     }
   ],
   "tieuDeDanhSach": "Mẹ muốn đọc gì *hôm nay?*",
@@ -20,7 +20,7 @@
     {
       "key": "me-tho",
       "ten": "Mẹ thở đã",
-      "moTa": "Chăm cảm xúc của mẹ trước. Mẹ ổn thì con cũng dễ ổn hơn.",
+      "moTa": "Chăm cho cảm xúc của mẹ trước, vì mẹ ổn thì con cũng dễ ổn hơn.",
       "anh": "/assets/images/me-dat-con.jpg",
       "moTaAnh": "Mẹ dắt con đi, nhìn từ phía sau"
     },

@@ -1,36 +1,36 @@
 {
-  "loiMoDau": "Môn này mình học mải miết, vẫn chưa hết bài. Ở đây có những bài về cảm xúc: vì sao mình buồn, vì sao mình cáu. Có bài về nghỉ ngơi mà không thấy có lỗi, về thiền cho người khó ngồi yên, và về chuyện yêu một người mà không quên mất mình.",
+  "loiMoDau": "Môn này mình học mải miết, vẫn chưa hết bài. Ở đây có những bài viết về cảm xúc, như vì sao mình buồn, vì sao mình cáu. Cũng có bài về chuyện chăm cơ thể và nghỉ ngơi mà không thấy có lỗi, về việc tin rằng mình đáng được sống tốt, và về thiền cho người khó ngồi yên.",
   "ghiLe": "chậm mà chắc",
   "tieuDeDanhSach": "Hôm nay bạn cần *gì?*",
   "the": [
     {
       "key": "long-roi",
       "ten": "Lòng đang rối",
-      "moTa": "Khi đầu nghĩ không ngừng, lòng nặng mà không biết vì sao. Gọi tên nó trước, rồi gỡ từng chút."
+      "moTa": "Dành cho những hôm đầu nghĩ hoài không dừng, lòng nặng trĩu mà không biết vì sao. Mình gọi tên cảm xúc trước, rồi gỡ ra từng chút một."
     },
     {
       "key": "cung-than",
       "ten": "Cưng cái thân",
-      "moTa": "Ngủ đủ, ăn ngon, vươn vai, nghỉ mà không thấy có lỗi. Cơ thể được cưng thì lòng cũng nhẹ hơn."
+      "moTa": "Ngủ cho đủ, ăn cho ngon, vươn vai một cái, nghỉ ngơi mà không thấy có lỗi. Cơ thể được cưng thì lòng cũng nhẹ đi nhiều."
     },
     {
       "key": "minh-dang",
       "ten": "Mình đáng mà",
-      "moTa": "Tin mình, đặt ranh giới, dám muốn một cuộc đời tốt hơn. Bạn đáng được đối xử tử tế, kể cả bởi chính bạn."
+      "moTa": "Tập tin mình, tập đặt ranh giới, và dám muốn một cuộc sống tốt hơn. Bạn đáng được đối xử tử tế, và người đầu tiên nên làm vậy là chính bạn."
     },
     {
       "key": "ngoi-yen",
       "ten": "Tập ngồi yên",
-      "moTa": "Nhật ký thiền của một người thấy ngồi yên khó ghê: những kiểu thiền May đã học, và những hôm chỉ muốn đứng dậy."
+      "moTa": "Nhật ký thiền của một người thấy ngồi yên khó ghê. Ở đây có những kiểu thiền May đã thử, và cả những hôm vừa ngồi xuống đã muốn đứng dậy."
     }
   ],
-  "moiDangKy": "Có bài mới là May gửi bạn liền nhé.",
+  "moiDangKy": "Có bài mới, May sẽ gửi bạn ngay nhé.",
   "chu": {
-    "dongNho": "biết mình đáng giá, rồi sống cho xứng",
+    "dongNho": "học cách tử tế với chính mình",
     "tieuDe": "Quý *mình*",
     "toanBo": "Toàn bộ",
     "docTiep": "Đọc tiếp",
-    "baiDauTien": "bài đầu tiên đang viết",
+    "baiDauTien": "bài đầu tiên May đang viết",
     "moiDangKyTieuDe": "Học cùng May nhé?"
   }
 }
