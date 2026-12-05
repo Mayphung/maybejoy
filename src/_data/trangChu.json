@@ -24,7 +24,7 @@
   "anhThe": "/assets/images/anh-the-bai-bien.jpg",
   "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
   "anhTheChuThich": "ảnh thẻ. (đang nghĩ xem mai nhích hướng nào)",
-  "loiChao": "Năm nay mình học ba môn: Thương mình, Yêu con, và Từng chút một. Môn cuối là môn khó nhất, vì nó là chuyện không bỏ cuộc. Trong vở có trang đã viết xong, có trang còn dở dang. Bạn cứ lật xem, thấy ô nào hợp với mình thì tick thử nhé.",
+  "loiChao": "Năm nay mình học ba môn: Thương mình, Yêu con và Từng chút một. Khó nhất là môn Từng chút một, vì đó là môn học cách không bỏ cuộc. Trong vở có trang đã viết xong, cũng có trang còn dở dang. Bạn cứ lật xem, thấy ô nào hợp với mình thì đánh dấu thử nhé.",
   "viecDau": {
     "viec": "Dậy sớm.",
     "ghiChu": "Hôm nay dậy được. Mai tính tiếp."
@@ -33,18 +33,18 @@
     {
       "chuyenMuc": "thuong-minh",
       "viec": "Hỏi mình một câu: hôm nay mình thấy sao?",
-      "ghiChu": "Môn Thương mình: hiểu cảm xúc của mình, nghỉ ngơi mà không thấy có lỗi, thiền cho người khó ngồi yên, và yêu người khác mà không quên mất mình."
+      "ghiChu": "Môn Thương mình: học hiểu cảm xúc của mình, nghỉ ngơi mà không thấy có lỗi, tập thiền dù khó ngồi yên, và yêu người khác mà vẫn nhớ đến mình."
     },
     {
       "chuyenMuc": "tung-chut-mot",
       "viec": "Nhích thêm một chút, kể cả hôm chẳng muốn.",
-      "ghiChu": "Môn Từng chút một: chuyện lười, chuyện trì hoãn, chuyện muốn bỏ ngang giữa chừng, và cách quay lại mà không tự trách mình. Môn nào cũng cần môn này.",
+      "ghiChu": "Môn Từng chút một: những lúc lười, lúc trì hoãn, lúc muốn bỏ ngang giữa chừng, và cách quay lại mà không tự trách mình. Môn nào cũng cần đến môn này.",
       "ghiLe": "việc này quan trọng nhất →"
     },
     {
       "chuyenMuc": "me-cung-dang-hoc",
       "viec": "Ôm con lâu hơn một chút.",
-      "ghiChu": "Môn Yêu con: con đang gặp chuyện gì, mẹ mệt hay mẹ cáu thì làm sao, và những cách nhỏ để hai mẹ con gần nhau hơn."
+      "ghiChu": "Môn Yêu con: hiểu con đang gặp chuyện gì, biết làm sao khi mẹ mệt hay mẹ cáu, và tìm những cách nhỏ để hai mẹ con gần nhau hơn."
     },
     {
       "chuyenMuc": "mot-chuyen-thoi-me",
@@ -54,7 +54,7 @@
     {
       "chuyenMuc": "o-xuong-may",
       "viec": "Ghé xem May đang may gì.",
-      "ghiChu": "Khoá Cáu xong mới tiếc, sổ Tâm sự với chính chủ, tiểu thuyết Anne & Ren. Có món đã xong, có món còn đang làm dở."
+      "ghiChu": "Nơi có khoá Cáu xong mới tiếc, sổ Tâm sự với chính chủ và tiểu thuyết Anne & Ren. Có món đã xong, có món May vẫn đang làm."
     }
   ],
   "viecTheoDoi": {
@@ -63,13 +63,13 @@
   },
   "baiTap": {
     "tenSach": "Khi Sợ Hãi Điều Khiển Tình Yêu",
-    "deBai": "*Khi Sợ Hãi Điều Khiển Tình Yêu*. Sổ tay cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
+    "deBai": "*Khi Sợ Hãi Điều Khiển Tình Yêu*. Sổ tay dành cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
   },
   "thoiKhoaBieu": [
     {
       "mon": "thủ thỉ tâm tình",
       "noi": "TikTok",
-      "hoc": "Những điều May đang học, kể bạn nghe"
+      "hoc": "May kể bạn nghe những điều mình đang học"
     },
     {
       "mon": "Viết dài",
