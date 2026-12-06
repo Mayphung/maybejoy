@@ -1,22 +1,22 @@
 {
-  "loiMoDau": "Môn này mình học mải miết, vẫn chưa hết bài. Ở đây có những bài về cảm xúc: vì sao mình buồn, vì sao mình cáu. Có bài về nghỉ ngơi mà không thấy có lỗi, về thiền cho người khó ngồi yên, về chuyện tin rằng mình đáng được sống tốt. Và chuyện lười, chuyện trì hoãn nữa: ở đây mình không cố trở thành một người thật kỷ luật, mình chỉ tập quay lại.",
+  "loiMoDau": "Trân quý bản thân mình là bài mình lớn thật lớn mới biết để học, mà học hoài chưa hết. \nThật kỳ lạ, đối với mình, chăm sóc người khác dễ hơn chăm sóc bản thân rất nhiều. \nDịu dàng với người khác cũng đơn giản hơn rất nhiều. \nChưa có bài học nào đau khổ mà lại thú vị như vậy.\nNó lười, nó nản thôi rồi... nhưng mà mình xứng đáng ❤️",
   "ghiLe": "chậm mà chắc",
   "tieuDeDanhSach": "Hôm nay bạn cần *gì?*",
   "the": [
     {
       "key": "long-roi",
       "ten": "Lòng đang rối",
-      "moTa": "Đầu chạy hoài không chịu tắt. Lòng nặng trịch, mà hỏi vì sao thì… chịu. Gọi tên nó trước đã, rồi gỡ từ từ."
+      "moTa": "Đầu chạy hoài không chịu tắt. Lòng nặng trịch. Dư biết tại sao mà không biết làm sao. Kệ, hít thở sâu vài nhịp, rồi gỡ từ từ."
     },
     {
       "key": "cung-than",
       "ten": "Cưng cái thân",
-      "moTa": "Ngủ cho đã. Ăn cho ngon. Vươn vai một cái. Nghỉ mà không thấy tội lỗi gì hết."
+      "moTa": "Ngủ cho đã. Ăn cho ngon. Vươn vai một cái. Nhâm nhi ly cafe đậm béo."
     },
     {
       "key": "minh-dang",
-      "ten": "Mình đáng mà",
-      "moTa": "Tin mình thêm chút. Dám nói không. Dám muốn nhiều hơn. Tụi mình đáng được đối xử tử tế, trước hết là bởi chính mình."
+      "ten": "Mình xứng đáng",
+      "moTa": "Tin mình thêm chút. Dám nói không. Dám muốn nhiều hơn. Tụi mình đáng được đối xử tử tế, trước hết, là bởi chính mình."
     },
     {
       "key": "nhich-xiu",
@@ -26,7 +26,7 @@
     {
       "key": "ngoi-yen",
       "ten": "Tập ngồi yên",
-      "moTa": "Nhật ký thiền của một người ngồi yên năm phút là thấy… dài ghê. Mấy kiểu thiền mình đã thử, và những hôm vừa ngồi xuống đã muốn đứng dậy."
+      "moTa": "Nhật ký thiền của một người ngồi yên năm phút là thấy… dài ghê. Mấy kiểu thiền mình đã thử, và những hôm vừa ngồi xuống đầu đã xoay, chân tay ngứa ngáy."
     }
   ],
   "moiDangKy": "Có bài mới là May gửi bạn liền nhé.",
@@ -35,10 +35,10 @@
     "tieuDe": "Quý *mình*",
     "toanBo": "Toàn bộ",
     "docTiep": "Lật tiếp vài trang",
-    "baiDauTien": "bài đầu tiên May đang viết",
-    "moiDangKyTieuDe": "Học cùng May nhé?",
+    "docBai": "Đọc bài",
     "tuongTieuDe": "Trang vở *mới nhất*",
     "nutDangKy": "Học cùng",
-    "docBai": "Đọc bài"
+    "baiDauTien": "bài đầu tiên May đang viết",
+    "moiDangKyTieuDe": "Học cùng May nhé?"
   }
 }
