@@ -42,7 +42,7 @@ Bà giám thị không ngủ, không nghỉ lễ, và tin chắc rằng bà mà 
 
 Bà giám thị đâu có từ trên trời rơi xuống. Cái giọng đó mình học được, mỗi chỗ một ít.
 
-Đầu tiên, có lẽ học ở nhà. Có một [nghiên cứu ở Mỹ](https://www.scilit.com/publications/4dac77130879ccf29e5f46b883203859) theo dõi một nhóm trẻ từ lúc 5 tuổi. Bé nào được nuôi theo kiểu gò bó, hắt hủi thì tới 12 tuổi hay tự chê mình hơn. Có bé gái còn mang theo cái nét đó tới lúc lớn.
+Đầu tiên, có lẽ học ở nhà. Có một [nghiên cứu ở Mỹ](https://www.scilit.com/publications/4dac77130879ccf29e5f46b883203859) theo dõi một nhóm trẻ từ lúc 5 tuổi. Bé nào được nuôi theo kiểu gò bó, hay bị chỉ trích thì tới 12 tuổi hay tự chê mình hơn.
 
 Ví dụ, khi con khoe được 9 điểm, câu đầu tiên nó nghe là: "Ủa, sai chỗ nào sao không được 10?"  
 Con khoe một bức tranh mới vẽ lại nhận được lời chỉnh sửa về màu sắc, bố cục, mà không có lời khích lệ nào.
@@ -75,37 +75,35 @@ Thân trước nha.
 
 Cũng ở [một trường đại học bên Anh](https://ore.exeter.ac.uk/rest/bitstreams/146967/retrieve), sinh viên được cho nghe một đoạn ghi âm hơn mười phút, dẫn họ nghiền ngẫm một chuyện mình làm chưa ra gì. Tim họ đập nhanh hơn, mồ hôi rịn nhiều hơn, khả năng tự dịu xuống của cơ thể thì giảm lúc đầu.
 
-Ngồi yên trên ghế, mà người thì như đang gặp chuyện!
+Dù ngồi yên trên ghế, mà như đang gặp chuyện xảy ra thật.
 
-Đó là đo trong lúc ngắn thôi, chưa thể nói la mình là sinh ra bệnh này bệnh kia. Có điều, nhìn chiều ngược lại, [người tử tế với mình hơn](https://pubmed.ncbi.nlm.nih.gov/31842689/) thường ăn ngủ, chăm sức khỏe cũng khá hơn một chút.
+Đó là theo dõi, đo lường một chút thôi, chưa thể nói la mình là sinh ra bệnh này bệnh kia. Có điều, nhìn chiều ngược lại, [người tử tế với mình hơn](https://pubmed.ncbi.nlm.nih.gov/31842689/) thường ăn ngủ, chăm sức khỏe cũng cẩn thận hơn.
 
 Rồi tới tâm.
 
-Tự chỉ trích có mặt trong [rất nhiều chuyện khổ của cái đầu](https://pmc.ncbi.nlm.nih.gov/articles/PMC10910096), lúc nó bắt đầu lẫn lúc nó dây dưa mãi không dứt. Người la mình dữ quá thì [đi trị liệu cũng khó đỡ hơn](https://pubmed.ncbi.nlm.nih.gov/31864153/).
-
-Nó còn hay kéo theo xấu hổ. Xấu hổ là "mình tệ". Áy náy là "mình làm chuyện đó chưa đúng". Nghe na ná, mà [đi hai ngả](https://pubmed.ncbi.nlm.nih.gov/17122174/). Xấu hổ thì dễ nhai đi nhai lại rồi chìm xuống. Áy náy thì còn đường để đi xin lỗi.
+Tự chỉ trích làm đầu mình rất mệt, và cứ [dây dưa căng thẳng mãi không dứt](https://pmc.ncbi.nlm.nih.gov/articles/PMC10910096), làm mình cũng hay dễ tự xấu hổ. Xấu hổ là "mình tệ". [Áy náy](https://pubmed.ncbi.nlm.nih.gov/17122174/) là "mình làm chuyện đó chưa đúng".
 
 ## Thứ 4, tự chỉ trích khác tự nhìn lại để sửa mình chỗ nào?
 
-Mình không định bảo là làm sai thì cứ cho qua. Sai thì [vẫn nhìn, vẫn nhận, vẫn sửa](/viet/khi-minh-hay-do-loi-cho-chinh-minh-va-hoc-cach-nhin-lai-cho-dung/). Khác ở cách nhìn.
+Mình không định bảo là làm sai thì cứ cho qua. Sai thì [vẫn nhìn, vẫn nhận, vẫn sửa](/viet/khi-minh-hay-do-loi-cho-chinh-minh-va-hoc-cach-nhin-lai-cho-dung/). Khác nhau ở cách nhìn.
 
 Ví dụ bạn gửi email cho khách mà quên đính kèm file. (Tới giờ May thi thoảng vẫn bị như vậy)
 
-Bà giám thị: "Có vậy cũng quên. Khách sẽ nghĩ mình làm ăn cẩu thả. Mình đâu có hợp việc này." Rồi 11 giờ đêm vẫn còn ngồi tua lại.
+Giọng bà giám thị lại vang lên: "Có vậy cũng quên. Khách sẽ nghĩ mình làm ăn cẩu thả. Mình đâu có hợp việc này, mình sẽ mất việc thôi." Rồi 11 giờ đêm vẫn còn ngồi tua đi tua lại.
 
-Mình lúc tỉnh táo: "Quên file rồi. Gửi lại, xin lỗi một câu. Lần sau đính file trước rồi mới viết."
+Còn mình lúc tỉnh táo sẽ tự kiểm: "Quên file rồi. Gửi lại, xin lỗi một câu. Lần sau đính file trước rồi mới viết."
 
 Hay sáng trễ giờ, bạn lớn tiếng với con.
 
-Bà giám thị: "Mình là bà mẹ tệ."
+Bà giám thị: "Mình tệ quá!"
 
-Mình lúc tỉnh táo: "Mình đã quát. Mình sẽ xin lỗi con. Sáng nào cũng kẹt ở đôi dép, vậy tối nay để sẵn ở cửa."
+Mình lúc tỉnh táo: "Mình đã quát con. Mình sẽ xin lỗi con. Sáng nào cũng phải tìm đồ, vậy tối nay hai mẹ con sẽ chuẩn bị sẵn trước."
 
-Bà giám thị nói to vậy chớ nghe xong chẳng biết làm gì tiếp. Câu bên dưới nhỏ nhẹ mà đòi hỏi hơn à nha: phải xin lỗi, phải làm một việc.
+Bà giám thị nói khó nghe vậy chớ nghe xong chẳng biết làm gì tiếp. Câu bên dưới nhỏ nhẹ mà đòi hỏi hơn à nha: phải xin lỗi, phải chỉnh sửa. Ngọt ngào mà nó man trá ghê! 😅
 
 Muốn biết mình đang đứng bên nào, thử hỏi:
 
-"Mình đang nói về việc mình làm, hay đang kết tội con người mình?"
+"Mình đang muốn chỉnh một hành vi của bản thân, hay đang kết tội con người mình?"
 
 "Nghĩ xong, mình có biết bước tiếp theo là gì hông? Hay chỉ muốn trốn?"
 
@@ -115,13 +113,11 @@ Muốn biết mình đang đứng bên nào, thử hỏi:
 
 Mình tin rất lâu rằng nhờ tự chửi mà mình mới cố gắng. Không khắt khe với mình thì sao mà tiến bộ?
 
-Mà người ta theo dõi chuyện giảm cân, tập nhạc, học hành, thì thấy [ai la mình nhiều lại nhích được ít hơn](https://www.carleton.ca/goallab/wp-content/uploads/The-effects-of-self-criticism-and-self-oriented-perfectionism-on-goal-pursuit..pdf).
-
 Còn [ở Berkeley](https://pubmed.ncbi.nlm.nih.gov/22645164/), sinh viên vừa làm xong một bài từ vựng khó muốn xỉu. Một nhóm được nhắn đại ý: khó là chuyện thường, bạn không một mình đâu, đừng gắt với bản thân quá. Nhóm đó ngồi ôn cho bài sau khoảng 5 phút. Nhóm không được nhắn gì ôn chừng 3 phút rưỡi.
 
-Điểm chưa hơn rõ rệt đâu. Nhưng họ chịu ngồi lại với cái khó lâu hơn.
+Điểm hơn thua dù chưa hơn rõ rệt nhưng nhóm sinh viên được khích lệ chịu ngồi lại với cái khó lâu hơn.
 
-Bị la thì mình lo đỡ đòn. Được thương thì mới dám nhìn thẳng vô cái sai.
+Bị la thì mình lo đỡ đòn, lo phản kháng, lo thanh minh. Được thương, được thông cảm thì mới có can đảm và năng lượng sửa sai.
 
 ## Mũi tên thứ hai
 
