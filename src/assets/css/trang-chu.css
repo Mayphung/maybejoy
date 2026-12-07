@@ -228,11 +228,8 @@ body[class*="pm-"] .cua-buoc{background:var(--c2)}
    (vòm, tròn, bán nguyệt) có bóng màu lệch, chữ nghiêng được khoanh bằng nét bút tay. */
 body.pm-giay{--nen:#F8F2E9;--h-bg:transparent;--h-fg:#6E2A34;--h-chu:#4A3A31;--h-em:#6E2A34;--h-vien:#F8F2E9;--chay-bg:transparent;--chay-fg:#6E2A34;--c1:#FFFCF7;--c2:#FFFCF7;--c3:#FFFCF7;--c4:#FFFCF7;--qua-bg:#EFE4D6;--chan-bg:#F8F2E9;--test2:transparent;--test3:transparent;--cua-mx:0;--cua-r:28px;--cua-gap:16px}
 body.pm-giay{background-color:var(--nen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* ảnh một tông: đen trắng, phủ đất nung nhẹ; chạm vào thì hiện màu thật */
+/* ảnh giữ màu gốc (May muốn bỏ lớp phủ nâu, 07/12/2026) */
 body.pm-giay :is(.tc-vom,.tc-tron,.tc-cua-tron,.tc-bai-anh,.tc-me-anh,.cua-bai-anh,.tc-so){position:relative}
-body.pm-giay :is(.tc-vom,.tc-tron,.tc-cua-tron,.tc-bai-anh,.tc-me-anh,.cua-bai-anh) img{filter:grayscale(1) contrast(1.08) brightness(1.04);transition:filter .5s ease}
-body.pm-giay :is(.tc-vom,.tc-tron,.tc-cua-tron,.tc-bai-anh,.tc-me-anh,.cua-bai-anh)::after{content:"";position:absolute;inset:0;background:#C1653A;mix-blend-mode:color;opacity:.55;pointer-events:none;transition:opacity .5s ease;border-radius:inherit}
-body.pm-giay :is(a:hover,.tc-vom-bo:hover)>:is(.tc-tron,.tc-bai-anh,.tc-cua-tron,.tc-vom) img,body.pm-giay a:hover :is(.tc-tron,.tc-bai-anh,.tc-cua-trong .tc-cua-tron,.cua-bai-anh) img,body.pm-giay .tc-me-anh:hover img{filter:none}
 body.pm-giay :is(a:hover,.tc-vom-bo:hover) :is(.tc-tron,.tc-bai-anh,.tc-cua-tron,.tc-vom,.cua-bai-anh)::after,body.pm-giay .tc-me-anh:hover::after{opacity:0}
 /* đầu trang */
 body.pm-giay .tc-hero{padding-top:36px;padding-bottom:84px}
