@@ -3,37 +3,37 @@
   "anhDauMoTa": "May đứng trên bãi biển, nhìn ra xa",
   "anhDauChuThich": "đang nghĩ xem mai nhích hướng nào",
   "nhanAnh": "chào bạn, mình là May",
-  "tieuDe": "Người ấy seen rồi im. Bạn ngồi *đoán* nguyên buổi tối.",
-  "loiMo": "Ở đây mình kể những gì mình đang học về yêu, về sợ, và về cách nói sao cho người kia hiểu. Bắt đầu bằng một bài test nhỏ nhé.",
+  "tieuDe": "Người ấy xem tin nhắn rồi im. Bạn ngồi *đoán* nguyên buổi tối.",
+  "loiMo": "Mình viết về những chuyện rất thường thôi: yêu một người, sợ mất người ấy, giận rồi lại thương, và những lần muốn nói mà chẳng biết bắt đầu từ đâu. Mình cũng đang học cách hiểu mình, để người kia dễ hiểu mình hơn. Bắt đầu bằng một bài test nhỏ nhé.",
   "nutTest": "Làm bài test 4 phút →",
   "linkTest": "/kiem-tra/gan-ket/",
   "ghiChuTest": "miễn phí, kết quả gửi về email",
   "nghi": [
-    "người ấy seen mà không rep",
+    "người ấy xem rồi, sao không trả lời",
     "cáu xong mới tiếc",
-    "mình cố vậy sao vẫn chưa đủ",
-    "muốn nói mà sợ cãi nhau",
-    "thôi để mai",
-    "sao mình nghĩ nhiều quá",
-    "ổn mà, chắc vậy"
+    "mình đã cố đến vậy, sao vẫn chưa đủ",
+    "muốn nói thật, lại sợ thành cãi nhau",
+    "để mai rồi tính",
+    "sao trong đầu mình cứ chạy mãi",
+    "mình ổn mà. Chắc vậy."
   ],
-  "tieuDeTest": "Chọn một bài, *vài phút thôi*",
+  "tieuDeTest": "Chọn một bài, *dành vài phút cho mình*",
   "ghiLe": {
-    "test": "bắt đầu từ đây nè ↓",
-    "cua": "chọn đại một cửa, không ai chấm điểm đâu",
-    "qua": "tặng thật, không bắt mua gì hết",
-    "baiMoi": "vuốt ngang xem thêm →"
+    "test": "bắt đầu từ đây nhé ↓",
+    "cua": "cứ chọn một cửa thôi, không ai chấm điểm đâu",
+    "qua": "mình gửi tặng thật, bạn không cần mua gì cả",
+    "baiMoi": "vuốt ngang, xem thêm nhé →"
   },
   "baiTap": {
     "tenSach": "Khi Sợ Hãi Điều Khiển Tình Yêu",
-    "deBai": "Sổ tay dành cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
+    "deBai": "Dành cho những người cứ yêu là cố thêm một chút, nhường thêm một chút. Rồi đến một đêm, nằm im trong bóng tối, bạn tự hỏi: mình đã cố đến thế, sao vẫn chưa đủ?"
   },
   "anhQua": "/assets/images/so-buoc-day.jpg",
   "anhQuaMoTa": "Cuốn sổ buộc dây gai",
   "me": {
-    "ghi": "bạn đang làm mẹ?",
+    "ghi": "bạn cũng đang làm mẹ?",
     "ten": "Mẹ & con",
-    "moTa": "Bài cho mẹ, và truyện kể trước giờ ngủ cho bé.",
+    "moTa": "Mình viết cho mẹ, và kể những câu chuyện nhỏ cho bé nghe trước giờ ngủ.",
     "nut": "Vào xem →",
     "anh": "/assets/images/me-om-con-cua-so.jpg",
     "anhMoTa": "Mẹ bế con nhìn ra cửa sổ"
@@ -69,7 +69,7 @@
     "phuDe": "từng chút một",
     "baiMoiNhat": "Bài mới",
     "tatCaBai": "Xem tất cả bài →",
-    "nhanCuonNho": "sổ tay tặng bạn, miễn phí",
+    "nhanCuonNho": "một cuốn sổ tay gửi bạn, miễn phí",
     "oEmail": "Email của bạn",
     "nutGui": "Gửi sổ tay cho mình",
     "veMay": "Về May",
