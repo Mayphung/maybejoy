@@ -1,7 +1,7 @@
 ---
 title: 'Ra quyết định để mình không hối hận'
 date: 2025-01-16
-category: quy-minh
+category: nhich
 the:
   - minh-dang
 tamTrang: hoc

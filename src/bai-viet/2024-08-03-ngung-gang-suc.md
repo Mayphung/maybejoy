@@ -1,7 +1,7 @@
 ---
 title: 'ngừng gắng sức'
 date: 2024-08-03
-category: quy-minh
+category: nhich
 the:
   - minh-dang
 tamTrang: met

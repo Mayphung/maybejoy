@@ -1,7 +1,7 @@
 ---
 title: 'Sức mạnh của bước chân nhỏ mỗi ngày'
 date: 2025-01-14
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

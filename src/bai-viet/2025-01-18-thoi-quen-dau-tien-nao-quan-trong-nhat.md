@@ -1,7 +1,7 @@
 ---
 title: 'Thói quen đầu tiên nào quan trọng nhất?'
 date: 2025-01-18
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

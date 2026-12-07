@@ -1,13 +1,11 @@
 ---
 title: 'Thật là chill'
 date: 2026-02-28
-category: quy-minh
+category: so
 the:
   - cung-than
 tamTrang: met
 excerpt: 'Đợt phát hiện bệnh, mình biết chắc cơ thể stress. Nghĩ mãi không ra sao lại thế nhỉ!'
-cua:
-  - so-va-cang-thang
 ---
 Đợt phát hiện bệnh, mình biết chắc cơ thể stress. Nghĩ mãi không ra sao lại thế nhỉ!
 Ít nhất so với những người xung quanh, rõ ràng mình không quá tham vọng hay khổ sở căng thẳng gì. Mình khá là chill mà!

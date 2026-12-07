@@ -1,7 +1,7 @@
 ---
 title: 5 cách thói quen buổi sáng đã thay đổi cuộc đời mình
 date: 2025-07-25
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: nhich

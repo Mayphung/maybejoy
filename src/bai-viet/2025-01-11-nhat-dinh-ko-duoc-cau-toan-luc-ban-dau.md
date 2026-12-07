@@ -1,7 +1,7 @@
 ---
 title: 'nhất định ko được cầu toàn lúc ban đầu!'
 date: 2025-01-11
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

@@ -1,7 +1,7 @@
 ---
 title: 'chả còn cách nào khác'
 date: 2025-12-16
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: bo

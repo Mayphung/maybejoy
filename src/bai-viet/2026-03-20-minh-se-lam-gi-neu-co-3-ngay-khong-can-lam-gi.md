@@ -1,7 +1,7 @@
 ---
 title: 'mình sẽ làm gì nếu có 3 ngày không cần làm gì?'
 date: 2026-03-20
-category: quy-minh
+category: nhich
 the:
   - cung-than
 tamTrang: vui

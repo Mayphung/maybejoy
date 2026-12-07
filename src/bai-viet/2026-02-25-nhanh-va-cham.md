@@ -1,7 +1,7 @@
 ---
 title: 'Nhanh và Chậm'
 date: 2026-02-25
-category: quy-minh
+category: so
 the:
   - nhich-xiu
 tamTrang: nhich

@@ -1,13 +1,11 @@
 ---
 title: 'One thing at a time'
 date: 2026-03-17
-category: quy-minh
+category: so
 the:
   - nhich-xiu
 tamTrang: hoc
 excerpt: 'Thật đáng ngạc nhiên là tới giờ, 42 tuổi, mình mới nhận ra mình không thể làm tất cả cùng một lúc. Và chuyện đó bình thường, chẳng sao cả.'
-cua:
-  - so-va-cang-thang
 ---
 Thật đáng ngạc nhiên là tới giờ, 42 tuổi, mình mới nhận ra mình không thể làm tất cả cùng một lúc. Và chuyện đó bình thường, chẳng sao cả.
 

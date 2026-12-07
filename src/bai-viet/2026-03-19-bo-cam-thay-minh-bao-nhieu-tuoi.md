@@ -1,7 +1,7 @@
 ---
 title: 'Bồ cảm thấy mình bao nhiêu tuổi?'
 date: 2026-03-19
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: vui

@@ -1,13 +1,11 @@
 ---
 title: Khi Mình Hay Đổ Lỗi Cho Chính Mình — Và Học Cách Nhìn Lại Cho Đúng
 date: 2026-01-24
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: hoc
 excerpt: '“Chắc do mình dở.” “Lại là lỗi của mình.” Mình hay nói với mình như thế mỗi khi có chuyện không như ý. Nói xong vẫn chẳng biết sửa từ đâu — vì “mình dở” là một kết luận quá rộng.'
-cua:
-  - so-va-cang-thang
 ---
 
 Có những việc, chẳng ai trách mình cả. Nhưng trong đầu mình vẫn tự nói:

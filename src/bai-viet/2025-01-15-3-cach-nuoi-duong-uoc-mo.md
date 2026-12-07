@@ -1,7 +1,7 @@
 ---
 title: '3 cách nuôi dưỡng ước mơ'
 date: 2025-01-15
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

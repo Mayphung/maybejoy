@@ -1,7 +1,7 @@
 ---
 title: 'Thói quen nhỏ giải phóng năng lượng lớn'
 date: 2025-01-06
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

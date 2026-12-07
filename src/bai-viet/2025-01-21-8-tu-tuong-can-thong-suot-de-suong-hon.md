@@ -1,13 +1,11 @@
 ---
 title: '8 tư tưởng cần thông suốt để sướng hơn'
 date: 2025-01-21
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'Bữa Mai nói mình, hay bà viết về chuyện học cách chấp nhận chồng đi, tui thấy cặp đôi hay không chấp nhận nhau. Mình bảo: trời ơi thì đây là chuyện khó nhất luôn mà!'
-cua:
-  - yeu-va-gan-bo
 ---
 **Bữa Mai nói mình, hay bà viết về chuyện học cách chấp nhận chồng đi, tui thấy cặp đôi hay không chấp nhận nhau.
 Mình bảo: trời ơi thì đây là chuyện khó nhất luôn mà! mà lại là cái gây khổ nhiều nhất.**

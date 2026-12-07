@@ -1,7 +1,7 @@
 ---
 title: 'Clean up time!'
 date: 2025-11-17
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: nhich

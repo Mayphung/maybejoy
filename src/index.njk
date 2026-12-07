@@ -81,8 +81,7 @@ bodyClass: p-home pm-giay
   <div class="wrap-hep tc-dong"><div class="tc-tieude"><h2 class="tc-h2" id="moi-h">{{ C.baiMoiNhat }}</h2>{% if t.ghiLe.baiMoi %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.baiMoi }}</p>{% endif %}</div><a href="/viet/" class="tc-link">{{ C.tatCaBai }}</a></div>
   <div class="tc-ray">
     {% for p in moi %}
-    {% set c0 = D.cua | findBy("key", (p.data.cua or [])[0]) %}
-    {% if not c0 %}{% set c0 = D.cua | findBy("key", p.data.category) %}{% endif %}
+    {% set c0 = D.cua | findBy("key", p.data.category) %}
     {% set nhom = site.nav | navItem(p.data.category) %}
     <a class="tc-bai" href="{{ p.url }}">
       <span class="tc-bai-anh"><img src="{{ p.data.image or (c0.anh if c0 else t.anhThe) }}" alt="{{ p.data.imageAlt if p.data.image else (c0.anhMoTa if c0 else t.anhTheMoTa) }}" loading="lazy"></span>

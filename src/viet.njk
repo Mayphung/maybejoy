@@ -1,16 +1,16 @@
 ---
 layout: base.njk
-title: Chủ đề và tất cả bài viết
-description: "Bốn góc chuyện May thường nghĩ đến: Yêu & gắn bó, Sợ & căng thẳng, Nói & kết nối, Quý mình. Cùng tất cả bài viết, bài mới nhất ở trên."
+title: Tất cả bài viết
+description: "Ba góc chuyện May thường nghĩ đến: Yêu, Sợ và Nhích. Cùng tất cả bài viết, bài mới nhất ở trên."
 permalink: /viet/
 css: post
 bodyClass: p-page
-navKey: chu-de
+navKey: tat-ca
 ---
 <div class="wrap">
   {% include "nav.njk" %}
   <main class="article" id="noi-dung">
-    <h1>{{ site.menu[0].ten }}</h1>
+    <h1>{{ chuDe.chu.tatCaBai }}</h1>
     <div class="cd-luoi">
       {% for c in chuDe.cua %}
       <a class="cd-o cd-{{ c.mau }}" href="{{ c.url }}">
@@ -20,7 +20,7 @@ navKey: chu-de
       </a>
       {% endfor %}
     </div>
-    <h2 class="cd-h2">{{ site.chu.trangTatCaBai }}</h2>
+    
     {% for c in site.nav %}
     {% set ds = collections.posts | byCategory(c.key) %}
     {% if ds.length %}

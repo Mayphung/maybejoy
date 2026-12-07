@@ -1,7 +1,7 @@
 ---
 title: 'Chúng ta có thể quản lý thời gian không?'
 date: 2025-01-02
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

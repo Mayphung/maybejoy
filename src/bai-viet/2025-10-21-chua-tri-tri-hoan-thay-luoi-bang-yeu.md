@@ -1,7 +1,7 @@
 ---
 title: 'Chữa trị trì hoãn – thay “lười” bằng “yêu”'
 date: 2025-10-21
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

@@ -1,7 +1,7 @@
 ---
 title: 'viết sách khó quá đi'
 date: 2025-12-22
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: bo

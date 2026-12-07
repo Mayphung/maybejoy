@@ -1,7 +1,7 @@
 ---
 title: 'Batch cook!'
 date: 2026-03-30
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: nhich

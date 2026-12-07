@@ -1,7 +1,7 @@
 ---
 title: 'Chọn lựa thực tế'
 date: 2025-08-09
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: met

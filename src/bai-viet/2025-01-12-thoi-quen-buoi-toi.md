@@ -1,7 +1,7 @@
 ---
 title: 'thói quen buổi tối'
 date: 2025-01-12
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: nhich

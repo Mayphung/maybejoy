@@ -1,13 +1,11 @@
 ---
 title: '5 Sự Thật Bất Ngờ Về Cảm Xúc Sẽ Thay Đổi Cách Bạn Nhìn Nhận Mọi Sự'
 date: 2025-01-09
-category: quy-minh
+category: so
 the:
   - long-roi
 tamTrang: hoc
 excerpt: 'Mình đã luôn ước Cảm Xúc và Tư Duy là những môn tụi mình được học ở trường từ khi còn bé tí. Nếu thế thì chắc tụi mình sẽ đỡ bấp bênh hơn nhiều lắm.'
-cua:
-  - so-va-cang-thang
 ---
 Mình đã luôn ước Cảm Xúc và Tư Duy là những môn tụi mình được học ở trường từ khi còn bé tí. Nếu thế thì chắc tụi mình sẽ đỡ bấp bênh hơn nhiều lắm. Nhưng không sao, tại bất cứ thời điểm nào, ở bất cứ hoàn cảnh nào, tụi mình cũng có thể bắt đầu khám phá những sự thật thú vị về hai “thế lực” chi phối gần như hoàn toàn cuộc sống của tụi mình này.
 

@@ -1,13 +1,11 @@
 ---
 title: 'Cách thoát khỏi sự ì ạch ẩm ương, tâm trạng thất thường'
 date: 2025-07-15
-category: quy-minh
+category: so
 the:
   - long-roi
 tamTrang: met
 excerpt: 'Sáng đang vui vẻ vì đợt này hoá trị xong tinh thần mình tốt hơn trước, và ăn lại được sớm hơn một chút, ít nôn hơn, hí hửng bước lên cân và bang!!'
-cua:
-  - so-va-cang-thang
 ---
 Sáng đang vui vẻ vì đợt này hoá trị xong tinh thần mình tốt hơn trước, và ăn lại được sớm hơn một chút, ít nôn hơn, hí hửng bước lên cân và bang!! má ơi, sao cân sụt còn nhiều hơn đợt trước thế này!?!!! Không thể tin được!!!
 

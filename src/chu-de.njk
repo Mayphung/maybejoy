@@ -2,7 +2,6 @@
 layout: base.njk
 css: trang-chu
 bodyClass: p-home p-cua pm-giay
-navKey: chu-de
 pagination:
   data: collections.trangCua
   size: 1
@@ -10,13 +9,14 @@ pagination:
 permalink: "{{ cua.url }}"
 eleventyComputed:
   title: "{{ cua.ten }}"
+  navKey: "{{ cua.key }}"
   description: "{{ cua.moTa }}"
 ---
 {% from "macros.njk" import mform with context %}
 {% set D = chuDe %}
 {% set K = kiemTra.chu %}
 {% set bt = kiemTra.bai | ktHien | findBy("ma", cua.baiTest) %}
-{% set bai = collections.posts | byCua(cua.key) %}
+{% set bai = collections.posts | byCategory(cua.key) %}
 <div class="tc-dau cua-dau-{{ cua.mau }}">
   <div class="wrap">{% include "nav.njk" %}</div>
   <header class="tc-hero" id="noi-dung">
@@ -25,7 +25,7 @@ eleventyComputed:
       <span class="tc-dan">{{ cua.nhan }}</span>
     </div>
     <div class="tc-hero-chu">
-      <p class="cua-vun"><a href="/viet/">{{ site.menu[0].ten }}</a> ›</p>
+      <p class="cua-vun"><a href="/viet/">{{ D.chu.tatCaBai }}</a> ›</p>
       <h1>{{ cua.ten }}</h1>
       <p class="cua-hoi">“{{ cua.cauHoi }}”</p>
       <p>{{ cua.moTa }}</p>
@@ -64,6 +64,18 @@ eleventyComputed:
 </section>
 {% endif %}
 {% endif %}
+{% else %}
+<section class="tc-qua len" aria-labelledby="qua-h" style="margin-top:40px">
+  <div class="tc-qua-trong">
+    {% if trangChu.anhQua %}<div class="tc-so"><img src="{{ trangChu.anhQua }}" alt="{{ trangChu.anhQuaMoTa }}" loading="lazy" width="962" height="1200"></div>{% endif %}
+    <div>
+      <p class="hand tc-qua-nhan">{{ trangChu.chu.nhanCuonNho }}</p>
+      <h2 class="tc-h2" id="qua-h"><i>{{ trangChu.baiTap.tenSach }}</i></h2>
+      <p class="tc-qua-p">{{ trangChu.baiTap.deBai | mdInline | safe }}</p>
+      {{ mform("email-qua", trangChu.chu.oEmail, trangChu.chu.nutGui, "qua") }}
+    </div>
+  </div>
+</section>
 {% endif %}
 
 <section class="tc-khoi wrap-hep len" aria-labelledby="ds-h">
@@ -78,6 +90,21 @@ eleventyComputed:
   </div>
   {% if bai.length < 5 %}<p class="hand cua-it">{{ D.chu.itBai }}</p>{% endif %}
 </section>
+
+{% if cua.key == "nhich" and collections.nhatKy.length %}
+<section class="tc-khoi len" aria-labelledby="nk-h">
+  <div class="wrap-hep"><h2 class="tc-h2" id="nk-h">{{ D.chu.nhatKy }}</h2></div>
+  <div class="tc-ray nk-ray">
+    {% for it in collections.nhatKy %}{% set d = it.data %}
+    {% if d.kieu == "anh" and d.anh %}
+    <figure class="nk-o nk-anh"><img src="{{ d.anh }}" alt="{{ d.moTaAnh }}" loading="lazy"><figcaption class="hand">{{ d.chu }}</figcaption></figure>
+    {% elif d.chu %}
+    <figure class="nk-o nk-chu{% if d.kieu == 'cau' %} nk-cau{% endif %}"><p class="{% if d.kieu == 'cau' %}serif{% else %}hand{% endif %}">{% if d.kieu == 'cau' %}“{{ d.chu }}”{% else %}{{ d.chu }}{% endif %}</p><figcaption>{{ it.date | dateDots }}</figcaption></figure>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="tc-khoi wrap-hep len" aria-labelledby="khac-h" style="padding-bottom:64px">
   <h2 class="tc-h2" id="khac-h" style="font-size:26px">{{ D.chu.cuaKhac }}</h2>

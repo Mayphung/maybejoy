@@ -13,9 +13,19 @@
   },
   "menu": [
     {
-      "key": "chu-de",
-      "ten": "Chủ đề",
-      "url": "/viet/"
+      "key": "yeu",
+      "ten": "Yêu",
+      "url": "/yeu/"
+    },
+    {
+      "key": "so",
+      "ten": "Sợ",
+      "url": "/so/"
+    },
+    {
+      "key": "nhich",
+      "ten": "Nhích",
+      "url": "/nhich/"
     },
     {
       "key": "me-con",
@@ -35,10 +45,22 @@
   ],
   "nav": [
     {
-      "key": "quy-minh",
-      "name": "Quý mình",
-      "url": "/quy-minh/",
-      "sub": "biết mình đáng giá"
+      "key": "yeu",
+      "name": "Yêu",
+      "url": "/yeu/",
+      "sub": "yêu người, yêu mình"
+    },
+    {
+      "key": "so",
+      "name": "Sợ",
+      "url": "/so/",
+      "sub": "lo, cáu, căng, cãi nhau"
+    },
+    {
+      "key": "nhich",
+      "name": "Nhích",
+      "url": "/nhich/",
+      "sub": "từng chút một"
     },
     {
       "key": "me-cung-dang-hoc",

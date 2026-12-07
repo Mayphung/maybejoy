@@ -46,10 +46,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/bai-viet/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date)
   );
-  // Các "cửa" có trang riêng ở /chu-de/… (cửa Quý mình dẫn về trang /quy-minh/ có sẵn)
+  // Ba "cửa" Yêu · Sợ · Nhích, mỗi cửa một trang (/yeu/, /so/, /nhich/); bài vào cửa theo ô Chuyên mục
   eleventyConfig.addCollection("trangCua", (api) => {
     const d = (api.getAll()[0] || {}).data || {};
-    return ((d.chuDe || {}).cua || []).filter((c) => String(c.url || "").startsWith("/chu-de/"));
+    return ((d.chuDe || {}).cua || []).filter((c) => String(c.url || "").startsWith("/"));
   });
   // Trang nhật ký ngắn: ghi chú, ảnh, câu tâm đắc
   eleventyConfig.addCollection("nhatKy", (api) =>
@@ -64,7 +64,6 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addFilter("byCategory", (posts, cat) => (posts || []).filter((p) => p.data.category === cat));
-  eleventyConfig.addFilter("byCua", (posts, cua) => (posts || []).filter((p) => (p.data.cua || []).includes(cua)));
   eleventyConfig.addFilter("byTag", (posts, tag) => (posts || []).filter((p) => (p.data.the || []).includes(tag)));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("without", (arr, url) => (arr || []).filter((p) => p.url !== url));

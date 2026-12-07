@@ -1,7 +1,7 @@
 ---
 title: 'Mình là kẻ phân biệt giới tính'
 date: 2025-07-10
-category: quy-minh
+category: yeu
 the:
   - long-roi
 tamTrang: hoc

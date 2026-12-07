@@ -1,7 +1,7 @@
 ---
 title: 'Điều gì giá trị nhất trong thời buổi này?'
 date: 2025-08-01
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: hoc

@@ -1,7 +1,7 @@
 ---
 title: 'Tại sao vụ “cải tổ đầu năm” dễ đứt gánh?'
 date: 2025-01-05
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: hoc

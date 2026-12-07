@@ -1,13 +1,11 @@
 ---
 title: 'Nói sao hơn nói gì!'
 date: 2025-01-26
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'Mình có một kinh nghiệm nhớ đời hồi mới chập chững bước vào ngành quảng cáo. Vụ này là cơn bão đầu tiên đẩy mình ra khỏi sự nhút nhát tự ti cố hữu của mình.'
-cua:
-  - noi-va-ket-noi
 ---
 Mình có một kinh nghiệm nhớ đời hồi mới chập chững bước vào ngành quảng cáo. Vụ này là cơn bão đầu tiên đẩy mình ra khỏi sự nhút nhát tự ti cố hữu của mình.
 

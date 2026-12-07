@@ -1,13 +1,11 @@
 ---
 title: 'đưa ra lời khuyên là việc vô ích nhất'
 date: 2025-01-01
-category: quy-minh
+category: yeu
 the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'việc nhảy vào cho ý kiến khi có ai đó than thở thật cám dỗ hết sức!'
-cua:
-  - noi-va-ket-noi
 ---
 việc nhảy vào cho ý kiến khi có ai đó than thở thật cám dỗ hết sức!
 

@@ -1,7 +1,7 @@
 ---
 title: 'bỗng sáng nay chọn ăn một tô miến thật thong thả'
 date: 2024-11-03
-category: quy-minh
+category: nhich
 the:
   - cung-than
 tamTrang: hoc

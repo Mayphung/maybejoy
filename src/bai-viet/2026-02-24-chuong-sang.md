@@ -1,7 +1,7 @@
 ---
 title: 'Chuông sáng'
 date: 2026-02-24
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: nhich

@@ -1,7 +1,7 @@
 ---
 title: 'Hào quang của tác giả'
 date: 2025-12-23
-category: quy-minh
+category: nhich
 the:
   - minh-dang
 tamTrang: hoc

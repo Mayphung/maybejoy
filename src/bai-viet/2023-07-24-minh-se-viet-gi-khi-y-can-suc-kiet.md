@@ -1,7 +1,7 @@
 ---
 title: 'mình sẽ viết gì khi ý cạn sức kiệt…'
 date: 2023-07-24
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: met

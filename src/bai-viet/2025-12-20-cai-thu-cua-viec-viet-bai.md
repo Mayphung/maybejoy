@@ -1,7 +1,7 @@
 ---
 title: 'cái thú của việc viết bài'
 date: 2025-12-20
-category: quy-minh
+category: nhich
 the:
   - nhich-xiu
 tamTrang: vui

@@ -2,21 +2,21 @@
   "tieuDe": "Hôm nay, chuyện gì đang làm bạn bận lòng?",
   "cua": [
     {
-      "key": "yeu-va-gan-bo",
-      "ten": "Yêu & gắn bó",
+      "key": "yeu",
+      "ten": "Yêu",
       "nhan": "cửa số một",
       "cauHoi": "Sao người ấy im một chút, mình đã thấy lo?",
-      "moTa": "Có khi người ấy chỉ trả lời chậm một chút thôi, mà trong lòng mình đã kịp nghĩ ra đủ mười chuyện. Nếu bạn cũng từng như vậy, có lẽ bạn sẽ thấy mình ở góc này.",
+      "moTa": "Yêu người ấy, và yêu cả chính mình. Có khi người ấy chỉ trả lời chậm một chút thôi, mà trong lòng mình đã kịp nghĩ ra đủ mười chuyện. Ở đây mình học cách thương người khác mà không quên thương mình.",
       "anh": "/assets/images/may-quat-do.jpg",
       "anhMoTa": "May cầm chiếc quạt đỏ che nửa mặt",
       "ghiChu": "lại xem rồi im…",
       "baiTest": "gan-ket",
       "mau": "do-ruou",
-      "url": "/chu-de/yeu-va-gan-bo/"
+      "url": "/yeu/"
     },
     {
-      "key": "so-va-cang-thang",
-      "ten": "Sợ & căng thẳng",
+      "key": "so",
+      "ten": "Sợ",
       "nhan": "cửa số hai",
       "cauHoi": "Sao cứ cáu xong, mình lại tiếc?",
       "moTa": "Khi mọi thứ dồn đến, có người bùng lên, có người lặng im, có người cuống quýt tìm cách sửa cho xong. Mình cùng nhìn xem lúc căng thẳng mình hay làm gì, và tập dừng lại một nhịp trước khi phản ứng.",
@@ -25,33 +25,20 @@
       "ghiChu": "khoan, thở một hơi đã",
       "baiTest": "cang-thang",
       "mau": "da",
-      "url": "/chu-de/so-va-cang-thang/"
+      "url": "/so/"
     },
     {
-      "key": "noi-va-ket-noi",
-      "ten": "Nói & kết nối",
+      "key": "nhich",
+      "ten": "Nhích",
       "nhan": "cửa số ba",
-      "cauHoi": "Có điều muốn nói, mà sợ nói ra lại cãi nhau.",
-      "moTa": "Có những điều mình chỉ muốn nói để được hiểu, nhưng lời vừa ra khỏi miệng đã khiến hai người xa nhau thêm một chút. Góc này dành cho những cách nói và cách nghe giúp mình gần nhau hơn, kể cả khi không đồng ý.",
-      "anh": "/assets/images/tay-viet-so.jpg",
-      "anhMoTa": "Bàn tay đang viết vào sổ",
-      "ghiChu": "mình nói chậm thôi",
-      "baiTest": "yeu-thuong",
-      "mau": "than",
-      "url": "/chu-de/noi-va-ket-noi/"
-    },
-    {
-      "key": "quy-minh",
-      "ten": "Quý mình",
-      "nhan": "cửa số bốn",
-      "cauHoi": "Mình đã cố nhiều rồi, sao vẫn thấy chưa đủ?",
-      "moTa": "Học cách đối xử tử tế với mình, chăm chút cho cái thân này, và nhích thêm một chút, nhất là vào những ngày chỉ muốn buông xuôi.",
+      "cauHoi": "Biết hết rồi, sao vẫn chưa bắt đầu?",
+      "moTa": "Thói quen, những việc cứ để mai, và những lần muốn bỏ ngang. Ở đây mình nhích từng chút một, nhất là vào những ngày chỉ muốn buông xuôi.",
       "anh": "/assets/images/nam-giua-co.jpg",
       "anhMoTa": "May nằm dang tay giữa bãi cỏ",
       "ghiChu": "nằm dài cũng là một việc",
       "baiTest": "",
-      "mau": "kem",
-      "url": "/quy-minh/"
+      "mau": "than",
+      "url": "/nhich/"
     }
   ],
   "chu": {
@@ -61,6 +48,7 @@
     "baiTrongGoc": "Bài trong góc này",
     "itBai": "Góc này mình còn đang viết tiếp. Mỗi tuần mình thêm một bài mới.",
     "cuaKhac": "Cửa khác",
-    "tatCaBai": "Tất cả bài viết"
+    "tatCaBai": "Tất cả bài viết",
+    "nhatKy": "Nhật ký nhích"
   }
 }

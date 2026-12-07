@@ -1,14 +1,11 @@
 ---
 title: '5 sức mạnh kỳ diệu của một cái Ôm!'
 date: 2025-01-23
-category: quy-minh
+category: yeu
 the:
   - cung-than
 tamTrang: hoc
 excerpt: 'Thầy Thích Nhất Hạnh có nói rằng nếu khi ôm ai đó đủ lâu và ta hít thở thật sâu, người đó sẽ cảm thấy hạnh phúc và sẽ sống lâu hơn một chút. 1.'
-cua:
-  - yeu-va-gan-bo
-  - noi-va-ket-noi
 ---
 Thầy Thích Nhất Hạnh có nói rằng nếu khi ôm ai đó đủ lâu và ta hít thở thật sâu, người đó sẽ cảm thấy hạnh phúc và sẽ sống lâu hơn một chút.
 
