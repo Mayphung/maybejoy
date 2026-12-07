@@ -113,8 +113,9 @@ content:
     path: src/_data/trangChu.json
     format: json
     fields:
-      - { name: anhDau, label: "Ảnh đầu trang (cắt hình vòm)", type: image }
+      - { name: anhDau, label: "Ảnh đầu trang (ảnh polaroid đặt lệch)", type: image }
       - { name: anhDauMoTa, label: Tả ảnh đầu trang, type: string }
+      - { name: anhDauChuThich, label: "Chú thích viết tay dưới ảnh đầu trang", type: string }
       - { name: nhanAnh, label: "Miếng ghi chú viết tay dán trên ảnh", type: string }
       - { name: tieuDe, label: "Câu mở lớn đầu trang (*chữ nghiêng màu hồng* giữa hai dấu sao)", type: text }
       - { name: loiMo, label: Đoạn ngắn dưới câu mở, type: text }
@@ -123,6 +124,14 @@ content:
       - { name: ghiChuTest, label: Dòng viết tay dưới nút, type: string }
       - { name: nghi, label: "Dải chữ chạy (mỗi dòng một câu bạn đọc hay tự nói trong đầu)", type: string, list: true }
       - { name: tieuDeTest, label: "Tiêu đề phần bài test (*chữ nghiêng*)", type: string }
+      - name: ghiLe
+        label: "Ghi chú viết tay bên lề (bỏ trống thì tự ẩn)"
+        type: object
+        fields:
+          - { name: test, label: "Cạnh tiêu đề bài test", type: string }
+          - { name: cua, label: "Cạnh tiêu đề bốn cửa", type: string }
+          - { name: qua, label: "Cạnh tên sổ tay", type: string }
+          - { name: baiMoi, label: "Cạnh tiêu đề bài mới", type: string }
       - name: baiTap
         label: Sổ tay tặng miễn phí
         type: object
@@ -185,6 +194,7 @@ content:
           - { name: moTa, label: Mô tả, type: text }
           - { name: anh, label: Ảnh tròn, type: image }
           - { name: anhMoTa, label: Tả ảnh, type: string }
+          - { name: ghiChu, label: "Chú thích viết tay nhỏ cạnh ảnh", type: string }
           - name: baiTest
             label: Bài test đứng đầu trang cửa
             type: select

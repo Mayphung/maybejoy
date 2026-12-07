@@ -10,10 +10,11 @@ bodyClass: p-home pm-giay
 <div class="tc-dau">
   <div class="wrap">{% include "nav.njk" %}</div>
   <header class="tc-hero" id="noi-dung">
-    <div class="tc-vom-bo">
+    <figure class="tc-vom-bo">
       <div class="tc-vom"><img src="{{ t.anhDau }}" alt="{{ t.anhDauMoTa }}" width="900" height="1200" fetchpriority="high"></div>
+      {% if t.anhDauChuThich %}<figcaption class="hand tc-chuthich">{{ t.anhDauChuThich }}</figcaption>{% endif %}
       {% if t.nhanAnh %}<span class="tc-dan">{{ t.nhanAnh }}</span>{% endif %}
-    </div>
+    </figure>
     <div class="tc-hero-chu">
       <h1>{{ t.tieuDe | mdInline | safe }}</h1>
       <p>{{ t.loiMo }}</p>
@@ -32,7 +33,7 @@ bodyClass: p-home pm-giay
 {% set dsTest = kiemTra.bai | ktHien %}
 {% if dsTest.length %}
 <section class="tc-khoi wrap-hep len" id="bai-test" aria-labelledby="test-h">
-  <h2 class="tc-h2" id="test-h">{{ t.tieuDeTest | mdInline | safe }}</h2>
+  <div class="tc-tieude"><h2 class="tc-h2" id="test-h">{{ t.tieuDeTest | mdInline | safe }}</h2>{% if t.ghiLe.test %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.test }}</p>{% endif %}</div>
   <div class="tc-test">
     {% for b in dsTest %}
     {% set cuaB = D.cua | findBy("baiTest", b.ma) %}
@@ -46,12 +47,13 @@ bodyClass: p-home pm-giay
 {% endif %}
 
 <section aria-labelledby="cua-h">
-  <div class="wrap-hep"><h2 class="tc-h2" id="cua-h">{{ D.tieuDe }}</h2></div>
+  <div class="wrap-hep tc-tieude"><h2 class="tc-h2" id="cua-h">{{ D.tieuDe }}</h2>{% if t.ghiLe.cua %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.cua }}</p>{% endif %}</div>
   <div class="tc-cua-ds">
     {% for c in D.cua %}
     <a class="tc-cua cua-{{ c.mau }} len" href="{{ c.url }}">
       <span class="tc-cua-trong">
         <span class="tc-cua-tron"><img src="{{ c.anh }}" alt="{{ c.anhMoTa }}" loading="lazy" width="900" height="1200"></span>
+        {% if c.ghiChu %}<span class="hand tc-cua-ghi" aria-hidden="true">{{ c.ghiChu }}</span>{% endif %}
         <span class="hand tc-cua-nhan">{{ c.nhan }}</span>
         <span class="tc-cua-hoi">“{{ c.cauHoi }}”</span>
         <span class="tc-cua-ten">{{ c.ten }} →</span>
@@ -66,7 +68,7 @@ bodyClass: p-home pm-giay
     {% if t.anhQua %}<div class="tc-so"><img src="{{ t.anhQua }}" alt="{{ t.anhQuaMoTa }}" loading="lazy" width="962" height="1200"></div>{% endif %}
     <div>
       <p class="hand tc-qua-nhan">{{ C.nhanCuonNho }}</p>
-      <h2 class="tc-h2" id="qua-h"><i>{{ t.baiTap.tenSach }}</i></h2>
+      <div class="tc-tieude"><h2 class="tc-h2" id="qua-h"><i>{{ t.baiTap.tenSach }}</i></h2>{% if t.ghiLe.qua %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.qua }}</p>{% endif %}</div>
       <p class="tc-qua-p">{{ t.baiTap.deBai | mdInline | safe }}</p>
       {{ mform("email-qua", C.oEmail, C.nutGui, "qua") }}
     </div>
@@ -76,7 +78,7 @@ bodyClass: p-home pm-giay
 {% set moi = collections.posts | limit(6) %}
 {% if moi.length %}
 <section class="tc-khoi len" aria-labelledby="moi-h">
-  <div class="wrap-hep tc-dong"><h2 class="tc-h2" id="moi-h">{{ C.baiMoiNhat }}</h2><a href="/viet/" class="tc-link">{{ C.tatCaBai }}</a></div>
+  <div class="wrap-hep tc-dong"><div class="tc-tieude"><h2 class="tc-h2" id="moi-h">{{ C.baiMoiNhat }}</h2>{% if t.ghiLe.baiMoi %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.baiMoi }}</p>{% endif %}</div><a href="/viet/" class="tc-link">{{ C.tatCaBai }}</a></div>
   <div class="tc-ray">
     {% for p in moi %}
     {% set c0 = D.cua | findBy("key", (p.data.cua or [])[0]) %}

@@ -1,6 +1,7 @@
 {
-  "anhDau": "/assets/images/may-ca-phe-cuoi.jpg",
-  "anhDauMoTa": "May cười, tay cầm ly cà phê",
+  "anhDau": "/assets/images/anh-the-bai-bien.jpg",
+  "anhDauMoTa": "May đứng trên bãi biển, nhìn ra xa",
+  "anhDauChuThich": "đang nghĩ xem mai nhích hướng nào",
   "nhanAnh": "chào bạn, mình là May",
   "tieuDe": "Người ấy seen rồi im. Bạn ngồi *đoán* nguyên buổi tối.",
   "loiMo": "Ở đây mình kể những gì mình đang học về yêu, về sợ, và về cách nói sao cho người kia hiểu. Bắt đầu bằng một bài test nhỏ nhé.",
@@ -17,6 +18,12 @@
     "ổn mà, chắc vậy"
   ],
   "tieuDeTest": "Chọn một bài, *vài phút thôi*",
+  "ghiLe": {
+    "test": "bắt đầu từ đây nè ↓",
+    "cua": "chọn đại một cửa, không ai chấm điểm đâu",
+    "qua": "tặng thật, không bắt mua gì hết",
+    "baiMoi": "vuốt ngang xem thêm →"
+  },
   "baiTap": {
     "tenSach": "Khi Sợ Hãi Điều Khiển Tình Yêu",
     "deBai": "Sổ tay dành cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
