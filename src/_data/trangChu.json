@@ -1,4 +1,37 @@
 {
+  "anhDau": "/assets/images/may-ca-phe-cuoi.jpg",
+  "anhDauMoTa": "May cười, tay cầm ly cà phê",
+  "nhanAnh": "chào bạn, mình là May",
+  "tieuDe": "Người ấy seen rồi im. Bạn ngồi *đoán nguyên buổi tối.*",
+  "loiMo": "Ở đây mình kể những gì mình đang học về yêu, về sợ, và về cách nói sao cho người kia hiểu. Bắt đầu bằng một bài test nhỏ nhé.",
+  "nutTest": "Làm bài test 4 phút →",
+  "linkTest": "/kiem-tra/gan-ket/",
+  "ghiChuTest": "miễn phí, kết quả gửi về email",
+  "nghi": [
+    "người ấy seen mà không rep",
+    "cáu xong mới tiếc",
+    "mình cố vậy sao vẫn chưa đủ",
+    "muốn nói mà sợ cãi nhau",
+    "thôi để mai",
+    "sao mình nghĩ nhiều quá",
+    "ổn mà, chắc vậy"
+  ],
+  "tieuDeTest": "Chọn một bài, *vài phút thôi*",
+  "baiTap": {
+    "tenSach": "Khi Sợ Hãi Điều Khiển Tình Yêu",
+    "deBai": "Sổ tay dành cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
+  },
+  "anhQua": "/assets/images/so-buoc-day.jpg",
+  "anhQuaMoTa": "Cuốn sổ buộc dây gai",
+  "me": {
+    "ghi": "bạn đang làm mẹ?",
+    "ten": "Mẹ & con",
+    "moTa": "Bài cho mẹ, và truyện kể trước giờ ngủ cho bé.",
+    "nut": "Vào xem →",
+    "anh": "/assets/images/me-om-con-cua-so.jpg",
+    "anhMoTa": "Mẹ bế con nhìn ra cửa sổ"
+  },
+  "loiChao": "Hai môn mình đang học: quý mình và yêu con. Cứ \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
   "nhan": [
     {
       "nhan": "Học sinh",
@@ -24,85 +57,15 @@
   "anhThe": "/assets/images/anh-the-bai-bien.jpg",
   "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
   "anhTheChuThich": "đang nghĩ xem mai nhích hướng nào",
-  "loiChao": "Hai môn mình đang học: quý mình và yêu con. Cứ \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
-  "viecDau": {
-    "viec": "Dậy sớm.",
-    "ghiChu": "Hôm nay dậy được nè!"
-  },
-  "viecChuyenMuc": [
-    {
-      "chuyenMuc": "quy-minh",
-      "viec": "Mình hôm nay có ổn hông?",
-      "ghiChu": "Quý mình: hẹn hò với chính mình, hiểu cảm xúc của mình, cưỡi con sóng tâm trí và tập thiền khi thật khó ngồi yên"
-    },
-    {
-      "chuyenMuc": "quy-minh",
-      "viec": "Nhích thêm một chút mỗi ngày.",
-      "ghiChu": "Bit by Bit: làm sao đối phó với cơn lười không cưỡng nổi, thói trì hoãn đáng ghét, ý định bỏ ngang giữa chừng",
-      "ghiLe": "việc này quan trọng nhất →"
-    },
-    {
-      "chuyenMuc": "me-cung-dang-hoc",
-      "viec": "Ôm con lâu hơn...",
-      "ghiChu": "Yêu Con: con đang gặp chuyện gì, mẹ mệt hay mẹ cáu thì làm sao, và những cách nhỏ để hai mẹ con gần nhau hơn."
-    },
-    {
-      "chuyenMuc": "mot-chuyen-thoi-me",
-      "viec": "Kể cho con một chuyện. (Rồi thêm một chuyện nữa.)",
-      "ghiChu": "Truyện kể trước giờ ngủ, sách Cappu & Lucia, và một ngôi làng có cây biết nói cùng mười chú mèo dễ thương."
-    },
-    {
-      "chuyenMuc": "o-xuong-may",
-      "viec": "Ghé xem May đang may gì.",
-      "ghiChu": "Khoá Cáu Xong Mới Tiếc, sổ Tâm Sự với Chính Chủ, tiểu thuyết Anne & Ren"
-    }
-  ],
-  "viecTheoDoi": {
-    "viec": "Gặp May ở chỗ bạn hay lướt.",
-    "ghiChu": "Ghé chào May một tiếng nhé!"
-  },
-  "baiTap": {
-    "tenSach": "Khi Sợ Hãi Điều Khiển Tình Yêu",
-    "deBai": "*Khi Sợ Hãi Điều Khiển Tình Yêu*. Sổ tay dành cho người cứ yêu là cố thêm một chút, nhường thêm một chút, rồi có những đêm nằm tự hỏi: mình cố đến thế, sao vẫn chưa đủ?"
-  },
-  "thoiKhoaBieu": [
-    {
-      "mon": "thủ thỉ tâm tình",
-      "noi": "TikTok",
-      "hoc": "May kể bạn nghe những điều mình đang học"
-    },
-    {
-      "mon": "Viết dài",
-      "noi": "Facebook",
-      "hoc": "Bài mới của hai môn: Quý mình và Yêu con"
-    },
-    {
-      "mon": "Kể chuyện",
-      "noi": "YouTube",
-      "hoc": "Truyện cho các em bé cưng, nghe trước giờ ngủ"
-    }
-  ],
   "chu": {
     "tenVo": "Bit by Bit",
     "phuDe": "từng chút một",
-    "viecHomNay": "Việc hôm nay",
-    "ghiLeViecBan": "việc của bạn đó →",
-    "hoiViecBan": "Một việc thật nhỏ của bạn, hôm nay:",
-    "goiYViecBan": "ví dụ: uống một ly nước (trà sữa không tính)",
-    "nutGach": "Gạch!",
-    "daGach": "Thấy chưa, hôm nay đã có một việc xong.",
-    "vietViecKhac": "viết việc khác",
-    "baiMoiNhat": "Bài mới nhất",
-    "baiTap": "Bài tập về nhà ",
-    "nhanCuonNho": "Sổ tay tặng bạn · miễn phí",
-    "deBai": "Đề bài:",
-    "oEmail": "Email để nhận đề",
-    "nutGui": "Gửi mình",
-    "thoiKhoaBieu": "Thời khóa biểu",
-    "cotMon": "Môn",
-    "cotNoi": "Lớp ở đâu",
-    "cotHoc": "Học gì",
-    "cotVao": "Vào lớp",
-    "vaoLop": "Vào lớp →"
+    "baiMoiNhat": "Bài mới",
+    "tatCaBai": "Xem tất cả bài →",
+    "nhanCuonNho": "sổ tay tặng bạn, miễn phí",
+    "oEmail": "Email của bạn",
+    "nutGui": "Gửi sổ tay cho mình",
+    "veMay": "Về May",
+    "docVeMay": "Đọc thêm về May →"
   }
 }

@@ -7,6 +7,32 @@
     "youtube": ""
   },
   "contactEmail": "hello@mayphung.com",
+  "nutTest": {
+    "ten": "Làm test",
+    "url": "/kiem-tra/"
+  },
+  "menu": [
+    {
+      "key": "chu-de",
+      "ten": "Chủ đề",
+      "url": "/viet/"
+    },
+    {
+      "key": "me-con",
+      "ten": "Mẹ & con",
+      "url": "/me-cung-dang-hoc/"
+    },
+    {
+      "key": "o-xuong-may",
+      "ten": "Ở xưởng May",
+      "url": "/o-xuong-may/"
+    },
+    {
+      "key": "ve-may",
+      "ten": "Về May",
+      "url": "/ve-may/"
+    }
+  ],
   "nav": [
     {
       "key": "quy-minh",
@@ -16,7 +42,7 @@
     },
     {
       "key": "me-cung-dang-hoc",
-      "name": "Yêu con",
+      "name": "Mẹ & con",
       "url": "/me-cung-dang-hoc/",
       "sub": "mẹ cũng đang học"
     },
@@ -51,6 +77,8 @@
     "dieuKhoan": "Điều khoản",
     "dongYEmail": "Gửi email là bạn đồng ý nhận thư từ May, hủy nhận lúc nào cũng được.",
     "kyTen": "bit by bit, May",
-    "nhatKyCu": "Nhật ký cũ"
+    "nhatKyCu": "Nhật ký cũ",
+    "moMenu": "Mở menu",
+    "dongMenu": "Đóng menu"
   }
 }

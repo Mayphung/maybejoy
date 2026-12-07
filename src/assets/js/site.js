@@ -22,6 +22,30 @@
     return { s: ng.s, m: ng.m, c: ng.c, n: ng.n };
   };
 
+  /* ---------- Nút menu trên điện thoại ---------- */
+  document.querySelectorAll('.nav-mo').forEach(function (b) {
+    var m = document.getElementById(b.getAttribute('aria-controls'));
+    if (!m) return;
+    var dat = function (mo) {
+      m.classList.toggle('mo', mo);
+      b.setAttribute('aria-expanded', mo ? 'true' : 'false');
+      b.setAttribute('aria-label', mo ? b.dataset.dong : b.dataset.mo);
+    };
+    b.addEventListener('click', function () { dat(!m.classList.contains('mo')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dat(false); });
+    document.addEventListener('click', function (e) { if (!b.contains(e.target) && !m.contains(e.target)) dat(false); });
+  });
+
+  /* ---------- Hiện dần khi cuộn tới (trang chủ, trang cửa) ---------- */
+  var lenDs = document.querySelectorAll('.len');
+  if (lenDs.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('co-js');
+    var nhin = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('thay'); nhin.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    lenDs.forEach(function (el) { nhin.observe(el); });
+  }
+
   /* ---------- Form nhận email ---------- */
   document.querySelectorAll('form.mform').forEach(function (f) {
     var msg = f.nextElementSibling && f.nextElementSibling.classList.contains('form-msg') ? f.nextElementSibling : null;

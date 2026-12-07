@@ -10,6 +10,8 @@ thuToiNay: |
   Khi sắp buột miệng: *"Tại con không nghe lời."*
   Thử dừng một nhịp, nói điều đang xảy ra với mình: *"Mẹ đang mệt vì con chưa làm theo lời mẹ."*
 excerpt: 'Con làm đổ nước, và mình buột miệng: “Tại con!” — trước cả khi kịp nghĩ. Bài này thử nhìn xem vì sao mình dễ đổ lỗi đến thế.'
+cua:
+  - noi-va-ket-noi
 ---
 
 > "Chúng ta không thể thay đổi điều mình chưa nhận ra. Và một khi đã nhận ra, chúng ta khó mà không thay đổi." — Sheryl Sandberg

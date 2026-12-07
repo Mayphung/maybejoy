@@ -6,6 +6,8 @@ the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'Đây là một trong những lời bày tỏ tình cảm và động viên lãng mạn nhất mình từng nghe. Phải “hoàn hảo” là một trong những gánh nặng từ lâu mình phải buông tay.'
+cua:
+  - yeu-va-gan-bo
 ---
 Đây là một trong những lời bày tỏ tình cảm và động viên lãng mạn nhất mình từng nghe.
 

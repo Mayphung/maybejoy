@@ -1,0 +1,62 @@
+{
+  "tieuDe": "Hôm nay bạn đang vướng chuyện gì?",
+  "cua": [
+    {
+      "key": "yeu-va-gan-bo",
+      "ten": "Yêu & gắn bó",
+      "nhan": "cửa số một",
+      "cauHoi": "Sao mình cứ lo khi người ấy im lặng?",
+      "moTa": "Có những lúc người ấy chỉ trả lời chậm một chút, mà lòng mình đã chạy qua mười kịch bản. Góc này dành cho những lúc như vậy.",
+      "anh": "/assets/images/may-quat-do.jpg",
+      "anhMoTa": "May cầm chiếc quạt đỏ che nửa mặt",
+      "baiTest": "gan-ket",
+      "mau": "do-ruou",
+      "url": "/chu-de/yeu-va-gan-bo/"
+    },
+    {
+      "key": "so-va-cang-thang",
+      "ten": "Sợ & căng thẳng",
+      "nhan": "cửa số hai",
+      "cauHoi": "Cáu xong mới tiếc, lần nào cũng vậy.",
+      "moTa": "Khi bị dồn ép, có người nổ tung, có người đóng băng, có người lao đi sửa mọi thứ. Góc này giúp bạn nhận ra mình hay làm gì, rồi tập dừng lại một nhịp.",
+      "anh": "/assets/images/di-vao-suong.jpg",
+      "anhMoTa": "Một người đi vào con đường đầy sương",
+      "baiTest": "cang-thang",
+      "mau": "da",
+      "url": "/chu-de/so-va-cang-thang/"
+    },
+    {
+      "key": "noi-va-ket-noi",
+      "ten": "Nói & kết nối",
+      "nhan": "cửa số ba",
+      "cauHoi": "Muốn nói thật mà sợ thành cãi nhau.",
+      "moTa": "Cùng một ý, nói kiểu này thì hai người gần nhau hơn, nói kiểu kia thì thành chiến tranh lạnh. Góc này là những cách nói và cách nghe để người kia thấy mình được thương.",
+      "anh": "/assets/images/tay-viet-so.jpg",
+      "anhMoTa": "Bàn tay đang viết vào sổ",
+      "baiTest": "yeu-thuong",
+      "mau": "than",
+      "url": "/chu-de/noi-va-ket-noi/"
+    },
+    {
+      "key": "quy-minh",
+      "ten": "Quý mình",
+      "nhan": "cửa số bốn",
+      "cauHoi": "Mình cố vậy, sao vẫn thấy chưa đủ?",
+      "moTa": "Tử tế với chính mình, cưng cái thân, và nhích thêm xíu khi đang muốn bỏ.",
+      "anh": "/assets/images/nam-giua-co.jpg",
+      "anhMoTa": "May nằm dang tay giữa bãi cỏ",
+      "baiTest": "",
+      "mau": "kem",
+      "url": "/quy-minh/"
+    }
+  ],
+  "chu": {
+    "batDau": "Bắt đầu ở đây",
+    "nutTest": "Làm bài test →",
+    "ketQuaEmail": "kết quả gửi về email",
+    "baiTrongGoc": "Bài trong góc này",
+    "itBai": "Góc này còn ít bài. Mỗi tuần May viết thêm một bài mới.",
+    "cuaKhac": "Cửa khác",
+    "tatCaBai": "Tất cả bài viết"
+  }
+}

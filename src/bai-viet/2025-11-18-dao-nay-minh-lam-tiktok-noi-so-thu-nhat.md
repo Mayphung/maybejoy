@@ -6,6 +6,8 @@ the:
   - nhich-xiu
 tamTrang: nhich
 excerpt: 'là mình chẳng hiểu gì về kênh này cả. Mình không lướt clip hay tìm kiếm quán cafe nào chill trên tiktok. Mình không có tiktok trong điện thoại. Mình không chơi tiktok.'
+cua:
+  - so-va-cang-thang
 ---
 là mình chẳng hiểu gì về kênh này cả.
 

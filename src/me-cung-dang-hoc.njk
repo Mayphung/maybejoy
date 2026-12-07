@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Yêu con
-description: 'Môn Yêu con của May: chuyện làm mẹ, hiểu con và hiểu cả những điều mình mang theo từ ngày còn bé. Mẹ cũng đang học.'
+title: Mẹ & con
+description: 'Góc Mẹ & con của May: chuyện làm mẹ, hiểu con và hiểu cả những điều mình mang theo từ ngày còn bé. Mẹ cũng đang học.'
 permalink: /me-cung-dang-hoc/
 css: me
 bodyClass: p-me
@@ -21,6 +21,13 @@ navKey: me-cung-dang-hoc
     <h1 class="serif h1">{{ C.tieuDe | mdInline | safe }}</h1>
     <p style="font-size: 19px; max-width: 640px; margin: 0 auto">{{ m.loiMoDau }}</p>
   </header>
+
+  {% if m.truyen and m.truyen.ten %}
+  <a class="me-truyen" href="/mot-chuyen-thoi-me/">
+    <span class="me-truyen-anh"><img src="{{ m.truyen.anh }}" alt="{{ m.truyen.anhMoTa }}" loading="lazy"></span>
+    <span><span class="hand me-truyen-nhan">{{ m.truyen.tieuDe }}</span><b class="serif">{{ m.truyen.ten }}</b><span class="me-truyen-mo">{{ m.truyen.moTa }}</span><span class="me-truyen-nut">{{ m.truyen.nut }}</span></span>
+  </a>
+  {% endif %}
 
   <div class="g3 promises">
     {% for c in m.cachDoc %}

@@ -8,6 +8,8 @@ excerpt: 'Tự chỉ trích bản thân đến từ đâu, hại thân tâm ra s
 image: /assets/images/tay-viet-so.jpg
 imageAlt: Tay cầm bút viết nhật ký vào cuốn sổ mở, ảnh đen trắng
 draft: false
+cua:
+  - so-va-cang-thang
 ---
 Lagi làm đổ ly nước cam lên sàn nhà.
 

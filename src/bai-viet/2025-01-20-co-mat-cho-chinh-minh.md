@@ -6,6 +6,8 @@ the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'Mình đã luôn cảm thấy bị bỏ rơi. Mình đã luôn cảm thấy cần một người nào đó xuất hiện cho mình. Người có thể thay đổi hiện tại của mình.'
+cua:
+  - yeu-va-gan-bo
 ---
 Mình đã luôn cảm thấy bị bỏ rơi.
 

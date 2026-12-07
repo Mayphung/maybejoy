@@ -6,6 +6,8 @@ the:
   - long-roi
 tamTrang: hoc
 excerpt: 'Làm gì khi cảm thấy căng thẳng, quá tải, lộn xộn và rối trí? Đầu May rất loạn :)). Đó là điều đầu tiên phải thú nhận. Mình làm nhiều thứ khác nhau.'
+cua:
+  - so-va-cang-thang
 ---
 Làm gì khi cảm thấy căng thẳng, quá tải, lộn xộn và rối trí? Đầu May rất loạn :)). Đó là điều đầu tiên phải thú nhận.
 

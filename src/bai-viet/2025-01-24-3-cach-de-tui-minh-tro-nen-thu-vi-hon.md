@@ -6,6 +6,8 @@ the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'Mình đã từng thật nhút nhát, tự tin và rất ngại giao tiếp. Thật khó tin khi nhìn lại quãng đường ấy. Nhất là khi bây giờ mình đã mọc “nanh vuốt” ra rồi.'
+cua:
+  - noi-va-ket-noi
 ---
 Mình đã từng thật nhút nhát, tự tin và rất ngại giao tiếp.
 

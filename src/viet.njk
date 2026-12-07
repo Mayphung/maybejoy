@@ -1,15 +1,26 @@
 ---
 layout: base.njk
-title: Tất cả bài viết
-description: Tất cả bài viết dài của May trên mayphung.com — Quý mình và Yêu con, mới nhất lên đầu.
+title: Chủ đề và tất cả bài viết
+description: "Bốn cửa chủ đề của May: Yêu & gắn bó, Sợ & căng thẳng, Nói & kết nối, Quý mình. Cùng tất cả bài viết, mới nhất lên đầu."
 permalink: /viet/
 css: post
 bodyClass: p-page
+navKey: chu-de
 ---
 <div class="wrap">
   {% include "nav.njk" %}
   <main class="article" id="noi-dung">
-    <h1>{{ site.chu.trangTatCaBai }}</h1>
+    <h1>{{ site.menu[0].ten }}</h1>
+    <div class="cd-luoi">
+      {% for c in chuDe.cua %}
+      <a class="cd-o cd-{{ c.mau }}" href="{{ c.url }}">
+        <span class="cd-tron"><img src="{{ c.anh }}" alt="{{ c.anhMoTa }}" loading="lazy"></span>
+        <span class="cd-ten">{{ c.ten }}</span>
+        <span class="cd-hoi">“{{ c.cauHoi }}”</span>
+      </a>
+      {% endfor %}
+    </div>
+    <h2 class="cd-h2">{{ site.chu.trangTatCaBai }}</h2>
     {% for c in site.nav %}
     {% set ds = collections.posts | byCategory(c.key) %}
     {% if ds.length %}

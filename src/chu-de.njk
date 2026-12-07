@@ -1,0 +1,92 @@
+---
+layout: base.njk
+css: trang-chu
+bodyClass: p-home p-cua
+navKey: chu-de
+pagination:
+  data: collections.trangCua
+  size: 1
+  alias: cua
+permalink: "{{ cua.url }}"
+eleventyComputed:
+  title: "{{ cua.ten }}"
+  description: "{{ cua.moTa }}"
+---
+{% from "macros.njk" import mform with context %}
+{% set D = chuDe %}
+{% set K = kiemTra.chu %}
+{% set bt = kiemTra.bai | ktHien | findBy("ma", cua.baiTest) %}
+{% set bai = collections.posts | byCua(cua.key) %}
+<div class="tc-dau cua-dau-{{ cua.mau }}">
+  <div class="wrap">{% include "nav.njk" %}</div>
+  <header class="tc-hero" id="noi-dung">
+    <div class="tc-vom-bo">
+      <div class="tc-vom"><img src="{{ cua.anh }}" alt="{{ cua.anhMoTa }}" width="900" height="1200" fetchpriority="high"></div>
+      <span class="tc-dan">{{ cua.nhan }}</span>
+    </div>
+    <div class="tc-hero-chu">
+      <p class="cua-vun"><a href="/viet/">{{ site.menu[0].ten }}</a> ›</p>
+      <h1>{{ cua.ten }}</h1>
+      <p class="cua-hoi">“{{ cua.cauHoi }}”</p>
+      <p>{{ cua.moTa }}</p>
+    </div>
+  </header>
+</div>
+
+{% if bt %}
+<section class="tc-khoi wrap-hep len" aria-labelledby="bt-h">
+  <p class="hand cua-batdau">{{ D.chu.batDau }}</p>
+  <a class="tc-tb tb1 cua-test" href="/kiem-tra/{{ bt.ma }}/" data-kt="{{ bt.ma }}">
+    <span class="tc-tron"><img src="{{ cua.anh }}" alt="{{ cua.anhMoTa }}" loading="lazy" width="900" height="1200"></span>
+    <span class="cua-test-chu"><b id="bt-h">{{ bt.tieuDe or bt.ten }}</b><small>{{ bt.ten }} · {{ bt.thoiGian }} · {{ D.chu.ketQuaEmail }}</small></span>
+    <span class="tc-nut cua-nut">{{ D.chu.nutTest }}</span>
+  </a>
+</section>
+{% if bt.buocTiep and bt.buocTiep.chu %}
+{% if "bai-tap" in bt.buocTiep.link %}
+<section class="tc-qua len" aria-labelledby="qua-h" style="margin-top:40px">
+  <div class="tc-qua-trong">
+    {% if trangChu.anhQua %}<div class="tc-so"><img src="{{ trangChu.anhQua }}" alt="{{ trangChu.anhQuaMoTa }}" loading="lazy" width="962" height="1200"></div>{% endif %}
+    <div>
+      <p class="hand tc-qua-nhan">{{ trangChu.chu.nhanCuonNho }}</p>
+      <h2 class="tc-h2" id="qua-h"><i>{{ trangChu.baiTap.tenSach }}</i></h2>
+      <p class="tc-qua-p">{{ trangChu.baiTap.deBai | mdInline | safe }}</p>
+      {{ mform("email-qua", trangChu.chu.oEmail, trangChu.chu.nutGui, "qua") }}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="wrap-hep len" style="margin-top:24px">
+  <div class="cua-buoc">
+    <p>{{ bt.buocTiep.chu | mdInline | safe }}</p>
+    <a class="tc-link" href="{{ bt.buocTiep.link }}">{{ bt.buocTiep.nut }} →</a>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endif %}
+
+<section class="tc-khoi wrap-hep len" aria-labelledby="ds-h">
+  <h2 class="tc-h2" id="ds-h">{{ D.chu.baiTrongGoc }}</h2>
+  <div class="cua-ds">
+    {% for p in bai %}
+    <a class="cua-bai" href="{{ p.url }}">
+      {% if p.data.image %}<span class="cua-bai-anh"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt }}" loading="lazy"></span>{% else %}<span class="cua-bai-anh cua-bai-chu cua-{{ cua.mau }}" aria-hidden="true">{{ loop.index }}</span>{% endif %}
+      <span><b>{{ p.data.title }}</b><small>{{ p.date | dateDots }} · {{ p.content | readMin }} phút đọc</small></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% if bai.length < 5 %}<p class="hand cua-it">{{ D.chu.itBai }}</p>{% endif %}
+</section>
+
+<section class="tc-khoi wrap-hep len" aria-labelledby="khac-h" style="padding-bottom:64px">
+  <h2 class="tc-h2" id="khac-h" style="font-size:26px">{{ D.chu.cuaKhac }}</h2>
+  <div class="cua-khac">
+    {% for c in D.cua %}{% if c.key != cua.key %}<a class="cua-chip cua-{{ c.mau }}" href="{{ c.url }}">{{ c.ten }} →</a>{% endif %}{% endfor %}
+  </div>
+</section>
+
+<div class="tc-chan"><div class="wrap">
+  <p class="tc-ky">{{ site.chu.kyTen }}</p>
+  {% include "foot.njk" %}
+</div></div>

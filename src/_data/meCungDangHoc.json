@@ -1,6 +1,14 @@
 {
   "hienThuToiNay": false,
   "loiMoDau": "Không ai sinh ra đã biết làm mẹ, mình cũng vậy. Có Lagi rồi, mình mới bắt đầu học: vì sao con bướng, vì sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn lên. Ở đây là những điều mình đang học và thử mỗi ngày cùng con, có điều làm được, cũng có điều phải làm lại.",
+  "truyen": {
+    "tieuDe": "Truyện trước giờ ngủ",
+    "ten": "Một chuyện thôi mẹ!",
+    "moTa": "Truyện kể trước giờ ngủ, sách Cappu & Lucia, và một ngôi làng có cây biết nói cùng mười chú mèo.",
+    "anh": "/assets/images/sach-cappu-ngoi-sao.jpg",
+    "anhMoTa": "Bìa sách Cappu và những ngôi sao",
+    "nut": "Vào nghe truyện →"
+  },
   "cachDoc": [
     {
       "ten": "Có khi mẹ mệt",
@@ -42,7 +50,7 @@
   "viDuThuToiNay": "Khi con bực bội: *“Tại mẹ không mua đồ chơi cho con!”*\n\nMẹ thử gọi tên điều con đang cảm thấy: *“Con thất vọng vì không được mua đồ chơi, phải không?”*\n\nCon có thể vẫn khóc. Không sao. Mình đang giúp con gọi tên điều con đang cảm thấy.",
   "chu": {
     "dongNho": "mẹ cũng đang học",
-    "tieuDe": "Yêu *con*",
+    "tieuDe": "Mẹ & *con*",
     "baiMoiNhat": "Bài mới nhất",
     "docBai": "Đọc bài",
     "toanBo": "Toàn bộ",

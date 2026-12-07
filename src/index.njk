@@ -1,165 +1,123 @@
 ---
 layout: base.njk
-css: home
+css: trang-chu
 bodyClass: p-home
 ---
 {% from "macros.njk" import mform with context %}
 {% set t = trangChu %}
 {% set C = trangChu.chu %}
-{% set check %}<svg class="tick" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#A8522B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 L12 24 L27 5"/></svg>{% endset %}
-{% set socialMap = { "TikTok": site.social.tiktok, "Facebook": site.social.facebook, "YouTube": site.social.youtube } %}
-<div class="vo">
-  {% include "nav.njk" %}
-
-  <main class="sheet" id="noi-dung">
-    <h1 class="sr-only">May Phung — Bit by Bit</h1>
-
-    <!-- NHÃN VỞ + ẢNH THẺ -->
-    <div class="g-top">
-      <div class="label">
-        <div style="text-align: center; margin-bottom: 14px">
-          <div class="script" style="font-size: 64px; line-height: 72px; color: #6E2A34; font-weight: 700">{{ C.tenVo }}</div>
-          <div class="hand" style="font-size: 20px; line-height: 24px; color: #A8522B">{{ C.phuDe }}</div>
-        </div>
-        {% for f in t.nhan %}<div class="field"><b>{{ f.nhan }}:</b><span>{{ f.giaTri }}</span></div>{% endfor %}
-      </div>
-      {% if t.anhThe %}
-      <div class="photo-col">
-        <figure class="pol" style="transform: rotate(5deg)">
-          <div class="tape"></div>
-          <img src="{{ t.anhThe }}" alt="{{ t.anhTheMoTa }}" width="1069" height="1200" fetchpriority="high">
-          <figcaption class="hand">{{ t.anhTheChuThich }}</figcaption>
-        </figure>
-      </div>
-      {% endif %}
+{% set D = chuDe %}
+<div class="tc-dau">
+  <div class="wrap">{% include "nav.njk" %}</div>
+  <header class="tc-hero" id="noi-dung">
+    <div class="tc-vom-bo">
+      <div class="tc-vom"><img src="{{ t.anhDau }}" alt="{{ t.anhDauMoTa }}" width="900" height="1200" fetchpriority="high"></div>
+      {% if t.nhanAnh %}<span class="tc-dan">{{ t.nhanAnh }}</span>{% endif %}
     </div>
-
-    <p class="hand intro">{{ t.loiChao }}</p>
-
-    <!-- KIỂM TRA MIỆNG -->
-    {% if kiemTra.hienTrangChu and (kiemTra.bai | ktHien).length %}
-    <section style="margin-top: 72px" id="kiem-tra" aria-labelledby="kt-h">
-      <h2 class="script sec-h" id="kt-h"><span class="ul">{{ kiemTra.chu.tieuDe }}</span></h2>
-      {% if kiemTra.chu.ghiTay %}<p class="hand kt-ghi">{{ kiemTra.chu.ghiTay }}</p>{% endif %}
-      {% include "kiem-tra-the.njk" %}
-    </section>
-    {% endif %}
-
-    <!-- NGÀY THÁNG -->
-    <div style="text-align: center; margin: 64px 0 8px">
-      <div class="script h-date" id="hom-nay">Hôm nay</div>
-      <h2 class="script day-title">{{ C.viecHomNay }}</h2>
+    <div class="tc-hero-chu">
+      <h1>{{ t.tieuDe | mdInline | safe }}</h1>
+      <p>{{ t.loiMo }}</p>
+      <a class="tc-nut" href="{{ t.linkTest or '/kiem-tra/' }}">{{ t.nutTest }}</a>
+      {% if t.ghiChuTest %}<p class="hand tc-ghi">{{ t.ghiChuTest }}</p>{% endif %}
     </div>
-
-    <!-- DANH SÁCH VIỆC -->
-    <div class="tasks" style="margin-top: 32px">
-      <div class="item done" data-i="0" data-default="1">
-        <button class="box" type="button" aria-pressed="true" aria-label="Đánh dấu: {{ t.viecDau.viec }}">{{ check | safe }}</button>
-        <div>
-          <div class="task"><span>{{ t.viecDau.viec }}</span></div>
-          <div class="sub">{{ t.viecDau.ghiChu }}</div>
-        </div>
-        <div></div>
-      </div>
-
-      {% for v in t.viecChuyenMuc %}
-      {% set c = site.nav | navItem(v.chuyenMuc) %}
-      <div class="item" data-i="{{ loop.index }}">
-        {% if v.ghiLe %}<div class="margin-note">{{ v.ghiLe }}</div>{% endif %}
-        <button class="box" type="button" aria-pressed="false" aria-label="Đánh dấu: {{ v.viec }}">{{ check | safe }}</button>
-        <div>
-          <div class="task"><span>{{ v.viec }}</span></div>
-          <div class="sub">{{ v.ghiChu }}</div>
-          {% if c %}<a class="tag" href="{{ c.url }}">{{ c.name }} <span class="serif" style="font-weight: 300; font-style: italic">· {{ c.sub }}</span> →</a>{% endif %}
-        </div>
-        {% set key = v.chuyenMuc %}{% include "doodle.njk" %}
-      </div>
-      {% endfor %}
-
-      {% if site.social.tiktok or site.social.facebook or site.social.youtube %}
-      <div class="item" data-i="5">
-        <button class="box" type="button" aria-pressed="false" aria-label="Đánh dấu: {{ t.viecTheoDoi.viec }}">{{ check | safe }}</button>
-        <div>
-          <div class="task"><span>{{ t.viecTheoDoi.viec }}</span></div>
-          <div class="sub">{{ t.viecTheoDoi.ghiChu }}</div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px">
-            {% for name, url in socialMap %}{% if url %}<a class="soc" href="{{ url }}" target="_blank" rel="me noopener" data-tick="5">{{ name }}</a>{% endif %}{% endfor %}
-          </div>
-        </div>
-        <div></div>
-      </div>
-      {% endif %}
-
-      <!-- việc của bạn -->
-      <div class="item mine" data-i="mine">
-        <div class="margin-note">{{ C.ghiLeViecBan }}</div>
-        <div class="box dashed" aria-hidden="true">{{ check | safe }}</div>
-        <div>
-          <form class="mine-open" id="mine-form">
-            <label class="task" for="viec-cua-ban" style="display: block">{{ C.hoiViecBan }}</label>
-            <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; max-width: 640px">
-              <input id="viec-cua-ban" class="inp" type="text" placeholder="{{ C.goiYViecBan }}" maxlength="120" autocomplete="off">
-              <button class="btn" type="submit">{{ C.nutGach }}</button>
-            </div>
-          </form>
-          <div class="mine-done" hidden>
-            <div class="task"><span id="mine-text"></span></div>
-            <div class="sub">{{ C.daGach }} <button type="button" id="mine-undo" class="linkbtn">{{ C.vietViecKhac }}</button></div>
-          </div>
-        </div>
-        <div></div>
-      </div>
-    </div>
-
-    <!-- TRANG MỚI NHẤT -->
-    {% set moi = collections.moiNhat | limit(3) %}
-    {% if moi.length %}
-    <section style="margin-top: 96px" aria-labelledby="moi-h">
-      <h2 class="script sec-h" id="moi-h"><span class="ul">{{ C.baiMoiNhat }}</span></h2>
-      <ul class="moi">
-        {% for it in moi %}
-        {% set c = site.nav | navItem(it.data.category or "quy-minh") %}{% if not c %}{% set c = site.nav | navItem("quy-minh") %}{% endif %}
-        <li>
-          <a href="{{ it.url if it.data.title else c.url }}">
-            <span class="moi-t">{{ it.data.title or it.data.chu }}</span>
-            <span class="moi-m">{% if it.data.title %}{{ it.date | dateDots }} · {% endif %}{{ c.name }} →</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-
-    <!-- BÀI TẬP VỀ NHÀ -->
-    <section style="margin-top: 96px" id="bai-tap" aria-labelledby="bt-h">
-      <h2 class="script sec-h" id="bt-h"><span class="ul">{{ C.baiTap }}</span></h2>
-      <div class="g-hw">
-        <div class="hide-s booklet">
-          <div style="font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #F0B892; line-height: 16px">{{ C.nhanCuonNho }}</div>
-          <div class="serif" style="font-size: 22px; line-height: 28px; font-weight: 600">{{ t.baiTap.tenSach }}</div>
-        </div>
-        <div>
-          <p style="margin: 0 0 16px; max-width: 600px"><b style="font-weight: 600; color: #6E2A34">{{ C.deBai }}</b> {{ t.baiTap.deBai | mdInline | safe }}</p>
-          {{ mform("email-bt", C.oEmail, C.nutGui, "qua", "", "font-family: 'Be Vietnam Pro', sans-serif") }}
-        </div>
-      </div>
-    </section>
-
-    <!-- THỜI KHOÁ BIỂU -->
-    {% if site.social.tiktok or site.social.facebook or site.social.youtube %}
-    <section style="margin-top: 96px" id="thoi-khoa-bieu" aria-labelledby="tkb-h">
-      <h2 class="script sec-h" id="tkb-h" style="margin-bottom: 24px"><span class="ul">{{ C.thoiKhoaBieu }}</span></h2>
-      <table class="tkb">
-        <thead><tr><th scope="col">{{ C.cotMon }}</th><th scope="col">{{ C.cotNoi }}</th><th scope="col" class="c3">{{ C.cotHoc }}</th><th scope="col"><span class="hide-s">{{ C.cotVao }}</span></th></tr></thead>
-        <tbody>
-          {% for r in t.thoiKhoaBieu %}{% if socialMap[r.noi] %}
-          <tr><td><b style="font-weight: 600; color: #6E2A34">{{ r.mon }}</b></td><td>{{ r.noi }}</td><td class="c3">{{ r.hoc }}</td><td><a href="{{ socialMap[r.noi] }}" target="_blank" rel="me noopener" style="font-weight: 500; display: inline-block; padding: 10px 0">{{ C.vaoLop }}</a></td></tr>
-          {% endif %}{% endfor %}
-        </tbody>
-      </table>
-    </section>
-    {% endif %}
-
-    <div style="margin-top: 96px">{% include "foot.njk" %}</div>
-  </main>
+  </header>
 </div>
+
+{% if t.nghi and t.nghi.length %}
+<div class="tc-chay" aria-hidden="true"><div class="tc-chay-trong">
+  {%- for lap in [1, 2] %}{% for c in t.nghi %}<span>{{ c }}</span>{% endfor %}{% endfor -%}
+</div></div>
+{% endif %}
+
+{% set dsTest = kiemTra.bai | ktHien %}
+{% if dsTest.length %}
+<section class="tc-khoi wrap-hep len" id="bai-test" aria-labelledby="test-h">
+  <h2 class="tc-h2" id="test-h">{{ t.tieuDeTest | mdInline | safe }}</h2>
+  <div class="tc-test">
+    {% for b in dsTest %}
+    {% set cuaB = D.cua | findBy("baiTest", b.ma) %}
+    <a class="tc-tb tb{{ loop.index }}" href="/kiem-tra/{{ b.ma }}/" data-kt="{{ b.ma }}">
+      <span class="tc-tron"><img src="{{ cuaB.anh if cuaB else t.anhThe }}" alt="{{ cuaB.anhMoTa if cuaB else t.anhTheMoTa }}" loading="lazy" width="900" height="1200"></span>
+      <span><b>{{ b.tieuDe or b.ten }}</b><small>{{ b.ten }} · {{ b.thoiGian }}</small></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section aria-labelledby="cua-h">
+  <div class="wrap-hep"><h2 class="tc-h2" id="cua-h">{{ D.tieuDe }}</h2></div>
+  <div class="tc-cua-ds">
+    {% for c in D.cua %}
+    <a class="tc-cua cua-{{ c.mau }} len" href="{{ c.url }}">
+      <span class="tc-cua-trong">
+        <span class="tc-cua-tron"><img src="{{ c.anh }}" alt="{{ c.anhMoTa }}" loading="lazy" width="900" height="1200"></span>
+        <span class="hand tc-cua-nhan">{{ c.nhan }}</span>
+        <span class="tc-cua-hoi">“{{ c.cauHoi }}”</span>
+        <span class="tc-cua-ten">{{ c.ten }} →</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="tc-qua len" id="bai-tap" aria-labelledby="qua-h">
+  <div class="tc-qua-trong">
+    {% if t.anhQua %}<div class="tc-so"><img src="{{ t.anhQua }}" alt="{{ t.anhQuaMoTa }}" loading="lazy" width="962" height="1200"></div>{% endif %}
+    <div>
+      <p class="hand tc-qua-nhan">{{ C.nhanCuonNho }}</p>
+      <h2 class="tc-h2" id="qua-h"><i>{{ t.baiTap.tenSach }}</i></h2>
+      <p class="tc-qua-p">{{ t.baiTap.deBai | mdInline | safe }}</p>
+      {{ mform("email-qua", C.oEmail, C.nutGui, "qua") }}
+    </div>
+  </div>
+</section>
+
+{% set moi = collections.posts | limit(6) %}
+{% if moi.length %}
+<section class="tc-khoi len" aria-labelledby="moi-h">
+  <div class="wrap-hep tc-dong"><h2 class="tc-h2" id="moi-h">{{ C.baiMoiNhat }}</h2><a href="/viet/" class="tc-link">{{ C.tatCaBai }}</a></div>
+  <div class="tc-ray">
+    {% for p in moi %}
+    {% set c0 = D.cua | findBy("key", (p.data.cua or [])[0]) %}
+    {% if not c0 %}{% set c0 = D.cua | findBy("key", p.data.category) %}{% endif %}
+    {% set nhom = site.nav | navItem(p.data.category) %}
+    <a class="tc-bai" href="{{ p.url }}">
+      <span class="tc-bai-anh"><img src="{{ p.data.image or (c0.anh if c0 else t.anhThe) }}" alt="{{ p.data.imageAlt if p.data.image else (c0.anhMoTa if c0 else t.anhTheMoTa) }}" loading="lazy"></span>
+      <span class="tc-bai-chu"><b>{{ p.data.title }}</b><small>{{ c0.ten if c0 else (nhom.name if nhom else '') }}</small></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="tc-khoi wrap-hep len" aria-labelledby="me-h">
+  <div class="tc-me">
+    <a class="tc-me-anh" href="/me-cung-dang-hoc/"><img src="{{ t.me.anh }}" alt="{{ t.me.anhMoTa }}" loading="lazy"></a>
+    <div>
+      <p class="hand tc-me-ghi">{{ t.me.ghi }}</p>
+      <h2 class="tc-h2" id="me-h"><i>{{ t.me.ten }}</i></h2>
+      <p>{{ t.me.moTa }}</p>
+      <a class="tc-link" href="/me-cung-dang-hoc/">{{ t.me.nut }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="tc-ve len" aria-labelledby="ve-h">
+  <div class="wrap-hep tc-ve-trong">
+    <div class="tc-hocba">
+      <div class="tc-hocba-ten"><span class="script">{{ C.tenVo }}</span><span class="hand">{{ C.phuDe }}</span></div>
+      {% for f in t.nhan %}<div class="tc-dongba"><b>{{ f.nhan }}</b><span>{{ f.giaTri }}</span></div>{% endfor %}
+    </div>
+    <div>
+      <h2 class="tc-h2" id="ve-h">{{ C.veMay }}</h2>
+      {% if t.loiChao %}<p>{{ t.loiChao }}</p>{% endif %}
+      <a class="tc-link" href="/ve-may/">{{ C.docVeMay }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="tc-chan"><div class="wrap">
+  <p class="tc-ky">{{ site.chu.kyTen }}</p>
+  {% include "foot.njk" %}
+</div></div>

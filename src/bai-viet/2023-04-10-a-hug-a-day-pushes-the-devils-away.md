@@ -5,6 +5,8 @@ category: me-cung-dang-hoc
 the:
   - gan-nhau
 excerpt: 'Thầy Thích Nhất Hạnh có nói rằng nếu khi ôm ai đó đủ lâu và ta hít thở thật sâu, người đó sẽ cảm thấy hạnh phúc và sẽ sống lâu hơn một chút.'
+cua:
+  - yeu-va-gan-bo
 ---
 Thầy Thích Nhất Hạnh có nói rằng nếu khi ôm ai đó đủ lâu và ta hít thở thật sâu, người đó sẽ cảm thấy hạnh phúc và sẽ sống lâu hơn một chút.
 

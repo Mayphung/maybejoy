@@ -1,8 +1,14 @@
+{%- set nhomNav = { "quy-minh": "chu-de", "chu-de": "chu-de", "me-cung-dang-hoc": "me-con", "mot-chuyen-thoi-me": "me-con", "o-xuong-may": "o-xuong-may", "ve-may": "ve-may" } %}
+{%- set navOn = nhomNav[navKey] %}
 <nav class="nav" aria-label="Điều hướng chính">
   <a class="brand" href="/"><span class="b1">may</span><span class="b2">· bit by bit</span></a>
-  <div class="navlinks">
-    {%- for c in site.nav %}
-    <a class="navl{% if navKey == c.key %} on{% endif %}" href="{{ c.url }}"{% if navKey == c.key %} aria-current="page"{% endif %}>{{ c.name }}</a>
-    {%- endfor %}
+  <div class="nav-r">
+    <div class="navlinks" id="menu-chinh">
+      {%- for c in site.menu %}
+      <a class="navl{% if navOn == c.key %} on{% endif %}" href="{{ c.url }}"{% if navOn == c.key %} aria-current="page"{% endif %}>{{ c.ten }}</a>
+      {%- endfor %}
+    </div>
+    {% if site.nutTest and site.nutTest.ten %}<a class="nav-test" href="{{ site.nutTest.url }}">{{ site.nutTest.ten }}</a>{% endif %}
+    <button class="nav-mo" type="button" aria-controls="menu-chinh" aria-expanded="false" aria-label="{{ site.chu.moMenu }}" data-mo="{{ site.chu.moMenu }}" data-dong="{{ site.chu.dongMenu }}"><span></span></button>
   </div>
 </nav>

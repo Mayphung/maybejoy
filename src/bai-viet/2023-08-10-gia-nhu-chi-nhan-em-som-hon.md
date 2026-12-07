@@ -6,6 +6,8 @@ the:
   - long-roi
 tamTrang: hoc
 excerpt: 'về những biến cố chị gặp phải, về những đau khổ, dằn vặt của chị, về những hoài nghi, những chất vấn, và những gì chị đã học được.'
+cua:
+  - yeu-va-gan-bo
 ---
 về những biến cố chị gặp phải,
 về những đau khổ, dằn vặt của chị,

@@ -6,6 +6,8 @@ the:
   - minh-dang
 tamTrang: hoc
 excerpt: 'việc nhảy vào cho ý kiến khi có ai đó than thở thật cám dỗ hết sức!'
+cua:
+  - noi-va-ket-noi
 ---
 việc nhảy vào cho ý kiến khi có ai đó than thở thật cám dỗ hết sức!
 

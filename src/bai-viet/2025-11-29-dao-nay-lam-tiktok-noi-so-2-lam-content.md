@@ -6,6 +6,8 @@ the:
   - nhich-xiu
 tamTrang: nhich
 excerpt: 'Mình thích làm content. Nhưng làm content để đăng tiktok hàng ngày, hay 3 lần mỗi tuần, là một áp lực không nhỏ.'
+cua:
+  - so-va-cang-thang
 ---
 Mình thích làm content.
 

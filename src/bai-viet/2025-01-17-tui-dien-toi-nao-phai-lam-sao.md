@@ -6,6 +6,8 @@ the:
   - long-roi
 tamTrang: hoc
 excerpt: 'Có những câu nói xuyên tim. Có những hành động làm mình nổi đóa. Có những chuyện điên đứ đừ! Cứ tưởng như mình sẽ mang cơn tức này trong mình mãi mãi về sau!'
+cua:
+  - so-va-cang-thang
 ---
 Có những câu nói xuyên tim.
 

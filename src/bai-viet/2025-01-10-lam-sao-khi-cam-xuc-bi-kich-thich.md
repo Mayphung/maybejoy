@@ -6,6 +6,8 @@ the:
   - long-roi
 tamTrang: hoc
 excerpt: 'Bước đầu tiên: hít thở. Bước thứ hai: nhận ra cảm xúc mình đang bị kích thích. Bước thứ ba: quan sát. Bước thứ tư: nhận ra yếu tố nào kích thích mình.'
+cua:
+  - so-va-cang-thang
 ---
 ### Bước đầu tiên: hít thở. Bước thứ hai: nhận ra cảm xúc mình đang bị kích thích. Bước thứ ba: quan sát. Bước thứ tư: nhận ra yếu tố nào kích thích mình. Bước thứ 5: quay lại bước đầu tiên.
 
