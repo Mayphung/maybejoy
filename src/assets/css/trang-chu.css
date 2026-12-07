@@ -339,3 +339,8 @@ body.pm-giay .tc-me-anh{transform:rotate(-3deg)}
 @media (min-width:901px){body.pm-giay .tc-cua-ds{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Menu điện thoại: chữ sáng trên nền đỏ rượu */
 @media (max-width:900px){body[class*="pm-"] .tc-dau .navl,body[class*="pm-"] .tc-dau .navl:hover{color:var(--cream)}body[class*="pm-"] .tc-dau .navl.on{color:#F0C7AE}}
+
+/* Khối màu giữa trang chủ: dải hồng đất sau ba cửa để tách bớt khoảng trắng */
+body.pm-giay .tc-cua-khoi{background:#F2DCD1;padding:64px 0 72px;margin-top:56px}
+body.pm-giay .tc-cua-khoi + .tc-qua{border-top:1px solid rgba(110,42,52,.12)}
+@media (max-width:820px){body.pm-giay .tc-cua-khoi{padding:44px 0 52px;margin-top:40px}}
