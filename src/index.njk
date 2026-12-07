@@ -17,7 +17,7 @@ bodyClass: p-home pm-giay
     </figure>
     <div class="tc-hero-chu">
       <h1>{{ t.tieuDe | mdInline | safe }}</h1>
-      <p>{{ t.loiMo }}</p>
+      <div class="tc-loimo">{% for d in t.loiMo.split("\n\n") %}<p>{{ d }}</p>{% endfor %}</div>
       <a class="tc-nut" href="{{ t.linkTest or '/kiem-tra/' }}">{{ t.nutTest }}</a>
       {% if t.ghiChuTest %}<p class="hand tc-ghi">{{ t.ghiChuTest }}</p>{% endif %}
     </div>

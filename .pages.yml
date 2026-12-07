@@ -111,7 +111,7 @@ content:
       - { name: anhDauChuThich, label: "Chú thích viết tay dưới ảnh đầu trang", type: string }
       - { name: nhanAnh, label: "Miếng ghi chú viết tay dán trên ảnh", type: string }
       - { name: tieuDe, label: "Câu mở lớn đầu trang (*chữ nghiêng màu hồng* giữa hai dấu sao)", type: text }
-      - { name: loiMo, label: Đoạn ngắn dưới câu mở, type: text }
+      - { name: loiMo, label: "Đoạn dưới câu mở (muốn tách đoạn thì để một dòng trống)", type: text }
       - { name: nutTest, label: Chữ trên nút làm test, type: string }
       - { name: linkTest, label: "Nút làm test dẫn tới (vd: /kiem-tra/gan-ket/)", type: string }
       - { name: ghiChuTest, label: Dòng viết tay dưới nút, type: string }
