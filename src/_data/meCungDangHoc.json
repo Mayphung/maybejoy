@@ -1,6 +1,5 @@
 {
-  "hienThuToiNay": false,
-  "loiMoDau": "Không ai sinh ra đã biết làm mẹ, mình cũng vậy. Có Lagi rồi, mình mới bắt đầu học: vì sao con bướng, vì sao mình dễ cáu, và làm sao để hai mẹ con cùng lớn lên. Ở đây là những điều mình đang học và thử mỗi ngày cùng con, có điều làm được, cũng có điều phải làm lại.",
+  "loiMoDau": "Không ai sinh ra đã biết làm mẹ. Có Lagi rồi, mình mới bắt đầu học ti tỉ thứ: làm sao để con phát triển tốt, làm sao để mình không kiệt sức, làm sao để hai mẹ con cùng lớn lên. \nỞ đây là những điều mình đang học và thử cùng con mỗi ngày, có điều làm được mượt mà, có điều phải tự nhắc bản thân miết. ",
   "truyen": {
     "tieuDe": "Truyện trước giờ ngủ",
     "ten": "Một chuyện thôi mẹ!",
@@ -47,6 +46,7 @@
       "moTaAnh": "Mẹ giúp con tập xe"
     }
   ],
+  "hienThuToiNay": false,
   "viDuThuToiNay": "Khi con bực bội: *“Tại mẹ không mua đồ chơi cho con!”*\n\nMẹ thử gọi tên điều con đang cảm thấy: *“Con thất vọng vì không được mua đồ chơi, phải không?”*\n\nCon có thể vẫn khóc. Không sao. Mình đang giúp con gọi tên điều con đang cảm thấy.",
   "chu": {
     "dongNho": "mẹ cũng đang học",
