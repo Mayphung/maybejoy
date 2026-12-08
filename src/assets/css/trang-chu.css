@@ -101,7 +101,7 @@ body.p-home{background:var(--cream)}
 
 /* chân trang */
 .tc-chan{background:var(--burgundy);color:var(--cream)}
-.tc-ky{font-family:'Lora',Georgia,serif;font-style:italic;font-size:26px;margin:0;padding-top:36px}
+.tc-ky{font-family:'Lora',Georgia,serif;font-style:italic;font-size:26px;margin:0;padding-top:36px;text-align:center}
 .tc-chan .foot{padding-top:12px}
 .tc-chan .foot a,.tc-chan .foot span{color:var(--cream)}
 .tc-chan .foot a:hover{color:var(--hong-dat)}
@@ -269,7 +269,7 @@ body.pm-giay .tc-bai{background:#FFFCF7;border:1px solid #E6D6C4}
 body.pm-giay .tc-me-anh{box-shadow:12px 12px 0 #D8CFC2}
 body.pm-giay .tc-hocba{box-shadow:8px 8px 0 #C1653A}
 body.pm-giay .tc-chan{border-top:1.5px solid #6E2A34}
-body.pm-giay .tc-ky{font-size:clamp(44px,9vw,104px);line-height:1;padding-top:44px;color:#6E2A34}
+body.pm-giay .tc-ky{font-size:clamp(18px,3vw,35px);line-height:1.2;padding-top:40px;color:#6E2A34}
 body.pm-giay .cua-dau-do-ruou,body.pm-giay .cua-dau-da,body.pm-giay .cua-dau-than{background:transparent}
 body.pm-giay .cua-buoc{background:#FFFCF7;border:1px solid #E6D6C4}
 body.pm-giay .cua-bai-chu{background:#EFE4D6}
