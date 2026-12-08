@@ -20,7 +20,7 @@
   "tieuDeTest": "*dành vài phút cho mình*",
   "ghiLe": {
     "test": "bắt đầu từ đây nhé ↓",
-    "cua": "cứ chọn đại một cửa",
+    "cua": "chọn đại cũng được ",
     "qua": "tặng bạn",
     "baiMoi": "vuốt ngang, xem thêm nhé →"
   },
@@ -61,20 +61,6 @@
       "giaTri": "kiên nhẫn 😅"
     }
   ],
-  "anhThe": "/assets/images/anh-the-bai-bien.jpg",
-  "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
-  "anhTheChuThich": "đang nghĩ xem mai nhích hướng nào",
-  "chu": {
-    "tenVo": "Bit by Bit",
-    "phuDe": "từng chút một",
-    "baiMoiNhat": "Bài mới",
-    "tatCaBai": "Xem tất cả →",
-    "nhanCuonNho": "gửi bạn một cuốn sổ tay ",
-    "oEmail": "Email của bạn",
-    "nutGui": "Gửi sổ tay cho mình",
-    "veMay": "Về May",
-    "docVeMay": "Đọc thêm về May →"
-  },
   "anhTest": [
     {
       "ma": "gan-ket",
@@ -91,5 +77,19 @@
       "anh": "/assets/images/kep-mau-sinh-to.jpg",
       "moTa": "Ly sinh tố bên hộp bút màu"
     }
-  ]
+  ],
+  "anhThe": "/assets/images/anh-the-bai-bien.jpg",
+  "anhTheMoTa": "May trên bãi biển, nhìn ra xa",
+  "anhTheChuThich": "đang nghĩ xem mai nhích hướng nào",
+  "chu": {
+    "tenVo": "Bit by Bit",
+    "phuDe": "từng chút một",
+    "baiMoiNhat": "Bài mới",
+    "tatCaBai": "Xem tất cả →",
+    "nhanCuonNho": "gửi bạn một cuốn sổ tay ",
+    "oEmail": "Email của bạn",
+    "nutGui": "Gửi sổ tay cho mình",
+    "veMay": "Về May",
+    "docVeMay": "Đọc thêm về May →"
+  }
 }
