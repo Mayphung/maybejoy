@@ -234,23 +234,43 @@ async function xacNhanDon(env, don, nguon) {
   don.nguon = nguon;
   await env.DB.put(`don:${don.ma}`, JSON.stringify(don), { expirationTtl: 3650 * NGAY });
   const sp = sanPham(don.sp);
-  if (don.phong) {
-    const ds = (await env.DB.get(`mua:${don.email}`, "json")) || [];
-    if (!ds.includes(don.phong)) ds.push(don.phong);
-    await env.DB.put(`mua:${don.email}`, JSON.stringify(ds));
-    await guiChiaKhoa(env, don);
-  } else if (sp?.datTruoc) {
-    await guiDatTruoc(env, don, sp);
+  // Gửi thư cho người mua; lỗi gì cũng đi tiếp để May vẫn nhận được thư báo đơn
+  let daGui = null;
+  try {
+    if (don.phong) {
+      const ds = (await env.DB.get(`mua:${don.email}`, "json")) || [];
+      if (!ds.includes(don.phong)) ds.push(don.phong);
+      await env.DB.put(`mua:${don.email}`, JSON.stringify(ds));
+      daGui = await guiChiaKhoa(env, don);
+    } else if (sp?.datTruoc) {
+      daGui = await guiDatTruoc(env, don, sp);
+    }
+  } catch (e) {
+    console.log("Lỗi khi gửi thư cho người mua", don.ma, String(e));
+    daGui = false;
   }
-  if (env.EMAIL_MAY) {
-    const yes = sp?.thuongHieu === "yes";
-    await guiEmail(env, {
-      to: env.EMAIL_MAY,
-      subject: `🎉 ${sp?.datTruoc ? "Đơn đặt trước" : "Đơn mới"}${yes ? " (yeswithmay)" : ""}: ${don.ten} · ${tien(don.gia)}`,
-      html: khungEmail(`<p>Có đơn mới vừa thanh toán xong.</p><p><strong>${esc(don.ten)}</strong> · ${tien(don.gia)}<br>Người mua: ${esc(don.email)}<br>Mã đơn: ${don.ma}<br>Xác nhận bởi: ${nguon}${tenNguon(don) ? `<br>Đến từ: ${esc(tenNguon(don))}` : ""}</p><p>${don.phong ? "Web đã tự gửi chìa khóa cho người mua." : "Web đã tự gửi thư xác nhận đặt trước cho người mua."}</p>`),
-    });
-  }
+  const yes = sp?.thuongHieu === "yes";
+  const loai = sp?.datTruoc ? "Đơn đặt trước" : "Đơn mới";
+  const thuNguoiMua = don.phong ? "chìa khóa" : "thư xác nhận đặt trước";
+  const ketQuaThu = daGui === null ? "" : daGui
+    ? `<p>✅ Web đã tự gửi ${thuNguoiMua} cho người mua.</p>`
+    : `<p style="color:#A8522B"><strong>⚠️ Chưa gửi được ${thuNguoiMua} cho người mua.</strong> May vào <a href="${SITE}/quan-ly/">trang quản lý</a>, tìm mã ${don.ma}, bấm "Gửi lại chìa khóa". Nếu vẫn không được thì nhắn Claude xem giúp.</p>`;
+  await baoMay(env,
+    `${daGui === false ? "⚠️ Chưa gửi được thư · " : "🎉 "}${loai}${yes ? " (yeswithmay)" : ""}: ${don.ten} · ${tien(don.gia)}`,
+    `<p>Có đơn vừa thanh toán xong.</p><p><strong>${esc(don.ten)}</strong> · ${tien(don.gia)}<br>Người mua: ${esc(don.email)}<br>Lúc: ${gioVN(don.nhanLuc)}<br>Mã đơn: ${don.ma}<br>Xác nhận bởi: ${esc(nguon)}${tenNguon(don) ? `<br>Đến từ: ${esc(tenNguon(don))}` : ""}</p>${ketQuaThu}`);
   return true;
+}
+
+const gioVN = (t) => new Date(t).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+// Thư báo riêng cho May (đơn mới, tiền vào mà web chưa khớp được đơn…)
+async function baoMay(env, subject, noiDung) {
+  if (!env.EMAIL_MAY) return false;
+  try {
+    return await guiEmail(env, { to: env.EMAIL_MAY, subject, html: khungEmail(noiDung) });
+  } catch (e) {
+    console.log("Không gửi được thư báo cho May", String(e));
+    return false;
+  }
 }
 
 async function sepay(request, env, ctx) {
@@ -264,16 +284,28 @@ async function sepay(request, env, ctx) {
   const chu = `${tx.code || ""} ${tx.content || ""} ${tx.description || ""}`.toUpperCase().replace(/[^A-Z0-9]/g, " ");
   const gop = chu.replace(/\s+/g, "");
   const cacMa = new Set([...(chu.match(/MJ[A-Z0-9]{6}/g) || []), ...(gop.match(/MJ[A-Z0-9]{6}/g) || [])]);
+  const soTien = Number(tx.transferAmount) || 0;
+  const noiDungCk = `Số tiền: ${tien(soTien)}<br>Nội dung chuyển khoản: ${esc(String(tx.content || tx.description || "").slice(0, 200))}<br>Lúc: ${esc(tx.transactionDate || gioVN(Date.now()))}`;
+  let khop = false;
   for (const ma of cacMa) {
     const don = await env.DB.get(`don:${ma}`, "json");
     if (!don) continue;
-    if (Number(tx.transferAmount) >= don.gia) {
+    khop = true;
+    if (soTien >= don.gia) {
       ctx.waitUntil(xacNhanDon(env, don, "SePay"));
     } else {
       don.ghiChu = `Nhận ${tx.transferAmount}, thiếu so với ${don.gia}`;
       await env.DB.put(`don:${ma}`, JSON.stringify(don), { expirationTtl: 30 * NGAY });
+      ctx.waitUntil(baoMay(env, `⚠️ Chuyển thiếu tiền: ${don.ten} · mã ${don.ma}`,
+        `<p>Có người chuyển khoản cho đơn <strong>${don.ma}</strong> (${esc(don.ten)}, ${tien(don.gia)}) nhưng chưa đủ tiền, nên web chưa gửi chìa khóa.</p><p>Người mua: ${esc(don.email)}<br>${noiDungCk}</p><p>May liên hệ người mua để bù phần thiếu. Khi đã đủ, vào <a href="${SITE}/quan-ly/">trang quản lý</a> bấm "Đã nhận tiền" ở đơn này.</p>`));
     }
     break;
+  }
+  // Tiền vào có mã MJ… mà không thấy đơn, hoặc đúng bằng giá một món mà không có mã: có thể là người mua quên ghi mã
+  const dungGia = banHang.sanPham.some((x) => x.gia && x.gia === soTien);
+  if (!khop && (cacMa.size || dungGia)) {
+    ctx.waitUntil(baoMay(env, `⚠️ Có tiền vào ${tien(soTien)} nhưng web chưa khớp được đơn`,
+      `<p>SePay vừa báo một khoản tiền vào mà web không tìm thấy đơn khớp, nên <strong>chưa gửi chìa khóa cho ai</strong>.</p><p>${noiDungCk}</p><p>Nếu đây là tiền mua khóa: May vào <a href="${SITE}/quan-ly/">trang quản lý</a>, tìm đơn "chờ tiền" cùng số tiền và giờ gần đó, bấm "Đã nhận tiền". Không thấy đơn thì nhắn người mua hỏi email của họ.</p>`));
   }
   return json({ success: true });
 }
