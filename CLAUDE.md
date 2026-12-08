@@ -13,6 +13,7 @@ Web của May (Phương Phùng): viết lách, làm mẹ, truyện cho trẻ, kh
 7. **Ô mới cho May sửa** thì thêm vào `.pages.yml` với nhãn tiếng Việt dễ hiểu. Giữ JSON thụt lề 2 dấu cách.
 8. **KV gói miễn phí** cho 1.000 lần ghi mỗi ngày. Mỗi người làm test và để lại email tốn khoảng 8 lần ghi. Đừng thêm lần ghi không cần.
 9. **Gọi dịch vụ ngoài** (Resend, Kit) phải có timeout; lỗi thì ghi log và đi tiếp, không làm hỏng việc của người dùng.
+10. **Chọn ảnh.** Ảnh phải khớp nội dung chỗ đặt nó (Mẹ & con có cả mẹ và con, Gắn kết có đôi có cặp, Nhích hợp với chữ của cửa), màu tươi, ấm, vui. Ảnh May chỉ ở đầu trang chủ (`anh-the-bai-bien.jpg`) và trang Về May. Không lặp một ảnh trên cùng trang. Chỉ dùng ảnh May đưa (`src/assets/images/`); thiếu thì nói May cần ảnh gì.
 
 ## Cổng chặn
 
