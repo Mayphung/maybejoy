@@ -1,11 +1,11 @@
 {
-  "tieuDe": "Hôm nay, chuyện gì đang làm bạn bận lòng?",
+  "tieuDe": "Chuyện gì đang làm bạn bận lòng?",
   "cua": [
     {
       "key": "yeu",
       "ten": "Yêu",
       "nhan": "cửa số một",
-      "cauHoi": "Sao người ấy im một chút, mình đã thấy lo?",
+      "cauHoi": "yêu sao cho sướng",
       "moTa": "Yêu người ấy, và yêu cả chính mình. Có khi người ấy chỉ trả lời chậm một chút thôi, mà trong lòng mình đã kịp nghĩ ra đủ mười chuyện. Ở đây mình học cách thương người khác mà không quên thương mình.",
       "anh": "/assets/images/may-quat-do.jpg",
       "anhMoTa": "May cầm chiếc quạt đỏ che nửa mặt",
@@ -18,7 +18,7 @@
       "key": "so",
       "ten": "Sợ",
       "nhan": "cửa số hai",
-      "cauHoi": "Sao cứ cáu xong, mình lại tiếc?",
+      "cauHoi": "tưởng yêu là sướng, ai mà ngờ...",
       "moTa": "Khi mọi thứ dồn đến, có người bùng lên, có người lặng im, có người cuống quýt tìm cách sửa cho xong. Mình cùng nhìn xem lúc căng thẳng mình hay làm gì, và tập dừng lại một nhịp trước khi phản ứng.",
       "anh": "/assets/images/di-vao-suong.jpg",
       "anhMoTa": "Một người đi vào con đường đầy sương",
@@ -35,8 +35,7 @@
       "moTa": "Thói quen, những việc cứ để mai, và những lần muốn bỏ ngang. Ở đây mình nhích từng chút một, nhất là vào những ngày chỉ muốn buông xuôi.",
       "anh": "/assets/images/nam-giua-co.jpg",
       "anhMoTa": "May nằm dang tay giữa bãi cỏ",
-      "ghiChu": "nằm dài cũng là một việc",
-      "baiTest": "",
+      "ghiChu": "nằm dài là một việc quan trọng ",
       "mau": "than",
       "url": "/nhich/"
     }
@@ -44,11 +43,11 @@
   "chu": {
     "batDau": "Bắt đầu ở đây",
     "nutTest": "Làm bài test →",
-    "ketQuaEmail": "kết quả gửi về email",
-    "baiTrongGoc": "Bài trong góc này",
+    "ketQuaEmail": "gửi kết quả về email",
+    "baiTrongGoc": "Bài trong góc nhỏ",
     "itBai": "Góc này mình còn đang viết tiếp. Mỗi tuần mình thêm một bài mới.",
     "cuaKhac": "Cửa khác",
-    "tatCaBai": "Tất cả bài viết",
+    "tatCaBai": "Tất cả",
     "nhatKy": "Nhật ký nhích"
   }
 }
