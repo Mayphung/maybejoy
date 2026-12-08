@@ -504,6 +504,15 @@ content:
           - { name: kyTen, label: "Lời ký viết tay cuối bài và cuối trang", type: string }
           - { name: moMenu, label: "Nút mở menu (đọc cho máy đọc màn hình)", type: string }
           - { name: dongMenu, label: "Nút đóng menu (đọc cho máy đọc màn hình)", type: string }
+          - { name: dangGui, label: "Chữ trên nút gửi email lúc đang gửi", type: string }
+          - { name: quaXongTieuDe, label: "Cửa sổ sau khi gửi sổ tay: tiêu đề", type: string }
+          - { name: quaGuiToi, label: "Cửa sổ sổ tay: chữ đứng trước email người đọc", type: string }
+          - { name: quaXongChu, label: "Cửa sổ sổ tay: lời dặn (mỗi dòng một đoạn)", type: text }
+          - { name: quaNhanMay, label: "Cửa sổ sổ tay: dòng nhắn May ({email} = email liên hệ của May)", type: string }
+          - { name: quaDong, label: "Cửa sổ sổ tay: nút đóng", type: string }
+          - { name: quaLoiTieuDe, label: "Cửa sổ khi gửi lỗi: tiêu đề", type: string }
+          - { name: quaLoiChu, label: "Cửa sổ khi gửi lỗi: lời dặn ({email} = email liên hệ của May)", type: text }
+          - { name: quaLoiDong, label: "Cửa sổ khi gửi lỗi: nút đóng", type: string }
 
   - name: ban-hang
     label: "💳 Bán hàng: tài khoản nhận tiền, giá, quà tặng"

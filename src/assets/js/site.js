@@ -47,33 +47,65 @@
   }
 
   /* ---------- Form nhận email ---------- */
+  // Ô sổ tay (loai = qua): gửi xong hay lỗi đều hiện cửa sổ #qua-hop (chữ ở site.chu.qua…)
+  var hop = document.getElementById('qua-hop');
+  var moHop = function (loi, email) {
+    if (!hop || typeof hop.showModal !== 'function') return false;
+    hop.querySelector('.qua-xong').hidden = !!loi;
+    hop.querySelector('.qua-loi').hidden = !loi;
+    hop.setAttribute('aria-labelledby', loi ? 'qua-hop-loi' : 'qua-hop-td');
+    var em = hop.querySelector('[data-email]');
+    if (em) em.textContent = email || '';
+    var l = hop.querySelector('[data-loi]');
+    l.textContent = loi && loi !== true ? loi : '';
+    l.hidden = !l.textContent;
+    if (!hop.open) hop.showModal();
+    hop.scrollTop = 0;
+    return true;
+  };
+  if (hop) hop.addEventListener('click', function (e) { if (e.target === hop) hop.close(); });
+  var hetGio = function (p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(ok, ms); })]); };
   document.querySelectorAll('form.mform').forEach(function (f) {
-    var msg = f.nextElementSibling && f.nextElementSibling.classList.contains('form-msg') ? f.nextElementSibling : null;
+    // Ô báo nằm sau form, có khi cách một dòng "đồng ý nhận thư" (.mform-cs)
+    var msg = f.nextElementSibling;
+    if (msg && msg.classList.contains('mform-cs')) msg = msg.nextElementSibling;
+    if (!msg || !msg.classList.contains('form-msg')) msg = null;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = f.querySelector('button[type=submit]');
-      if (btn) btn.disabled = true;
+      var chuNut = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; if (hop && hop.dataset.dangGui) btn.textContent = hop.dataset.dangGui; }
       var data = Object.fromEntries(new FormData(f));
+      var qua = data.loai === 'qua';
+      // Kit chỉ là bản sao danh sách: chờ tối đa 4 giây, chậm hay lỗi cũng không giữ chân người đọc
       var kit = f.dataset.kit
-        ? fetch('https://app.kit.com/forms/' + f.dataset.kit + '/subscriptions', {
+        ? hetGio(fetch('https://app.kit.com/forms/' + f.dataset.kit + '/subscriptions', {
             method: 'POST',
             headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' },
             body: 'email_address=' + encodeURIComponent(data.email || '')
-          }).catch(function () {})
+          }).catch(function () {}), 4000)
         : Promise.resolve();
-      fetch('/api/dang-ky', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      var ctl = 'AbortController' in window ? new AbortController() : null;
+      var hen = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch('/api/dang-ky', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
         .then(function (r) { return kit.then(function () { return r; }); })
         .then(function (r) {
+          clearTimeout(hen);
           if (!r.ok) throw new Error(r.loi || 'loi');
+          if (btn) btn.textContent = chuNut;
           f.hidden = true;
-          if (msg) msg.textContent = data.loai === 'qua'
+          if (msg) msg.textContent = qua
             ? (r.daGuiQua ? 'May gửi rồi đó! Bạn mở hộp thư nhé (xem cả mục Quảng cáo).' : 'May nhận được rồi! Sổ tay sẽ tới hộp thư của bạn sớm thôi.')
             : 'May nhận được rồi! Có gì mới May nhắn bạn.';
+          if (qua) moHop(false, data.email);
         })
         .catch(function (err) {
-          if (btn) btn.disabled = false;
-          if (msg) msg.textContent = err && err.message && err.message !== 'loi' && err.message !== 'Failed to fetch' ? err.message : 'Mạng hơi chập chờn. Bạn thử lại giúp May nhé.';
+          clearTimeout(hen);
+          if (btn) { btn.disabled = false; btn.textContent = chuNut; }
+          var loiMay = err && err.message && err.message !== 'loi' && !/fetch|network|abort|load/i.test(err.message) ? err.message : '';
+          if (qua && moHop(loiMay || true, data.email)) { if (msg) msg.textContent = ''; return; }
+          if (msg) msg.textContent = loiMay || 'Mạng hơi chập chờn. Bạn thử lại giúp May nhé.';
         });
     });
   });

@@ -103,6 +103,15 @@
     "nhatKyCu": "Nhật ký cũ",
     "moMenu": "Mở menu",
     "dongMenu": "Đóng menu",
-    "kyChan": "bit by bit"
+    "kyChan": "bit by bit",
+    "dangGui": "Đang gửi…",
+    "quaXongTieuDe": "Xong rồi! Sổ tay đang trên đường tới bạn",
+    "quaGuiToi": "Thư đang đi tới:",
+    "quaXongChu": "Bạn đợi mình vài phút nhé. Thư đi đường bộ, thỉnh thoảng còn ghé quán trà đá.\nMở hộp thư của email ở trên. Không thấy ở Hộp thư chính thì lục giúp mình mục Quảng cáo (Promotions), Spam hay Thư rác.\nThấy rồi thì kéo thư về Hộp thư chính, lần sau thư của mình khỏi đi lạc.",
+    "quaNhanMay": "Mười lăm phút vẫn bặt tăm? Nhắn mình ở {email}, mình gửi tận tay cho bạn.",
+    "quaDong": "Mình hiểu rồi",
+    "quaLoiTieuDe": "Ối, thư chưa đi được",
+    "quaLoiChu": "Bạn bấm gửi lại giúp mình một lần nữa nhé. Vẫn không được thì nhắn mình ở {email} kèm email của bạn, mình gửi sổ tay tận tay.",
+    "quaLoiDong": "Để mình thử lại"
   }
 }

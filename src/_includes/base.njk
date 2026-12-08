@@ -35,6 +35,25 @@
 <body class="{{ bodyClass }}">
 <a class="skip" href="#noi-dung">Bỏ qua, vào nội dung</a>
 {{ content | safe }}
+{%- set Q = site.chu %}
+{%- if Q.quaXongTieuDe %}
+{%- set lhMay = ('<a href="mailto:' + site.contactEmail + '">' + site.contactEmail + '</a>') if site.contactEmail else "" %}
+<dialog class="qua-hop" id="qua-hop" aria-labelledby="qua-hop-td"{% if Q.dangGui %} data-dang-gui="{{ Q.dangGui }}"{% endif %}>
+  <div class="qua-xong">
+    <p class="qua-hop-td" id="qua-hop-td">{{ Q.quaXongTieuDe }}</p>
+    {% if Q.quaGuiToi %}<p class="qua-toi">{{ Q.quaGuiToi }} <strong data-email></strong></p>{% endif %}
+    {% for d in (Q.quaXongChu or "").split("\n") %}{% if d | trim %}<p>{{ d | trim }}</p>{% endif %}{% endfor %}
+    {% if Q.quaNhanMay and lhMay %}<p class="qua-nhan">{{ Q.quaNhanMay | escape | replace("{email}", lhMay) | safe }}</p>{% endif %}
+    <form method="dialog"><button class="btn" type="submit">{{ Q.quaDong or "Đóng" }}</button></form>
+  </div>
+  <div class="qua-loi" hidden>
+    <p class="qua-hop-td" id="qua-hop-loi">{{ Q.quaLoiTieuDe or Q.quaXongTieuDe }}</p>
+    <p data-loi></p>
+    {% if Q.quaLoiChu %}<p class="qua-nhan">{{ Q.quaLoiChu | escape | replace("{email}", lhMay or "email") | safe }}</p>{% endif %}
+    <form method="dialog"><button class="btn" type="submit">{{ Q.quaLoiDong or "Đóng" }}</button></form>
+  </div>
+</dialog>
+{%- endif %}
 <script src="/assets/js/site.js" defer></script>
 {% if js %}<script src="/assets/js/{{ js }}.js" defer></script>{% endif %}
 </body>
