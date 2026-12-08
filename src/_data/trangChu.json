@@ -35,8 +35,8 @@
     "ten": "Mẹ & con",
     "moTa": "Chuyện làm mẹ, và truyện kể cho bé trước giờ ngủ.",
     "nut": "Vào xem →",
-    "anh": "/assets/images/me-tap-xe-cho-con.jpg",
-    "anhMoTa": "Mẹ cười, tập cho con đi xe thăng bằng"
+    "anh": "/assets/images/me-con-nam-co.jpg",
+    "anhMoTa": "Mẹ nằm trên cỏ, con nằm trên bụng mẹ cười"
   },
   "loiChao": "Ba góc mình đang học: yêu, sợ và nhích, thêm cả làm mẹ nữa. Cứ \"từng chút một\", từ từ đi. ",
   "nhan": [
@@ -64,8 +64,8 @@
   "anhTest": [
     {
       "ma": "gan-ket",
-      "anh": "/assets/images/day-gai-kep-go.jpg",
-      "moTa": "Cuộn dây gai và những chiếc kẹp gỗ"
+      "anh": "/assets/images/hai-tach-ca-phe-do.jpg",
+      "moTa": "Hai tách cà phê đỏ đặt cạnh nhau trên bàn gỗ"
     },
     {
       "ma": "cang-thang",
@@ -74,8 +74,8 @@
     },
     {
       "ma": "yeu-thuong",
-      "anh": "/assets/images/me-om-con-cua-so.jpg",
-      "moTa": "Mẹ ôm con thật chặt bên cửa sổ"
+      "anh": "/assets/images/me-con-ngu-ap-ma.jpg",
+      "moTa": "Mẹ và con ngủ áp má vào nhau"
     }
   ],
   "anhThe": "/assets/images/anh-the-bai-bien.jpg",
