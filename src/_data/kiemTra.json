@@ -2,7 +2,6 @@
   "hienTrangChu": true,
   "chu": {
     "tieuDe": "Vài bài test nhỏ để hiểu mình hơn",
-    "ghiTay": "",
     "nhanDe": "Đề",
     "nutLam": "Làm bài →",
     "daLam": "đã làm:",
@@ -20,8 +19,18 @@
     "nutGui": "Gửi kết quả cho mình",
     "chuNho": "May gửi kết quả vào email này, thỉnh thoảng gửi thêm bài viết mới. Bạn hủy nhận lúc nào cũng được.",
     "loiNhap": "Email chưa đúng, bạn xem lại giúp May nhé.",
-    "loiMang": "Mạng hơi chập chờn. Bạn thử lại giúp May nhé.",
+    "loiMang": "Mạng hơi chập chờn. Bạn thử lại giúp May nhé. ",
+    "nhanXong": "Chấm xong rồi!",
+    "khoaTieuDe": "Kết quả của bạn đã sẵn sàng",
+    "dangGui": "May đang gửi…",
     "daGuiEmail": "Kết quả đã bay vào hộp thư {email}. Bạn mở thư nhé, nhớ xem cả mục Quảng cáo hoặc Thư rác.",
+    "khongGuiDuoc": "May chưa gửi được thư lúc này, nên kết quả đầy đủ ở ngay đây cho bạn:",
+    "trongEmail": "Phần phân tích chi tiết và những bước nhỏ nên thử đã nằm trong email của bạn.",
+    "guiLai": "Gửi lại thư",
+    "doiEmail": "Đổi email khác",
+    "daGuiLai": "May gửi lại rồi đó. Bạn xem hộp thư nhé.",
+    "tieuDePhanTich": "Phân tích chi tiết",
+    "lamThemEmail": "Làm thêm bài test khác của May",
     "chiaSe": "Gửi bài này cho người ấy",
     "chiaSeLoi": "Mình vừa làm bài này, bạn làm thử xem ra kiểu gì nè:",
     "daChep": "Đã chép đường dẫn. Dán vào tin nhắn là gửi được.",
@@ -29,22 +38,14 @@
     "deKhac": "Làm thêm đề khác",
     "anDanh": "May lưu câu trả lời ẩn danh để hiểu bạn đọc hơn. Email thì May chỉ lưu khi bạn tự để lại.",
     "trangDsTieuDe": "Vài bài test nhỏ để hiểu mình hơn",
-    "trangDsMoTa": "Vài bài test nhỏ để hiểu mình hơn trong tình yêu và lúc căng thẳng. Không chấm điểm, không dán nhãn. Làm xong là có kết quả ngay.",
-    "nhanXong": "Chấm xong rồi!",
-    "khoaTieuDe": "Kết quả của bạn đã sẵn sàng",
-    "dangGui": "May đang gửi…",
-    "khongGuiDuoc": "May chưa gửi được thư lúc này, nên kết quả đầy đủ ở ngay đây cho bạn:",
-    "trongEmail": "Phần phân tích chi tiết và những bước nhỏ nên thử đã nằm trong email của bạn.",
-    "guiLai": "Gửi lại thư",
-    "doiEmail": "Đổi email khác",
-    "daGuiLai": "May gửi lại rồi đó. Bạn xem hộp thư nhé.",
-    "tieuDePhanTich": "Phân tích chi tiết",
-    "lamThemEmail": "Làm thêm bài test khác của May"
+    "trangDsMoTa": "Vài bài test nhỏ để hiểu mình hơn trong tình yêu và lúc căng thẳng. Không chấm điểm, không dán nhãn. Làm xong là có kết quả ngay."
   },
   "bai": [
     {
       "ma": "gan-ket",
       "hien": true,
+      "mau": "do-ruou",
+      "hienDayDu": false,
       "ten": "Phong cách gắn kết",
       "tieuDe": "Bạn yêu theo kiểu nào, và vì sao?",
       "moc": "Vì sao mình cứ lo khi người ấy im lặng, hay thấy ngột ngạt khi ai đó đến quá gần?",
@@ -169,7 +170,6 @@
         {
           "so": 29,
           "chu": "Tôi vừa muốn gần gũi vừa sợ bị tổn thương.",
-          "tinh": "",
           "dao": false
         },
         {
@@ -271,7 +271,6 @@
         {
           "so": 26,
           "chu": "Tôi bị thu hút bởi những người khó đoán.",
-          "tinh": "",
           "dao": false
         },
         {
@@ -622,8 +621,7 @@
             "khó buông sau chia tay"
           ],
           "loiNhan": "Bạn không “quá”. Hệ thần kinh của bạn chỉ đang rất sợ bị bỏ rơi.",
-          "phanTich": "## Vì sao bạn yêu như vậy\nRất có thể, ngày nhỏ, sự quan tâm bạn nhận được không đều: lúc rất gần, lúc lại vắng. Không hẳn vì ai đó cố ý. Có khi chỉ vì người lớn quá bận, quá mệt, hoặc chính họ cũng đang chới với.\nĐứa trẻ trong hoàn cảnh đó học được một điều: phải để ý thật kỹ, phải giữ thật chặt, thì mới không bị bỏ lại. Lớn lên, chiếc “radar” ấy vẫn chạy hoài. Chỉ một tin nhắn trả lời chậm thôi là cả người bạn đã báo động.\n## Vì sao bạn hay bị hút vào một kiểu người\nNgười khó đoán, lúc nồng lúc nhạt, thường làm bạn say nhất. Cảm giác hồi hộp khi chờ đợi rất giống cảm giác “yêu”, vì nó quen. Còn người ổn định, rõ ràng đôi khi lại làm bạn thấy… nhạt.\nCặp đôi hay gặp nhất là bạn và một Người Giữ Khoảng Cách. Bạn càng tiến, họ càng lùi. Họ càng lùi, bạn càng tiến.\n## Bước đầu để yêu an toàn hơn\n- Khi bất an trỗi dậy, đặt tay lên ngực, thở ra thật chậm vài lần rồi mới nhắn tin. Cảm xúc dâng lên rồi sẽ hạ xuống; tin nhắn gửi lúc hoảng thì khó rút lại.\n- Gọi tên điều đang diễn ra: “Mình đang sợ bị bỏ rơi.” Gọi được tên, nỗi sợ nhỏ đi một nửa.\n- Nói nhu cầu thay vì thử lòng: “Em sẽ yên tâm hơn nếu anh nhắn một câu khi về muộn” dễ nghe hơn nhiều so với im lặng chờ người kia tự nhận ra.\n- Để ý những người đều đặn, rõ ràng. Lúc đầu có thể thấy chưa “đủ lửa”. Cho họ thêm thời gian.",
-          "canGi": ""
+          "phanTich": "## Vì sao bạn yêu như vậy\nRất có thể, ngày nhỏ, sự quan tâm bạn nhận được không đều: lúc rất gần, lúc lại vắng. Không hẳn vì ai đó cố ý. Có khi chỉ vì người lớn quá bận, quá mệt, hoặc chính họ cũng đang chới với.\nĐứa trẻ trong hoàn cảnh đó học được một điều: phải để ý thật kỹ, phải giữ thật chặt, thì mới không bị bỏ lại. Lớn lên, chiếc “radar” ấy vẫn chạy hoài. Chỉ một tin nhắn trả lời chậm thôi là cả người bạn đã báo động.\n## Vì sao bạn hay bị hút vào một kiểu người\nNgười khó đoán, lúc nồng lúc nhạt, thường làm bạn say nhất. Cảm giác hồi hộp khi chờ đợi rất giống cảm giác “yêu”, vì nó quen. Còn người ổn định, rõ ràng đôi khi lại làm bạn thấy… nhạt.\nCặp đôi hay gặp nhất là bạn và một Người Giữ Khoảng Cách. Bạn càng tiến, họ càng lùi. Họ càng lùi, bạn càng tiến.\n## Bước đầu để yêu an toàn hơn\n- Khi bất an trỗi dậy, đặt tay lên ngực, thở ra thật chậm vài lần rồi mới nhắn tin. Cảm xúc dâng lên rồi sẽ hạ xuống; tin nhắn gửi lúc hoảng thì khó rút lại.\n- Gọi tên điều đang diễn ra: “Mình đang sợ bị bỏ rơi.” Gọi được tên, nỗi sợ nhỏ đi một nửa.\n- Nói nhu cầu thay vì thử lòng: “Em sẽ yên tâm hơn nếu anh nhắn một câu khi về muộn” dễ nghe hơn nhiều so với im lặng chờ người kia tự nhận ra.\n- Để ý những người đều đặn, rõ ràng. Lúc đầu có thể thấy chưa “đủ lửa”. Cho họ thêm thời gian."
         },
         {
           "ma": "ne",
@@ -636,8 +634,7 @@
             "thấy ngột ngạt khi quá gần"
           ],
           "loiNhan": "Bạn không lạnh lùng. Bạn chỉ từng học rằng tự lập là cách an toàn nhất.",
-          "phanTich": "## Vì sao bạn yêu như vậy\nCó thể ngày nhỏ, khi bạn buồn hay cần ai đó, nhu cầu ấy ít khi được đáp lại, hoặc bị xem là “nhõng nhẽo”, “yếu đuối”. Bạn học cách tự lo, tự xoay, không làm phiền ai. Đó là một kỹ năng thật sự, và nó đã đưa bạn đi rất xa.\nChỉ là, khi ai đó muốn đến gần, phần trong bạn từng học “dựa vào người khác là nguy hiểm” lại rung chuông báo động. Bạn thấy ngột ngạt, muốn có khoảng trống, dù vẫn thương người ấy.\n## Vì sao bạn hay bị hút vào một kiểu người\nBạn dễ thấy thoải mái với người không đòi hỏi nhiều về cảm xúc, hoặc với những mối quan hệ có sẵn một khoảng cách: xa nhau, bận rộn, chưa rõ ràng.\nVà rất thường, người bạn gặp lại là một Người Canh Giữ Tình Yêu. Họ cần bạn gần hơn, bạn cần họ lùi lại một chút. Cả hai cùng mệt.\n## Bước đầu để yêu an toàn hơn\n- Khi muốn rút lui, nói ra thay vì biến mất: “Anh cần một tiếng ở một mình, rồi mình nói chuyện tiếp.” Khoảng trống có hẹn quay lại khiến người kia yên tâm, còn bạn vẫn được thở.\n- Tập chia sẻ từng chút: mỗi ngày một cảm xúc nhỏ, ví dụ “hôm nay em hơi mệt”.\n- Để ý cơ thể khi ai đó đến gần: vai có gồng không, có muốn đổi chủ đề không. Chỉ cần nhận ra, chưa cần sửa.\n- Nhắc mình rằng: cần đến người khác không làm bạn yếu đi.",
-          "canGi": ""
+          "phanTich": "## Vì sao bạn yêu như vậy\nCó thể ngày nhỏ, khi bạn buồn hay cần ai đó, nhu cầu ấy ít khi được đáp lại, hoặc bị xem là “nhõng nhẽo”, “yếu đuối”. Bạn học cách tự lo, tự xoay, không làm phiền ai. Đó là một kỹ năng thật sự, và nó đã đưa bạn đi rất xa.\nChỉ là, khi ai đó muốn đến gần, phần trong bạn từng học “dựa vào người khác là nguy hiểm” lại rung chuông báo động. Bạn thấy ngột ngạt, muốn có khoảng trống, dù vẫn thương người ấy.\n## Vì sao bạn hay bị hút vào một kiểu người\nBạn dễ thấy thoải mái với người không đòi hỏi nhiều về cảm xúc, hoặc với những mối quan hệ có sẵn một khoảng cách: xa nhau, bận rộn, chưa rõ ràng.\nVà rất thường, người bạn gặp lại là một Người Canh Giữ Tình Yêu. Họ cần bạn gần hơn, bạn cần họ lùi lại một chút. Cả hai cùng mệt.\n## Bước đầu để yêu an toàn hơn\n- Khi muốn rút lui, nói ra thay vì biến mất: “Anh cần một tiếng ở một mình, rồi mình nói chuyện tiếp.” Khoảng trống có hẹn quay lại khiến người kia yên tâm, còn bạn vẫn được thở.\n- Tập chia sẻ từng chút: mỗi ngày một cảm xúc nhỏ, ví dụ “hôm nay em hơi mệt”.\n- Để ý cơ thể khi ai đó đến gần: vai có gồng không, có muốn đổi chủ đề không. Chỉ cần nhận ra, chưa cần sửa.\n- Nhắc mình rằng: cần đến người khác không làm bạn yếu đi."
         },
         {
           "ma": "canh-giac",
@@ -650,8 +647,7 @@
             "cảm xúc trong tình yêu rất mạnh"
           ],
           "loiNhan": "Bạn không khó hiểu. Hệ thần kinh của bạn chỉ đang cố bảo vệ bạn khỏi tổn thương.",
-          "phanTich": "## Vì sao bạn yêu như vậy\nNhiều người có trái tim cảnh giác từng lớn lên bên những người lẽ ra là chỗ dựa, nhưng có lúc lại làm mình sợ, làm mình đau. Đứa trẻ khi ấy rơi vào một thế khó: muốn chạy lại gần, mà cũng muốn chạy thật xa.\nLớn lên, tình yêu mang theo cả hai mong muốn ấy cùng lúc. Bạn mở lòng thật sâu, rồi bỗng đóng cửa. Không phải bạn thất thường. Hai phần trong bạn đang thay phiên nhau bảo vệ bạn.\n## Vì sao bạn hay bị hút vào một kiểu người\nBạn dễ bị cuốn vào những mối quan hệ cường độ cao: rất say, rất đau, nhiều lên xuống. Sự bình yên đôi khi làm bạn thấy lạ, thậm chí nghi ngờ. Người dịu dàng, kiên nhẫn có thể khiến bạn vừa muốn ở lại, vừa muốn thử xem họ có bỏ đi không.\n## Bước đầu để yêu an toàn hơn\n- Khi cảm xúc lên quá cao, làm dịu cơ thể trước: đặt hai bàn chân xuống sàn, kể tên năm thứ bạn đang nhìn thấy, thở ra dài hơn hít vào.\n- Ghi lại những lúc mình “mở rồi đóng”: chuyện gì xảy ra ngay trước đó? Dần dần bạn sẽ thấy những điểm kích hoạt quen thuộc.\n- Chọn một người an toàn để tập tin từng chút, ở mức vừa sức mình.\n- Nếu trong quá khứ có những tổn thương sâu, đi cùng một nhà trị liệu là món quà rất đáng dành cho chính mình.",
-          "canGi": ""
+          "phanTich": "## Vì sao bạn yêu như vậy\nNhiều người có trái tim cảnh giác từng lớn lên bên những người lẽ ra là chỗ dựa, nhưng có lúc lại làm mình sợ, làm mình đau. Đứa trẻ khi ấy rơi vào một thế khó: muốn chạy lại gần, mà cũng muốn chạy thật xa.\nLớn lên, tình yêu mang theo cả hai mong muốn ấy cùng lúc. Bạn mở lòng thật sâu, rồi bỗng đóng cửa. Không phải bạn thất thường. Hai phần trong bạn đang thay phiên nhau bảo vệ bạn.\n## Vì sao bạn hay bị hút vào một kiểu người\nBạn dễ bị cuốn vào những mối quan hệ cường độ cao: rất say, rất đau, nhiều lên xuống. Sự bình yên đôi khi làm bạn thấy lạ, thậm chí nghi ngờ. Người dịu dàng, kiên nhẫn có thể khiến bạn vừa muốn ở lại, vừa muốn thử xem họ có bỏ đi không.\n## Bước đầu để yêu an toàn hơn\n- Khi cảm xúc lên quá cao, làm dịu cơ thể trước: đặt hai bàn chân xuống sàn, kể tên năm thứ bạn đang nhìn thấy, thở ra dài hơn hít vào.\n- Ghi lại những lúc mình “mở rồi đóng”: chuyện gì xảy ra ngay trước đó? Dần dần bạn sẽ thấy những điểm kích hoạt quen thuộc.\n- Chọn một người an toàn để tập tin từng chút, ở mức vừa sức mình.\n- Nếu trong quá khứ có những tổn thương sâu, đi cùng một nhà trị liệu là món quà rất đáng dành cho chính mình."
         },
         {
           "ma": "an-toan",
@@ -664,8 +660,7 @@
             "hồi phục tốt sau tổn thương"
           ],
           "loiNhan": "Bạn không hoàn hảo. Bạn chỉ đã học được cách quay lại trạng thái cân bằng nhanh hơn.",
-          "phanTich": "## Vì sao bạn yêu như vậy\nCó thể ngày nhỏ bạn đã có ít nhất một người đủ ổn định ở bên. Hoặc bạn đã tự đi một chặng đường dài để học được cảm giác an toàn. Cách nào cũng đáng quý.\nĐiều đó không có nghĩa bạn không bao giờ lo, hay không bao giờ muốn lùi lại. Chỉ là khi chuyện đó xảy ra, bạn quay về cân bằng nhanh hơn.\n## Kiểu người bạn hay gặp\nBạn có thể thương một người hay lo hoặc một người hay né mà không bị cuốn theo nhịp của họ. Nhiều khi, chính sự vững vàng của bạn là nơi người kia lần đầu thấy an toàn. Chỉ cần nhớ: bạn không có trách nhiệm chữa lành cho ai.\n## Để giữ và lan tỏa cảm giác an toàn này\n- Tiếp tục nói nhu cầu rõ ràng, kể cả lúc đang mệt.\n- Khi căng thẳng nhiều, bạn vẫn có thể trượt về phía lo âu hoặc né tránh. Cứ nhẹ nhàng nhận ra, đừng trách mình.\n- Nếu bạn là cha mẹ: cách bạn bình tĩnh quay lại với con sau mỗi lần nổi nóng chính là bài học gắn kết an toàn quý nhất.",
-          "canGi": ""
+          "phanTich": "## Vì sao bạn yêu như vậy\nCó thể ngày nhỏ bạn đã có ít nhất một người đủ ổn định ở bên. Hoặc bạn đã tự đi một chặng đường dài để học được cảm giác an toàn. Cách nào cũng đáng quý.\nĐiều đó không có nghĩa bạn không bao giờ lo, hay không bao giờ muốn lùi lại. Chỉ là khi chuyện đó xảy ra, bạn quay về cân bằng nhanh hơn.\n## Kiểu người bạn hay gặp\nBạn có thể thương một người hay lo hoặc một người hay né mà không bị cuốn theo nhịp của họ. Nhiều khi, chính sự vững vàng của bạn là nơi người kia lần đầu thấy an toàn. Chỉ cần nhớ: bạn không có trách nhiệm chữa lành cho ai.\n## Để giữ và lan tỏa cảm giác an toàn này\n- Tiếp tục nói nhu cầu rõ ràng, kể cả lúc đang mệt.\n- Khi căng thẳng nhiều, bạn vẫn có thể trượt về phía lo âu hoặc né tránh. Cứ nhẹ nhàng nhận ra, đừng trách mình.\n- Nếu bạn là cha mẹ: cách bạn bình tĩnh quay lại với con sau mỗi lần nổi nóng chính là bài học gắn kết an toàn quý nhất."
         }
       ],
       "ket": "Phong cách gắn kết không phải số phận. Nó là cách hệ thần kinh học cách yêu từ rất sớm, và điều tuyệt vời là nó có thể thay đổi.",
@@ -686,14 +681,13 @@
       "email": {
         "tieuDe": "Phân tích phong cách gắn kết của bạn: {ten}",
         "moDau": "Cảm ơn bạn đã làm bài kiểm tra cùng May.\nKết quả của bạn: {ten} ({phu}).\n{loiNhan}"
-      },
-      "nhanCanGi": "",
-      "mau": "do-ruou",
-      "hienDayDu": false
+      }
     },
     {
       "ma": "cang-thang",
       "hien": true,
+      "mau": "than",
+      "hienDayDu": false,
       "ten": "Ngôn ngữ căng thẳng",
       "tieuDe": "Khi stress, bạn thật sự cần điều gì?",
       "moc": "Khi bị dồn ép, bạn nổ tung, đóng băng, hay lao đi sửa mọi thứ?",
@@ -704,15 +698,10 @@
       "nguon": "Dựa trên các phản ứng sinh tồn của hệ thần kinh khi căng thẳng: chiến, chạy, đóng băng, và “chăm sóc – kết nối” (tend-and-befriend).",
       "luuY": "Bài này giúp bạn tự soi mình, không phải chẩn đoán. Ngôn ngữ căng thẳng có thể khác nhau khi ở nhà và ở chỗ làm, và thay đổi theo từng giai đoạn.",
       "kieu": "chon",
-      "mucThang": [],
+      "nhanCanGi": "Bạn cần học cách:",
       "truc": {
-        "lo": "",
-        "ne": "",
         "nguong": 2.5
       },
-      "cap": [],
-      "doTinCayThap": "",
-      "cauThang": [],
       "cau": [
         {
           "hoi": "Deadline dí, sếp vừa nhắn “Cần gấp trong 1 tiếng!”. Bạn:",
@@ -1055,14 +1044,13 @@
       "email": {
         "tieuDe": "Ngôn ngữ căng thẳng của bạn: {ten}",
         "moDau": "Cảm ơn bạn đã làm bài kiểm tra cùng May.\nKết quả của bạn: {ten} ({phu}).\n{loiNhan}"
-      },
-      "nhanCanGi": "Bạn cần học cách:",
-      "mau": "than",
-      "hienDayDu": false
+      }
     },
     {
       "ma": "yeu-thuong",
       "hien": true,
+      "mau": "dat-nung",
+      "hienDayDu": false,
       "ten": "Ngôn ngữ yêu thương",
       "tieuDe": "Bạn thấy được yêu nhất theo cách nào?",
       "moc": "Bạn cần được nghe, được ở bên, hay chỉ cần một cái ôm?",
@@ -1073,15 +1061,9 @@
       "nguon": "Dựa trên khung 5 ngôn ngữ yêu thương của Gary Chapman.",
       "luuY": "Bài này giúp bạn tự soi mình, không phải một phép đo khoa học. Ai cũng cần cả năm ngôn ngữ; chỉ là có một hai thứ làm “bình yêu thương” của mình đầy nhanh nhất.",
       "kieu": "chon",
-      "mucThang": [],
       "truc": {
-        "lo": "",
-        "ne": "",
         "nguong": 2.5
       },
-      "cap": [],
-      "doTinCayThap": "",
-      "cauThang": [],
       "cau": [
         {
           "hoi": "Câu nào đúng với bạn hơn?",
@@ -1564,10 +1546,7 @@
       "email": {
         "tieuDe": "Ngôn ngữ yêu thương của bạn: {ten}",
         "moDau": "Cảm ơn bạn đã làm bài test cùng May.\nNgôn ngữ yêu thương chính của bạn: {ten} ({phu}).\n{loiNhan}"
-      },
-      "nhanCanGi": "",
-      "mau": "dat-nung",
-      "hienDayDu": false
+      }
     }
   ]
 }
