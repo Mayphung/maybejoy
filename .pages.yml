@@ -193,6 +193,8 @@ content:
           - { name: nhan, label: "Nhãn viết tay (vd: cửa số một)", type: string }
           - { name: cauHoi, label: Câu hỏi lớn, type: string }
           - { name: moTa, label: Mô tả, type: text }
+          - { name: tieuDeGoogle, label: "Tiêu đề trên Google (ngắn, có từ người ta hay gõ)", type: string }
+          - { name: moTaGoogle, label: "Mô tả trên Google (khoảng 150 ký tự)", type: text }
           - { name: anh, label: Ảnh tròn, type: image }
           - { name: anhMoTa, label: Tả ảnh, type: string }
           - { name: ghiChu, label: "Chú thích viết tay nhỏ cạnh ảnh", type: string }
@@ -443,6 +445,7 @@ content:
     format: json
     fields:
       - { name: url, type: string, hidden: true }
+      - { name: tieuDeTrangChu, label: Tiêu đề trang chủ (hiện trên Google), type: string }
       - { name: description, label: Mô tả trang (hiện trên Google), type: text }
       - name: social
         label: Mạng xã hội (dán link đầy đủ; bỏ trống thì nút tự ẩn)

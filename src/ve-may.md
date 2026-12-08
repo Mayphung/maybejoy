@@ -6,7 +6,7 @@ photo: /assets/images/anh-the-bai-bien.jpg
 photoAlt: May trên bãi biển, nhìn ra xa
 photoCaption: (đang nghĩ xem mai nhích tiếp hướng nào)
 signoff: bit by bit, May
-description: "May (Phương Phùng): người viết, người mẹ ở Sài Gòn, tác giả sách thiếu nhi cùng NXB Kim Đồng. Đang học quý mình, yêu con và không bỏ cuộc, từng chút một."
+description: "May (Phương Phùng): người viết, người mẹ ở Sài Gòn, tác giả sách thiếu nhi cùng NXB Kim Đồng. Viết về yêu, sợ, nhích và chuyện Mẹ & con, từng chút một."
 ---
 Mình là May, một người mẹ và một người viết, đang sống ở Sài Gòn.
 

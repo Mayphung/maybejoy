@@ -3,14 +3,15 @@ layout: base.njk
 css: trang-chu
 bodyClass: p-home p-cua pm-giay
 pagination:
+  addAllPagesToCollections: true
   data: collections.trangCua
   size: 1
   alias: cua
 permalink: "{{ cua.url }}"
 eleventyComputed:
-  title: "{{ cua.ten }}"
+  title: "{{ cua.tieuDeGoogle or cua.ten }}"
   navKey: "{{ cua.key }}"
-  description: "{{ cua.moTa }}"
+  description: "{{ cua.moTaGoogle or cua.moTa }}"
 ---
 {% from "macros.njk" import mform with context %}
 {% set D = chuDe %}
