@@ -28,7 +28,7 @@ eleventyComputed:
       <p class="cua-vun"><a href="/viet/">{{ D.chu.tatCaBai }}</a> ›</p>
       <h1>{{ cua.ten }}</h1>
       <p class="cua-hoi">“{{ cua.cauHoi }}”</p>
-      <p>{{ cua.moTa }}</p>
+      <p>{{ cua.moTa | trim | escape | replace("\n", "<br>") | safe }}</p>
     </div>
   </header>
 </div>
@@ -114,6 +114,6 @@ eleventyComputed:
 </section>
 
 <div class="tc-chan"><div class="wrap">
-  <p class="tc-ky">{{ site.chu.kyTen }}</p>
+  <p class="tc-ky">{{ site.chu.kyChan or site.chu.kyTen }}</p>
   {% include "foot.njk" %}
 </div></div>

@@ -473,6 +473,7 @@ content:
         type: object
         fields:
           - { name: chanTrang, label: "Dòng đầu chân trang", type: string }
+          - { name: kyChan, label: "Chữ ký to cuối trang chủ và trang cửa", type: string }
           - { name: tatCaBai, label: "Link tất cả bài viết ở chân trang", type: string }
           - { name: veMay, label: "Link về May ở chân trang", type: string }
           - { name: docTiepTrong, label: "Chữ 'Đọc tiếp trong' cuối bài", type: string }
