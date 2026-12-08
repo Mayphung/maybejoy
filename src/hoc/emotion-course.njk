@@ -22,16 +22,22 @@ navKey: o-xuong-may
   </div>
 
   <ol class="hoc-list">
-    {% for b in k.bai %}
+    {% set dsBai = k.bai | phongHocBai(khoangDung.chang) %}
+    {% for b in dsBai %}
     <li class="hoc-bai" data-so="{{ b.so }}">
+      {% if b.chang and b.chang.so %}<p class="hoc-chang">Chặng {{ b.chang.so }} · {{ b.chang.ten }}</p>{% endif %}
       <details{% if loop.first %} open{% endif %}>
         <summary>
           <span class="so">{{ "Tập " + b.so if b.so else "Mở đầu" }}</span>
           <span class="t">{{ b.ten | replace("Mở đầu: ", "") }}</span>
           <span class="xong" aria-hidden="true">✓</span>
         </summary>
+        {% if b.moTa %}<p class="hoc-mota">{{ b.moTa }}</p>{% endif %}
         <div class="hoc-video" data-src="https://drive.google.com/file/d/{{ b.driveId }}/preview"></div>
-        <label class="hoc-check"><input type="checkbox"> {{ H.daXem }}</label>
+        <div class="hoc-duoi">
+          <label class="hoc-check"><input type="checkbox"> {{ H.daXem }}</label>
+          {% if not loop.last and H.tapTiep %}<button type="button" class="hoc-tiep">{{ H.tapTiep }}</button>{% endif %}
+        </div>
       </details>
     </li>
     {% endfor %}

@@ -21,6 +21,16 @@ export default function (eleventyConfig) {
   // Dữ liệu đưa vào thẻ <script type="application/json"> an toàn
   eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v ?? null).replace(/</g, "\\u003c"));
   // Bài kiểm tra đang bật
+  // Phòng học: gắn mô tả ngắn và tên chặng (lấy từ trang bán khoangDung.json) vào từng tập.
+  // Danh sách tập vẫn lấy từ khoaHoc.json; thiếu mô tả thì tập vẫn hiện, chỉ không có dòng mô tả.
+  eleventyConfig.addFilter("phongHocBai", (bai, chang) => {
+    const tra = {};
+    (chang || []).forEach((c) => (c.bai || []).forEach((x, i) => {
+      const so = parseInt(String(x.so || "").replace(/\D/g, ""), 10);
+      if (!Number.isNaN(so)) tra[so] = { moTa: x.moTa || "", chang: i === 0 ? c : null };
+    }));
+    return (bai || []).map((b) => ({ ...b, moTa: tra[b.so]?.moTa || "", chang: tra[b.so]?.chang || null }));
+  });
   eleventyConfig.addFilter("ktHien", (ds) => (ds || []).filter((b) => b.hien !== false));
   eleventyConfig.addFilter("ktGon", (ds) => (ds || []).map((b) => ({ ma: b.ma, ten: b.ten, moc: b.moc })));
 

@@ -106,6 +106,14 @@
       b.querySelector('.hoc-check input').addEventListener('change', function (e) {
         seen[b.dataset.so] = e.target.checked; store.set(HK, seen); capNhat();
       });
+      var tiep = b.querySelector('.hoc-tiep');
+      if (tiep) tiep.addEventListener('click', function () {
+        var sau = b.nextElementSibling && b.nextElementSibling.querySelector('details');
+        if (!sau) return;
+        seen[b.dataset.so] = true; store.set(HK, seen); capNhat();
+        d.open = false; sau.open = true;
+        b.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
     capNhat();
   }
