@@ -113,6 +113,7 @@ footColor: "#A8522B"
         <div class="kick" style="margin-bottom: 10px">{{ k.sach.tenBo }} · {{ k.sach.nxb }}</div>
         <h2 class="serif" style="font-size: 44px; line-height: 1.2; margin: 0 0 8px; color: #6E2A34; font-weight: 500">Cappu &amp; Lucia {% if k.sach.trangThai %}<span class="stamp">{{ k.sach.trangThai }}</span>{% endif %}</h2>
         <div style="font-size: 15px">{{ k.sach.tacGia }}</div>
+        {% if k.sach.thongTin %}<div style="font-size: 15px; margin-top: 4px">{{ k.sach.thongTin }}</div>{% endif %}
       </div>
       <div style="display: flex; align-items: flex-end; gap: 22px">
         {% if k.sach.sapCo %}<div class="hand" style="font-size: 21px; color: #6E2A34; max-width: 220px; transform: rotate(-2deg)">{{ k.sach.sapCo }}</div>{% endif %}

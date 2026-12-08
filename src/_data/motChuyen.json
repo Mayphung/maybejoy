@@ -4,27 +4,31 @@
     "tenBo": "Bộ sách Phép thuật dũng cảm",
     "nxb": "NXB Kim Đồng",
     "tacGia": "Lời: May Phung · Tranh: Châu Phạm · cho bé từ 3 tuổi",
-    "trangThai": "sắp phát hành · cuối 2026",
-    "ghiChu": "sách đang ở nhà in. bìa là bản xem trước, bản in có thể khác một chút.",
+    "thongTin": "36 trang · khổ 21 × 21 cm · giá bìa 40.000đ một cuốn",
+    "trangThai": "đã phát hành",
+    "ghiChu": "",
     "sapCo": "May đang viết thêm ba cuốn về tính kiên nhẫn, mà kiên nhẫn lại đúng là môn May yếu nhất 😅",
     "cuon": [
       {
         "ten": "Lucia và chiếc túi thần kì",
         "noiSo": "Tớ sợ đi học",
         "moTa": "Sắp đến ngày đầu đi học, Lucia thấy lo, tim cứ đập nhanh khi nghĩ đến một nơi hoàn toàn mới. Lucia sẽ làm gì với nỗi sợ ấy?",
-        "bia": "/assets/images/sach-lucia-tui-than-ki.jpg"
+        "bia": "/assets/images/sach-lucia-tui-than-ki.jpg",
+        "linkMua": "https://nxbkimdong.com.vn/phep-thuat-dung-cam-lucia-va-chiec-tui-than-ki-to-so-di-hoc"
       },
       {
         "ten": "Cappu và những ngôi sao",
         "noiSo": "Tớ sợ bóng tối",
         "moTa": "Đèn vừa tắt, căn phòng quen bỗng đầy hình thù lạ. Rồi Cappu nhận ra: trong bóng tối cũng có điều thú vị, và cả những ngôi sao đang chờ được nhìn thấy.",
-        "bia": "/assets/images/sach-cappu-ngoi-sao.jpg"
+        "bia": "/assets/images/sach-cappu-ngoi-sao.jpg",
+        "linkMua": "https://nxbkimdong.com.vn/phep-thuat-dung-cam-cappu-va-nhung-ngoi-sao-to-so-bong-toi"
       },
       {
         "ten": "Lucia, Cappu và ngày Hè tuyệt vời",
         "noiSo": "Tớ sợ hồ bơi",
         "moTa": "Cappu sợ hồ bơi. Lucia không giục, cũng không bảo bạn đừng sợ. Cô bé chỉ ở bên, khuyến khích Cappu tự thử từng chút một.",
-        "bia": "/assets/images/sach-lucia-cappu-ngay-he.jpg"
+        "bia": "/assets/images/sach-lucia-cappu-ngay-he.jpg",
+        "linkMua": "https://nxbkimdong.com.vn/phep-thuat-dung-cam-lucia-cappu-va-ngay-he-tuyet-voi-to-so-ho-boi"
       }
     ]
   },

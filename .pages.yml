@@ -306,6 +306,7 @@ content:
           - { name: tenBo, label: Tên bộ sách, type: string }
           - { name: nxb, label: Nhà xuất bản, type: string }
           - { name: tacGia, label: Dòng tác giả, type: string }
+          - { name: thongTin, label: "Dòng thông tin sách (số trang, khổ, giá bìa — bỏ trống để ẩn)", type: string }
           - { name: trangThai, label: "Con dấu trạng thái (vd: sắp phát hành · cuối 2026 — bỏ trống để ẩn)", type: string }
           - { name: ghiChu, label: "Dòng viết tay dưới kệ sách (bỏ trống để ẩn)", type: string }
           - { name: sapCo, label: Dòng 'sắp có thêm', type: string }
