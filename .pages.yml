@@ -513,6 +513,7 @@ content:
           - { name: quaLoiTieuDe, label: "Cửa sổ khi gửi lỗi: tiêu đề", type: string }
           - { name: quaLoiChu, label: "Cửa sổ khi gửi lỗi: lời dặn ({email} = email liên hệ của May)", type: text }
           - { name: quaLoiDong, label: "Cửa sổ khi gửi lỗi: nút đóng", type: string }
+          - { name: vaoPhong, label: "Nút 'Vào phòng học' (chỉ hiện cho người đã mua, ở góc trên và chân trang)", type: string }
 
   - name: ban-hang
     label: "💳 Bán hàng: tài khoản nhận tiền, giá, quà tặng"
@@ -578,6 +579,8 @@ content:
           - { name: xongTieuDe, label: "Tiêu đề khi xong", type: string }
           - { name: xongLoi, label: "Lời khi xong", type: text }
           - { name: xongNut, label: "Nút vào phòng", type: string }
+          - { name: xongGhiNho, label: "Dòng dặn dưới nút vào phòng (lần sau vào bằng cách nào)", type: string }
+          - { name: daCoPhong, label: "Khi người đã mua quay lại trang thanh toán", type: string }
       - name: email
         label: "Email tự động ({phong} = tên phòng, {mon} = tên món, {gia} = giá, {ma} = mã đơn, {ten} = tên cuốn quà; xuống dòng = đoạn mới)"
         type: object
@@ -929,6 +932,8 @@ content:
           - { name: ketGhiTay, label: "Dòng viết tay cuối trang", type: string }
           - { name: thanhDinhNut, label: "Nút trên thanh dính (điện thoại)", type: string }
           - { name: thanhDinhNutChuaMo, label: "Nút thanh dính khi chưa mở bán", type: string }
+          - { name: daMuaChao, label: "Người đã mua quay lại: dòng chào thay cho nút mua", type: string }
+          - { name: daMuaNut, label: "Người đã mua quay lại: nút vào phòng", type: string }
 
 
   - name: phap-ly

@@ -1,6 +1,7 @@
 <footer class="foot">
   <div class="links">
     <span>{{ site.chu.chanTrang }}</span>
+    {%- if site.chu.vaoPhong %}<a href="#" data-vao-phong hidden>{{ site.chu.vaoPhong }}</a>{% endif %}
     <a href="/viet/">{{ site.chu.tatCaBai }}</a>
     <a href="/ve-may/">{{ site.chu.veMay }}</a>
     {%- if site.social.tiktok %}<a href="{{ site.social.tiktok }}" rel="me noopener" target="_blank">TikTok</a>{% endif %}

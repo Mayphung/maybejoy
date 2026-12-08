@@ -83,3 +83,5 @@ body.p-post,body.p-page{background:var(--cream)}
 .cd-kem{background:#FFFDF8;color:#6E2A34;border:1.5px solid #6E2A34}
 .cd-h2{font-family:'Lora',Georgia,serif;font-size:30px;font-weight:500;color:#6E2A34;margin:0 0 10px}
 @media (max-width:560px){.cd-luoi{gap:10px}.cd-o{padding:14px;min-height:170px}.cd-hoi{font-size:16.5px}.cd-tron{width:52px;height:52px}}
+.co-da-co{background:#FFF6EA;border:1px solid #EBD9C3;border-radius:12px;padding:18px 20px;margin:0 0 26px}
+.co-da-co p{margin:0 0 12px}

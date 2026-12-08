@@ -20,6 +20,7 @@ import banHang from "../src/_data/banHang.json";
 import kiemTra from "../src/_data/kiemTra.json";
 import phapLy from "../src/_data/phapLy.json";
 import ywm from "../src/_data/ywm.json";
+import site from "../src/_data/site.json";
 
 const SITE = "https://mayphung.com";
 const SITE_YES = ywm.url || "https://yeswithmay.com";
@@ -448,7 +449,7 @@ async function phongHoc(request, env, url) {
     const res0 = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
     const chu = laMay ? "May đang xem trước phòng này" : `Phòng học của: ${email.toLowerCase()}`;
     const res = new HTMLRewriter()
-      .on("[data-chu-phong]", { element(el) { el.removeAttribute("hidden"); el.setInnerContent(chu); } })
+      .on("[data-chu-phong]", { element(el) { el.removeAttribute("hidden"); el.setInnerContent(chu); el.setAttribute("data-hoc-vien", laMay ? "0" : "1"); } })
       .transform(res0);
     const out = new Response(res.body, res);
     out.headers.set("cache-control", "private, no-store");
@@ -464,7 +465,7 @@ async function phongHoc(request, env, url) {
 function trangKhoa(ten, loiRieng) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
 <style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}</style></head>
-<body><main><h1>Phòng này cần chìa khóa</h1>${loiRieng ? `<p>${esc(loiRieng)}</p>` : `<p>Bạn mở <strong>${esc(ten)}</strong> bằng đường dẫn trong email May gửi sau khi thanh toán nhé. Mỗi người có một đường dẫn riêng.</p><p>Không tìm thấy email? Xem thử mục Quảng cáo, Spam, hoặc trả lời bất kỳ email nào của May để May gửi lại.</p>`}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
+<body><main><h1>Phòng này cần chìa khóa</h1>${loiRieng ? `<p>${esc(loiRieng)}</p>` : `<p>Bạn mở <strong>${esc(ten)}</strong> bằng đường dẫn trong email May gửi sau khi thanh toán nhé. Mỗi người có một đường dẫn riêng.</p><p>Không tìm thấy email? Xem thử mục Quảng cáo, Spam, hoặc trả lời bất kỳ email nào của May để May gửi lại.</p>`}${site.contactEmail ? `<p>Mất thư hẳn rồi? Nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May gửi lại chìa khóa cho bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
 }
 
 // ---------- trang quản lý ----------

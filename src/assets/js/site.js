@@ -22,6 +22,47 @@
     return { s: ng.s, m: ng.m, c: ng.c, n: ng.n };
   };
 
+  /* ---------- Chìa khóa phòng học đã có trên máy này ----------
+     Chỉ để chỉ đường: web nhớ người này đã vào phòng nào, để hiện nút "Vào phòng học".
+     Cửa phòng vẫn do máy chủ khóa (cookie riêng hoặc đường dẫn trong email), ai không có chìa vẫn bị chặn. */
+  var PHONG = 'mj-phong';
+  var dsPhong = function () { var d = store.get(PHONG); return d && typeof d === 'object' ? d : {}; };
+  var ghiPhong = function (ma, url, deLai) {
+    if (!/^[\w-]+$/.test(ma || '') || !url) return;
+    var d = dsPhong();
+    if (deLai && d[ma] && d[ma].url) return;
+    d[ma] = { url: url, luc: Date.now() };
+    store.set(PHONG, d);
+  };
+  var phongMoi = function () {
+    var d = dsPhong(), tot = null;
+    Object.keys(d).forEach(function (k) { if (d[k] && d[k].url && (!tot || d[k].luc > tot.luc)) tot = { ma: k, url: d[k].url, luc: d[k].luc }; });
+    return tot;
+  };
+  // Ở trong phòng (máy chủ đã mở cửa cho học viên, không phải May xem trước): nhớ lại
+  var phongNay = document.querySelector('main.hoc[data-phong]');
+  var chuPhong = document.querySelector('[data-chu-phong][data-hoc-vien="1"]');
+  if (phongNay && chuPhong) ghiPhong(phongNay.dataset.phong, location.pathname, true);
+  var hienPhong = function () {
+    var cua = phongMoi();
+    if (!cua || phongNay) return;
+    document.querySelectorAll('[data-vao-phong]').forEach(function (a) { a.href = cua.url; a.hidden = false; });
+    if (document.querySelector('.nav-phong')) document.querySelectorAll('[data-nut-test]').forEach(function (a) { a.hidden = true; });
+    var d = dsPhong();
+    document.querySelectorAll('[data-da-co-phong]').forEach(function (box) {
+      var x = d[box.dataset.daCoPhong];
+      if (!x || !x.url) return;
+      box.hidden = false;
+      box.querySelectorAll('[data-vao-phong-link]').forEach(function (a) { a.href = x.url; });
+      document.querySelectorAll('[data-an-khi-co-phong="' + box.dataset.daCoPhong + '"]').forEach(function (el) { el.hidden = true; });
+    });
+    document.querySelectorAll('[data-doi-vao-phong]').forEach(function (a) {
+      var x = d[a.dataset.doiVaoPhong];
+      if (x && x.url) { a.href = x.url; a.textContent = a.dataset.chuPhongNut; }
+    });
+  };
+  hienPhong();
+
   /* ---------- Nút menu trên điện thoại ---------- */
   document.querySelectorAll('.nav-mo').forEach(function (b) {
     var m = document.getElementById(b.getAttribute('aria-controls'));
@@ -236,6 +277,13 @@
       var mt = document.getElementById('tt-meta'); mt.textContent = mt.textContent + ' · ' + ten;
       document.title = 'Thanh toán ' + ten + ' — May Phung';
     }
+    var daCo = document.getElementById('tt-da-co');
+    var phongChon = phong || ((opts.filter(function (o) { return o.querySelector('input').checked; })[0] || {}).dataset || {}).phong;
+    var coSan = phongChon && dsPhong()[phongChon];
+    if (daCo && coSan && coSan.url) {
+      daCo.hidden = false;
+      daCo.querySelector('[data-vao-phong-link]').href = coSan.url;
+    }
     var visible = opts.filter(function (o) { return !o.hidden; });
     if (visible.length === 1) document.getElementById('tt-pick').classList.add('one');
 
@@ -255,6 +303,9 @@
       document.getElementById('tt-xong').hidden = false;
       var vao = document.getElementById('tt-vao');
       if (link) { vao.href = link; vao.hidden = false; } else vao.hidden = true;
+      var mp = link && link.match(/\/hoc\/([\w-]+)\//);
+      if (mp) { ghiPhong(mp[1], link); hienPhong(); }
+      var dc = document.getElementById('tt-da-co'); if (dc) dc.hidden = true;
       try { sessionStorage.removeItem(KEY); } catch (e) {}
     };
     var poll = function (ma, n) {

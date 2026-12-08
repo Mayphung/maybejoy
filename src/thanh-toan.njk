@@ -19,6 +19,10 @@ navKey: o-xuong-may
   <div class="prose"><p class="hand" style="font-size: 22px; color: #A8522B">{{ T.chuaMo }}</p></div>
   {% else %}
   {# Bước 1: chọn món, điền email #}
+  {% if T.daCoPhong %}<div class="co-da-co" id="tt-da-co" hidden>
+    <p>{{ T.daCoPhong }}</p>
+    <a class="btn" href="#" data-vao-phong-link>{{ site.chu.vaoPhong or "Vào phòng học" }}</a>
+  </div>{% endif %}
   <form class="co-step" id="tt-form" novalidate>
     <fieldset class="co-pick" id="tt-pick">
       <legend class="sr-only">Chọn món</legend>
@@ -66,6 +70,7 @@ navKey: o-xuong-may
     <p class="co-done">{{ T.xongTieuDe }}</p>
     <p>{{ T.xongLoi }}</p>
     <a class="btn" id="tt-vao" href="#">{{ T.xongNut }}</a>
+    {% if T.xongGhiNho %}<p class="co-note">{{ T.xongGhiNho }}</p>{% endif %}
   </section>
   {% endif %}
   <p class="signoff">{{ site.chu.kyTen or "bit by bit, May" }}</p>

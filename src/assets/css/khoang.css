@@ -256,3 +256,6 @@
   .kd-breath .ring{animation:none;transform:scale(.85)}
   .kd-q,.kd-steps .i{transition:none}
 }
+.kd-da-mua{margin:26px 0 0}
+.kd-da-mua .hand{font-size:22px;color:var(--terracotta-dark,#A8522B);margin:0 0 10px}
+.kd-small[hidden]{display:none}

@@ -260,7 +260,7 @@
     },
     {
       "hoi": "Mua rồi mình xem ở đâu?",
-      "dap": "Sau khi thanh toán, mình gửi đường dẫn vào khóa học qua email bạn đăng ký."
+      "dap": "Chuyển khoản xong, trang thanh toán mở cửa phòng học cho bạn luôn, và mình gửi thêm một email chìa khóa. Lần sau quay lại web, bạn bấm \"Vào phòng học\" ở góc trên. Sang máy khác thì mở lại email đó (nhớ lục cả mục Quảng cáo, Spam). Mất thư thì nhắn hello@mayphung.com, mình gửi lại liền."
     },
     {
       "hoi": "Mình học xong có hết buồn, hết lo không?",
@@ -311,6 +311,8 @@
     "hoiDapTieuDe": "Câu hỏi thường gặp",
     "ketGhiTay": "Từng chút một.",
     "thanhDinhNut": "Vào học",
-    "thanhDinhNutChuaMo": "Báo mình"
+    "thanhDinhNutChuaMo": "Báo mình",
+    "daMuaChao": "Bạn có chỗ trong phòng học rồi nè. Mời bạn vào:",
+    "daMuaNut": "Vào phòng học"
   }
 }

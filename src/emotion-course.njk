@@ -33,8 +33,12 @@ navKey: o-xuong-may
       <span class="later">{{ L.sauDo }} <s>{{ sp.giaSau | vnd }}</s></span>
       <span class="tag hand">{{ L.giaKhoiDiem }}</span>
     </div>
-    <div class="kd-hero-cta">{{ cta | safe }}</div>
-    <p class="kd-small">{{ k.ghiChuMua }}</p>
+    <div class="kd-hero-cta" data-an-khi-co-phong="emotion-course">{{ cta | safe }}</div>
+    {% if L.daMuaChao %}<div class="kd-da-mua" data-da-co-phong="emotion-course" hidden>
+      <p class="hand">{{ L.daMuaChao }}</p>
+      <a class="btn kd-cta" href="#" data-vao-phong-link>{{ L.daMuaNut or site.chu.vaoPhong }}</a>
+    </div>{% endif %}
+    <p class="kd-small" data-an-khi-co-phong="emotion-course">{{ k.ghiChuMua }}</p>
   </div>
   <figure class="kd-hero-photo">
     <img src="{{ k.anhDau }}" alt="{{ k.anhDauMoTa }}" width="900" height="1200" fetchpriority="high">
@@ -229,7 +233,7 @@ navKey: o-xuong-may
 {# Thanh mua dính dưới màn hình (điện thoại) #}
 <div class="kd-sticky" id="kd-sticky" hidden>
   <span><strong>{{ giaChu }}</strong><s>{{ sp.giaSau | vnd }}</s></span>
-  {% if moBan %}<a class="btn" href="/thanh-toan/?sp=emotion-course">{{ L.thanhDinhNut }}</a>{% else %}<a class="btn" href="#gia">{{ L.thanhDinhNutChuaMo }}</a>{% endif %}
+  {% if moBan %}<a class="btn" href="/thanh-toan/?sp=emotion-course" data-doi-vao-phong="emotion-course" data-chu-phong-nut="{{ L.daMuaNut or site.chu.vaoPhong }}">{{ L.thanhDinhNut }}</a>{% else %}<a class="btn" href="#gia">{{ L.thanhDinhNutChuaMo }}</a>{% endif %}
 </div>
 
 <div class="wrap">{% include "foot.njk" %}</div>

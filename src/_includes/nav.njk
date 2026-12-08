@@ -8,7 +8,8 @@
       <a class="navl{% if navOn == c.key %} on{% endif %}" href="{{ c.url }}"{% if navOn == c.key %} aria-current="page"{% endif %}>{{ c.ten }}</a>
       {%- endfor %}
     </div>
-    {% if site.nutTest and site.nutTest.ten %}<a class="nav-test" href="{{ site.nutTest.url }}">{{ site.nutTest.ten }}</a>{% endif %}
+    {% if site.nutTest and site.nutTest.ten %}<a class="nav-test" href="{{ site.nutTest.url }}" data-nut-test>{{ site.nutTest.ten }}</a>{% endif %}
+    {% if site.chu.vaoPhong %}<a class="nav-test nav-phong" href="#" data-vao-phong hidden>{{ site.chu.vaoPhong }}</a>{% endif %}
     <button class="nav-mo" type="button" aria-controls="menu-chinh" aria-expanded="false" aria-label="{{ site.chu.moMenu }}" data-mo="{{ site.chu.moMenu }}" data-dong="{{ site.chu.dongMenu }}"><span></span></button>
   </div>
 </nav>

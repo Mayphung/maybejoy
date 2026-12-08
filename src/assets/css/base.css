@@ -159,3 +159,4 @@ a{color:var(--burgundy)}a:hover{color:var(--terracotta-dark)}
 .qua-hop form{margin:18px 0 0;text-align:center}
 .qua-hop .btn{width:100%;justify-content:center}
 .qua-hop [hidden]{display:none}
+.nav-test[hidden],.foot a[hidden],.kd-hero-cta[hidden],.kd-da-mua[hidden],.co-da-co[hidden]{display:none}

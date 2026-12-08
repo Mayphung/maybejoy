@@ -71,7 +71,9 @@
     "chuaThay": "Chuyển rồi mà 15 phút sau chưa thấy gì? Bạn trả lời email bất kỳ của May, kèm mã đơn bên dưới. May sẽ mở phòng học cho bạn ngay.",
     "xongTieuDe": "May nhận được rồi. Cảm ơn bạn nhiều lắm!",
     "xongLoi": "Chìa khóa cũng đã gửi vào email của bạn (nhớ xem cả mục Quảng cáo). Giờ thì mời bạn vào:",
-    "xongNut": "Vào phòng"
+    "xongNut": "Vào phòng",
+    "xongGhiNho": "Lần sau ghé lại mayphung.com, bạn bấm nút \"Vào phòng học\" ở góc trên là vào thẳng. Sang điện thoại hay máy khác thì mở lại email chìa khóa nhé.",
+    "daCoPhong": "Máy này đã có chìa khóa vào phòng học của bạn rồi nè. Mời bạn vào luôn:"
   },
   "email": {
     "chiaKhoaTieuDe": "Chìa khóa vào {phong} của bạn",
