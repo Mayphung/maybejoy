@@ -1007,6 +1007,8 @@ content:
           - { name: ten, label: "Tên ngắn (trên phiếu)", type: string }
           - { name: tieuDe, label: "Câu hỏi lớn đầu trang", type: string }
           - { name: moc, label: "Câu gợi tò mò trên phiếu", type: text }
+          - { name: tieuDeGoogle, label: "Tiêu đề trên Google (ngắn, có từ người ta hay gõ)", type: string }
+          - { name: moTaGoogle, label: "Mô tả trên Google (khoảng 150 ký tự)", type: text }
           - { name: thoiGian, label: "Thời gian (vd: 3 phút)", type: string }
           - { name: moTa, label: "Lời mở đầu (**chữ đậm**, mỗi dòng một đoạn)", type: text }
           - { name: nguon, label: "Dòng nhỏ: dựa trên nghiên cứu nào", type: text }
