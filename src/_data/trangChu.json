@@ -3,25 +3,25 @@
   "anhDauMoTa": "May đứng trên bãi biển, nhìn ra xa",
   "anhDauChuThich": "đang nghĩ xem mai nhích hướng nào",
   "nhanAnh": "chào bạn, mình là May",
-  "tieuDe": "Hồi trước, mình cứ mong có một người yêu *đủ giỏi* để thương mình cho hết những chỗ mình chưa biết thương.",
-  "loiMo": "Thương mình, hiểu mình, chăm mình, đủ thứ cho địa biển hết. Nói chung là tuyển một người làm hơi nhiều việc.\n\nRồi mình nhận ra, người ấy có thể rất thương mình, nhưng đâu thể lúc nào cũng hiểu đúng điều mình cần. Mỗi người một lăng kính, một kiểu yêu, một cách phản ứng khi căng thẳng. Thế là thương nhau đấy, mà đôi khi vẫn cứ va vào nhau chan chát.\n\nMình bắt đầu quay về chăm cái gốc của mình: nhìn mình rõ hơn, tử tế với mình hơn, và học cách nói ra điều mình thật sự cần.\n\nỞ đây, mình viết về hành trình ấy, từng chút một.\n\nThử một bài test nhỏ nhé. Biết đâu bạn sẽ hiểu thêm một chút về chính mình.",
-  "nutTest": "Làm bài test 4 phút →",
+  "tieuDe": "Hồi trước, May nghĩ chỉ cần tìm được nửa kia của mình là xong 😂.",
+  "loiMo": "Một người thương mình, hiểu mình, chăm mình, và lấp đầy khoảng trống cho mình. Phải thế thì mới gọi là yêu mình chứ!\n\nRồi thì, mình phát hiện ra, đàn ông cũng là người 😅, cũng có một đứa trẻ bên trong, cũng đầy uẩn ức. Hai khoảng trống va vào nhau chưa chắc đã lấp đầy nhau. \nMình nhận ra, người ấy có thể rất thương mình, nhưng đâu thể lúc nào cũng hiểu đúng điều mình cần. Mỗi người một lăng kính, một kiểu yêu, một cách phản ứng khi căng thẳng. Thế là thương nhau đấy, mà đôi khi vẫn cứ va vào nhau chan chát.\n\nĐi một vòng hẹn hò yêu đương, qua bao biến cố, May đã nhận ra, người ở với mình từ đầu tới cuối, người có thể chăm sóc, yêu chiều mình đỉnh nhất, lại chính là bản thân. Thế là May bắt đầu hành trình quay về chăm chút mình: nhìn mình rõ hơn, tử tế với mình hơn, học cách nói ra điều mình thực sự cần, đón nhận điều mình thực sự muốn. \n\nỞ đây, May viết về hành trình ấy, từng chút một.\n\nThử một bài test nhỏ nhé. Biết đâu bạn sẽ hiểu thêm một chút về chính mình.",
+  "nutTest": "4 phút thôi nè →",
   "linkTest": "/kiem-tra/gan-ket/",
-  "ghiChuTest": "miễn phí, kết quả gửi về email",
+  "ghiChuTest": "kết quả gửi về email",
   "nghi": [
     "người ấy xem rồi, sao không trả lời",
     "cáu xong mới tiếc",
     "mình đã cố đến vậy, sao vẫn chưa đủ",
     "muốn nói thật, lại sợ thành cãi nhau",
     "để mai rồi tính",
-    "sao trong đầu mình cứ chạy mãi",
+    "sao đầu mình cứ chạy mãi",
     "mình ổn mà. Chắc vậy."
   ],
-  "tieuDeTest": "Chọn một bài, *dành vài phút cho mình*",
+  "tieuDeTest": "*dành vài phút cho mình*",
   "ghiLe": {
     "test": "bắt đầu từ đây nhé ↓",
-    "cua": "cứ chọn một cửa thôi, không ai chấm điểm đâu",
-    "qua": "mình gửi tặng thật, bạn không cần mua gì cả",
+    "cua": "cứ chọn đại một cửa",
+    "qua": "tặng bạn",
     "baiMoi": "vuốt ngang, xem thêm nhé →"
   },
   "baiTap": {
@@ -31,14 +31,14 @@
   "anhQua": "/assets/images/so-buoc-day.jpg",
   "anhQuaMoTa": "Cuốn sổ buộc dây gai",
   "me": {
-    "ghi": "bạn cũng đang làm mẹ?",
+    "ghi": "các mẹ bơi vào đây!",
     "ten": "Mẹ & con",
     "moTa": "Mình viết cho mẹ, và kể những câu chuyện nhỏ cho bé nghe trước giờ ngủ.",
     "nut": "Vào xem →",
     "anh": "/assets/images/me-om-con-cua-so.jpg",
     "anhMoTa": "Mẹ bế con nhìn ra cửa sổ"
   },
-  "loiChao": "Hai môn mình đang học: quý mình và yêu con. Cứ \"từng chút một\", chán mấy nản mấy cũng không bỏ cuộc.",
+  "loiChao": "Hai môn mình đang học: quý mình và yêu con. Cứ \"từng chút một\", từ từ đi. ",
   "nhan": [
     {
       "nhan": "Học sinh",
@@ -68,8 +68,8 @@
     "tenVo": "Bit by Bit",
     "phuDe": "từng chút một",
     "baiMoiNhat": "Bài mới",
-    "tatCaBai": "Xem tất cả bài →",
-    "nhanCuonNho": "một cuốn sổ tay gửi bạn, miễn phí",
+    "tatCaBai": "Xem tất cả →",
+    "nhanCuonNho": "gửi bạn một cuốn sổ tay ",
     "oEmail": "Email của bạn",
     "nutGui": "Gửi sổ tay cho mình",
     "veMay": "Về May",
