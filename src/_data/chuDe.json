@@ -4,7 +4,7 @@
     {
       "key": "yeu",
       "ten": "Yêu",
-      "nhan": "cửa số một",
+      "nhan": "góc số một",
       "cauHoi": "yêu sao cho sướng",
       "moTa": "Mình cứ nghĩ mình yêu người ta, mình cứ ngỡ người ta yêu mình. Hừ, hoá ra là...\nThôi mình yêu mình trước cho lành, xong luyện công để người ta phải đổ. ",
       "anh": "/assets/images/sach-tra-banh.jpg",
@@ -17,7 +17,7 @@
     {
       "key": "so",
       "ten": "Sợ",
-      "nhan": "cửa số hai",
+      "nhan": "góc số hai",
       "cauHoi": "tưởng yêu là sướng, ai mà ngờ...",
       "moTa": "Khi sôi máu, mình muốn nói cho ra nhẽ thì hắn cứ im ỉm điên hết cả não. Lúc mình bình thản nhìn nhận vấn đề thì hắn lại cứ loạn lên. Sao thế nhỉ? Vũ trụ không tác thành chăng?",
       "anh": "/assets/images/di-vao-suong.jpg",
@@ -30,9 +30,9 @@
     {
       "key": "nhich",
       "ten": "Nhích",
-      "nhan": "cửa số ba",
+      "nhan": "góc số ba",
       "cauHoi": "Biết hết rồi, sao vẫn chưa bắt đầu?",
-      "moTa": "Ôi cái mớ thói quen hứa hẹn sẽ giúp tôi khoẻ hơn, đẹp hơn, vui hơn, giàu hơn,... miễn là tôi làm được.. Nhưng chao ôi tôi bận lắm, khi không bận việc thì bận chán, bận lười, bận thơ thẩn cafe",
+      "moTa": "Ôi cái mớ thói quen hứa hẹn sẽ giúp tôi khoẻ hơn, đẹp hơn, vui hơn, giàu hơn,... miễn là tôi làm được.. Nhưng chao ôi tôi bận lắm, khi không bận việc thì bận chán, bận lười, bận thơ thẩn cafe, cho nên là...",
       "anh": "/assets/images/meo-trong-hop.jpg",
       "anhMoTa": "Chú mèo nằm ườn trong hộp giấy",
       "ghiChu": "nằm dài là một việc quan trọng ",
