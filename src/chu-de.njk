@@ -37,7 +37,7 @@ eleventyComputed:
 <section class="tc-khoi wrap-hep len" aria-labelledby="bt-h">
   <p class="hand cua-batdau">{{ D.chu.batDau }}</p>
   <a class="tc-tb tb1 cua-test" href="/kiem-tra/{{ bt.ma }}/" data-kt="{{ bt.ma }}">
-    <span class="tc-tron"><img src="{{ cua.anh }}" alt="{{ cua.anhMoTa }}" loading="lazy" width="900" height="1200"></span>
+    {% set aB = (trangChu.anhTest or []) | findBy("ma", bt.ma) %}<span class="tc-tron"><img src="{{ aB.anh if aB else cua.anh }}" alt="{{ aB.moTa if aB else cua.anhMoTa }}" loading="lazy" width="900" height="1200"></span>
     <span class="cua-test-chu"><b id="bt-h">{{ bt.tieuDe or bt.ten }}</b><small>{{ bt.ten }} · {{ bt.thoiGian }} · {{ D.chu.ketQuaEmail }}</small></span>
     <span class="tc-nut cua-nut">{{ D.chu.nutTest }}</span>
   </a>

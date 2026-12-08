@@ -350,3 +350,10 @@ body.p-home:not(.p-cua).pm-giay .tc-hero h1{font-size:clamp(30px,3.4vw,44px);lin
 .tc-loimo p{margin:0 0 12px}
 .tc-loimo{margin-bottom:22px}
 @media (max-width:820px){body.p-home:not(.p-cua).pm-giay .tc-hero h1{font-size:29px}}
+
+/* Bài chưa có ảnh trong dải "Bài mới": ô màu ghi tên cửa thay cho ảnh lặp lại */
+.tc-bai-o{display:flex;align-items:center;justify-content:center;background:#EFE4D6;color:#6E2A34}
+.tc-bai-o .hand{font-size:34px;transform:rotate(-4deg)}
+.tc-bai-o-yeu{background:#F2DCD1}
+.tc-bai-o-so{background:#E3DDD6}
+.tc-bai-o-nhich{background:#F1E6C9}

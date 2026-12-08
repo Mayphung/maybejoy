@@ -36,9 +36,9 @@ bodyClass: p-home pm-giay
   <div class="tc-tieude"><h2 class="tc-h2" id="test-h">{{ t.tieuDeTest | mdInline | safe }}</h2>{% if t.ghiLe.test %}<p class="hand tc-ghile" aria-hidden="true">{{ t.ghiLe.test }}</p>{% endif %}</div>
   <div class="tc-test">
     {% for b in dsTest %}
-    {% set cuaB = D.cua | findBy("baiTest", b.ma) %}
+    {% set aB = (t.anhTest or []) | findBy("ma", b.ma) %}
     <a class="tc-tb tb{{ loop.index }}" href="/kiem-tra/{{ b.ma }}/" data-kt="{{ b.ma }}">
-      <span class="tc-tron"><img src="{{ cuaB.anh if cuaB else t.anhThe }}" alt="{{ cuaB.anhMoTa if cuaB else t.anhTheMoTa }}" loading="lazy" width="900" height="1200"></span>
+      <span class="tc-tron"><img src="{{ aB.anh if aB else t.anhThe }}" alt="{{ aB.moTa if aB else t.anhTheMoTa }}" loading="lazy" width="900" height="1200"></span>
       <span><b>{{ b.tieuDe or b.ten }}</b><small>{{ b.ten }} · {{ b.thoiGian }}</small></span>
     </a>
     {% endfor %}
@@ -84,7 +84,7 @@ bodyClass: p-home pm-giay
     {% set c0 = D.cua | findBy("key", p.data.category) %}
     {% set nhom = site.nav | navItem(p.data.category) %}
     <a class="tc-bai" href="{{ p.url }}">
-      <span class="tc-bai-anh"><img src="{{ p.data.image or (c0.anh if c0 else t.anhThe) }}" alt="{{ p.data.imageAlt if p.data.image else (c0.anhMoTa if c0 else t.anhTheMoTa) }}" loading="lazy"></span>
+      {% if p.data.image %}<span class="tc-bai-anh"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt }}" loading="lazy"></span>{% else %}<span class="tc-bai-anh tc-bai-o tc-bai-o-{{ c0.key if c0 else 'khac' }}" aria-hidden="true"><span class="hand">{{ c0.ten if c0 else (nhom.name if nhom else (site.chu.nhatKyCu or 'Nhật ký')) }}</span></span>{% endif %}
       <span class="tc-bai-chu"><b>{{ p.data.title }}</b><small>{{ c0.ten if c0 else (nhom.name if nhom else '') }}</small></span>
     </a>
     {% endfor %}

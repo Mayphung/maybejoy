@@ -35,8 +35,8 @@
     "ten": "Mẹ & con",
     "moTa": "Chuyện làm mẹ không filter, và truyện kể cho bé trước giờ ngủ.",
     "nut": "Vào xem →",
-    "anh": "/assets/images/me-om-con-cua-so.jpg",
-    "anhMoTa": "Mẹ bế con nhìn ra cửa sổ"
+    "anh": "/assets/images/be-om-goc-cay.jpg",
+    "anhMoTa": "Một em bé ôm gốc cây"
   },
   "loiChao": "Hai môn mình đang học: quý mình và yêu con. Cứ \"từng chút một\", từ từ đi. ",
   "nhan": [
@@ -74,5 +74,22 @@
     "nutGui": "Gửi sổ tay cho mình",
     "veMay": "Về May",
     "docVeMay": "Đọc thêm về May →"
-  }
+  },
+  "anhTest": [
+    {
+      "ma": "gan-ket",
+      "anh": "/assets/images/day-gai-kep-go.jpg",
+      "moTa": "Cuộn dây gai và những chiếc kẹp gỗ"
+    },
+    {
+      "ma": "cang-thang",
+      "anh": "/assets/images/meo-trang-trong-rung.jpg",
+      "moTa": "Chú mèo trắng ngồi yên giữa rừng"
+    },
+    {
+      "ma": "yeu-thuong",
+      "anh": "/assets/images/kep-mau-sinh-to.jpg",
+      "moTa": "Ly sinh tố bên hộp bút màu"
+    }
+  ]
 }

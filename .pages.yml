@@ -151,6 +151,14 @@ content:
         fields:
           - { name: nhan, label: "Nhãn (vd: Môn giỏi)", type: string }
           - { name: giaTri, label: Nội dung, type: string }
+      - name: anhTest
+        label: "Ảnh tròn cạnh ba bài test (đừng đổi ô Mã)"
+        type: object
+        list: true
+        fields:
+          - { name: ma, label: "Mã bài test", type: string }
+          - { name: anh, label: Ảnh, type: image }
+          - { name: moTa, label: Tả ảnh, type: string }
       - { name: anhThe, label: "Ảnh dự phòng (dùng khi bài chưa có ảnh)", type: image }
       - { name: anhTheMoTa, label: Tả ảnh dự phòng, type: string }
       - { name: anhTheChuThich, label: "Chú thích ảnh (hiện chưa dùng)", type: string }
