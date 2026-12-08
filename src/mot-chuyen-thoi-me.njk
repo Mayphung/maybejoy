@@ -77,33 +77,6 @@ footColor: "#A8522B"
     </a>
   </div>
 
-  <section id="nghe-ke" style="margin-bottom: 120px">
-    <div class="sec-top">
-      <div>
-        <h2 class="serif" style="font-size: 44px; line-height: 1.2; margin: 0; color: #6E2A34; font-weight: 500">{{ C.truyenTieuDe | mdInline | safe }}</h2>
-      </div>
-      {% if site.social.youtube %}<a class="btn3d" href="{{ site.social.youtube }}" target="_blank" rel="me noopener">{{ C.moKenh }}</a>{% endif %}
-    </div>
-    {% if k.videos.length %}
-    <div class="g3">
-      {% for v in k.videos %}
-      <a class="vid" href="{{ v.link }}" target="_blank" rel="noopener">
-        <div class="thumb" style="background: {{ thumbColors[loop.index0 % 4] }}">{% if v.anh %}<img src="{{ v.anh }}" alt="" loading="lazy">{% endif %}{{ playIcon | safe }}</div>
-        <div class="kick" style="margin-top: 14px">Tập {{ loop.index }}{% if v.ghiChu %} · {{ v.ghiChu }}{% endif %}</div>
-        <div class="serif" style="font-size: 20px; color: #6E2A34">{{ v.ten }}</div>
-      </a>
-      {% endfor %}
-    </div>
-    {% else %}
-    <div class="soon-box">
-      <div class="thumb" style="background: #F3C6C0; width: 200px; flex-shrink: 0"><svg style="position: absolute; top: 14px; right: 18px" width="22" height="22" viewBox="0 0 24 24" fill="#F2C14E" aria-hidden="true">{{ star | safe }}</svg>{{ playIcon | safe }}</div>
-      <div>
-        <div class="kick">{{ C.tapSapCo }}</div>
-        <p style="margin: 6px 0 0"><a href="#bao-tin" style="color: inherit; text-decoration: none">{{ C.tapSapCoLoi }}</a></p>
-      </div>
-    </div>
-    {% endif %}
-  </section>
 </div>
 
 <section id="sach" class="shelf">
@@ -138,6 +111,36 @@ footColor: "#A8522B"
     {% endif %}
   </div>
 </section>
+
+<div class="wrap">
+  <section id="nghe-ke" style="margin: 110px 0 120px">
+    <div class="sec-top">
+      <div>
+        <h2 class="serif" style="font-size: 44px; line-height: 1.2; margin: 0; color: #6E2A34; font-weight: 500">{{ C.truyenTieuDe | mdInline | safe }}</h2>
+      </div>
+      {% if site.social.youtube %}<a class="btn3d" href="{{ site.social.youtube }}" target="_blank" rel="me noopener">{{ C.moKenh }}</a>{% endif %}
+    </div>
+    {% if k.videos.length %}
+    <div class="g3">
+      {% for v in k.videos %}
+      <a class="vid" href="{{ v.link }}" target="_blank" rel="noopener">
+        <div class="thumb" style="background: {{ thumbColors[loop.index0 % 4] }}">{% if v.anh %}<img src="{{ v.anh }}" alt="" loading="lazy">{% endif %}{{ playIcon | safe }}</div>
+        <div class="kick" style="margin-top: 14px">Tập {{ loop.index }}{% if v.ghiChu %} · {{ v.ghiChu }}{% endif %}</div>
+        <div class="serif" style="font-size: 20px; color: #6E2A34">{{ v.ten }}</div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="soon-box">
+      <div class="thumb" style="background: #F3C6C0; width: 200px; flex-shrink: 0"><svg style="position: absolute; top: 14px; right: 18px" width="22" height="22" viewBox="0 0 24 24" fill="#F2C14E" aria-hidden="true">{{ star | safe }}</svg>{{ playIcon | safe }}</div>
+      <div>
+        <div class="kick">{{ C.tapSapCo }}</div>
+        <p style="margin: 6px 0 0"><a href="#bao-tin" style="color: inherit; text-decoration: none">{{ C.tapSapCoLoi }}</a></p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
 
 <section id="ngoi-lang" class="village">
   <div class="wrap">
