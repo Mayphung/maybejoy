@@ -357,3 +357,6 @@ body.p-home:not(.p-cua).pm-giay .tc-hero h1{font-size:clamp(30px,3.4vw,44px);lin
 .tc-bai-o-yeu{background:#F2DCD1}
 .tc-bai-o-so{background:#E3DDD6}
 .tc-bai-o-nhich{background:#F1E6C9}
+
+/* Chân trang: chữ ký nhỏ lại (~1/3), mọi thứ căn giữa (May, 08/12/2026) */
+body.pm-giay .tc-ky{font-size:clamp(20px,3vw,35px);text-align:center;padding-top:36px}

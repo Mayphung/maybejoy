@@ -140,3 +140,7 @@ a{color:var(--burgundy)}a:hover{color:var(--terracotta-dark)}
 .kt-the[class*="kt-mau-"]:hover .kt-nut{color:var(--terracotta-dark);border-bottom-color:var(--terracotta)}
 .kt-the[class*="kt-mau-"] .kt-dau{background:rgba(255,253,248,.7);border-color:var(--dam);color:var(--dam)}
 .kt-the[class*="kt-mau-"] .kt-dau b{color:var(--dam)}
+
+/* Chân trang căn giữa trên mọi trang (May, 08/12/2026) */
+.foot{justify-content:center;text-align:center}
+.foot .links{justify-content:center}
