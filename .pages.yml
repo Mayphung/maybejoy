@@ -787,6 +787,7 @@ content:
           - { name: tieuDe, label: "Cáu xong mới tiếc: tiêu đề", type: string }
           - { name: moSoTay, label: "Nút mở workbook", type: string }
           - { name: daXem, label: "Ô đánh dấu đã xem", type: string }
+          - { name: tapTiep, label: "Nút sang tập tiếp theo (để trống thì ẩn nút)", type: string }
           - { name: videoLoi, label: "Ghi chú khi video lỗi", type: text }
           - { name: soiChieuDongNho, label: "Tâm sự với chính chủ: dòng nhỏ", type: string }
           - { name: soiChieuTieuDe, label: "Tâm sự với chính chủ: tiêu đề", type: string }

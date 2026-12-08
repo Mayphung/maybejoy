@@ -550,7 +550,10 @@ async function quanLy(request, env, url) {
   const thieu = ["TOKEN_SECRET", "RESEND_API_KEY", "SEPAY_API_KEY"].filter((x) => !env[x]);
   const dsEmail = (await Promise.all(dk.keys.slice(0, 50).map((x) => env.DB.get(x.name, "json")))).filter(Boolean).sort((a, b) => b.luc - a.luc);
   const than = `<h1>Đơn hàng</h1>
-<p class="links"><a href="/hoc/emotion-course/">Xem phòng Cáu xong mới tiếc</a><a href="/hoc/soi-chieu/">Xem phòng Tâm sự với chính chủ</a></p>
+<div class="box" style="max-width:640px;margin:0 0 22px"><h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin:0 0 8px">Xem phòng học như học viên</h2>
+<p style="margin:0 0 12px">Bấm là vào thẳng, không cần mua, không tạo đơn. Đầu phòng sẽ có dòng "May đang xem trước phòng này" (học viên thì thấy email của họ ở chỗ đó). Người khác bấm link này vẫn bị khoá.</p>
+<p class="links">${Object.entries(banHang.phong).map(([ma, p]) => `<a href="${p.duongDan}" target="_blank" rel="noopener">Phòng ${esc(p.ten)} ↗</a>`).join("")}</p>
+<p style="margin:12px 0 0"><small>Muốn sửa lời chào, tên tập, video: mở <a href="https://app.pagescms.org/Mayphung/maybejoy/main" target="_blank" rel="noopener">Pages CMS</a>, chọn mục <b>🎓 Phòng học</b>. Mô tả từng tập và tên chặng nằm ở mục <b>🎓 Trang bán khóa Cáu xong mới tiếc</b> (sửa một chỗ, trang bán và phòng học cùng đổi). Lưu xong đợi 2 phút rồi tải lại phòng.</small></p></div>
 ${thieu.length ? `<p style="color:#A8522B">Máy chủ còn thiếu: ${thieu.join(", ")}</p>` : `<p>✅ Đủ khóa: thanh toán, gửi email, phòng học.</p>`}
 <p>${dons.filter((d) => d.trangThai === "da-nhan").length} đơn đã thanh toán · ${dk.keys.length} email đăng ký
 </p>
