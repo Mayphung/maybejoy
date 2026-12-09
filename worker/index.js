@@ -488,8 +488,33 @@ async function veTokenVideo(env, ten, so) {
   }
 }
 
+// Bấm một nút: mọi video EP trên Stream chỉ phát được trên mayphung.com và cần vé xem
+async function khoaTatCaVideo(env) {
+  if (!env.CF_STREAM_TOKEN || !env.CF_ACCOUNT_ID) return [0, 0];
+  const head = { authorization: `Bearer ${env.CF_STREAM_TOKEN}` };
+  let ds = [];
+  try {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/stream?per_page=200`, { headers: head, signal: AbortSignal.timeout(8000) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && Array.isArray(j.result)) ds = j.result.filter((v) => /^EP\d+\b/i.test(String(v.meta?.name || "")));
+  } catch (e) { console.log("Lỗi đọc danh sách Stream", String(e)); }
+  let ok = 0, loi = 0;
+  for (const v of ds) {
+    try {
+      const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/stream/${v.uid}`, {
+        method: "POST",
+        headers: { ...head, "content-type": "application/json" },
+        body: JSON.stringify({ requireSignedURLs: true, allowedOrigins: ["mayphung.com", "www.mayphung.com"] }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (r.ok) ok++; else { loi++; console.log("Không khóa được video", v.uid, r.status); }
+    } catch (e) { loi++; console.log("Lỗi khóa video", v.uid, String(e)); }
+  }
+  return [ok, loi];
+}
+
 // Trang cho May: so tên video trên Stream (EP0-…, EP1-…) với mã đang dùng trong phòng học
-async function kiemTraVideo(env) {
+async function kiemTraVideo(env, url) {
   if (!env.CF_STREAM_TOKEN || !env.CF_ACCOUNT_ID) return html(khungTrang("Kiểm tra video", "<h1>Kiểm tra video</h1><p>Chưa có khóa CF_STREAM_TOKEN trên Cloudflare.</p>"));
   let ds = [];
   let loi = "";
@@ -515,7 +540,9 @@ async function kiemTraVideo(env) {
     return `<tr><td>${b.so}</td><td>${esc(b.ten)}</td><td>${esc(v?.meta?.name || "")}</td><td><code>${esc(v?.uid || "")}</code></td><td>${phut}</td><td>${khoa}</td><td>${ghi}</td></tr>`;
   }).join("");
   const muaLa = ds.filter((v) => !/^EP\d+\b/i.test(String(v.meta?.name || ""))).map((v) => `${esc(v.meta?.name || "(không tên)")} <code>${esc(v.uid)}</code>`).join("<br>");
-  return html(khungTrang("Kiểm tra video", `<h1>Kiểm tra video Stream</h1><p>Mỗi dòng là một tập trong phòng học, ghép với video trên Stream theo số EP trong tên video.</p><table><tr><th>Tập</th><th>Tên tập trong phòng học</th><th>Tên video trên Stream</th><th>Mã video</th><th>Dài</th><th>Khóa</th><th>Ghi chú</th></tr>${dong}</table>${muaLa ? `<h2>Video khác trên Stream</h2><p>${muaLa}</p>` : ""}<p><a href="/quan-ly/">← Về trang quản lý</a></p>`));
+  const baoKhoa = url?.searchParams.has("khoa") ? `<p style="background:#FFFDF8;padding:12px;border-radius:8px">Đã khóa <strong>${esc(url.searchParams.get("khoa"))}</strong> video${Number(url.searchParams.get("loi")) ? `, <strong style="color:#A8522B">${esc(url.searchParams.get("loi"))} video bị lỗi</strong> (xem lại bảng bên dưới)` : ""}.</p>` : "";
+  const nutKhoa = `<form method="post" action="/quan-ly/video"><button type="submit">Khóa tất cả video: chỉ phát trên mayphung.com</button></form>`;
+  return html(khungTrang("Kiểm tra video", `<h1>Kiểm tra video Stream</h1>${baoKhoa}${nutKhoa}<p>Mỗi dòng là một tập trong phòng học, ghép với video trên Stream theo số EP trong tên video.</p><table><tr><th>Tập</th><th>Tên tập trong phòng học</th><th>Tên video trên Stream</th><th>Mã video</th><th>Dài</th><th>Khóa</th><th>Ghi chú</th></tr>${dong}</table>${muaLa ? `<h2>Video khác trên Stream</h2><p>${muaLa}</p>` : ""}<p><a href="/quan-ly/">← Về trang quản lý</a></p>`));
 }
 
 async function phongHoc(request, env, url) {
@@ -839,7 +866,11 @@ export default {
       }
       if (p === "/quan-ly/video") {
         if (!(await laMayDangNhap(request, env))) return Response.redirect(`${url.origin}/quan-ly/`, 303);
-        return await kiemTraVideo(env);
+        if (request.method === "POST") {
+          const [ok, loi] = await khoaTatCaVideo(env);
+          return Response.redirect(`${url.origin}/quan-ly/video?khoa=${ok}&loi=${loi}`, 303);
+        }
+        return await kiemTraVideo(env, url);
       }
       if (p === "/quan-ly/" || p === "/quan-ly") return await quanLy(request, env, url);
       if (p.startsWith("/api/")) return json({ ok: false }, 404);
