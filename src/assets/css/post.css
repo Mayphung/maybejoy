@@ -43,6 +43,7 @@ body.p-post,body.p-page{background:var(--cream)}
 .co-wait{font-size:22px;color:var(--terracotta-dark);text-align:center}
 .co-wait .dots{display:inline-block;animation:coBlink 1.4s infinite}
 @keyframes coBlink{50%{opacity:.2}}
+.co-mk{margin:14px 0;padding:14px;background:#F4EBE0;border-radius:8px;text-align:center}.co-mk strong{display:block;font-family:Menlo,Consolas,monospace;font-size:24px;letter-spacing:3px;color:var(--burgundy);margin-top:4px}
 .co-done{font-family:'Lora',Georgia,serif;font-size:28px;color:var(--burgundy);margin:0 0 10px}
 #tt-msg{margin-top:12px;color:var(--terracotta-dark)}
 /* ===== Phòng học ===== */

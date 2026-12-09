@@ -45,7 +45,9 @@
   "phong": {
     "emotion-course": {
       "ten": "Cáu xong mới tiếc",
-      "duongDan": "/hoc/emotion-course/"
+      "duongDan": "/hoc/emotion-course/",
+      "canMatKhau": true,
+      "batMatKhau": false
     },
     "soi-chieu": {
       "ten": "Tâm sự với chính chủ",
@@ -73,20 +75,29 @@
     "xongLoi": "Chìa khóa cũng đã gửi vào email của bạn (nhớ xem cả mục Quảng cáo). Giờ thì mời bạn vào:",
     "xongNut": "Vào phòng",
     "xongGhiNho": "Lần sau ghé lại mayphung.com, bạn bấm nút \"Vào phòng học\" ở góc trên là vào thẳng. Sang điện thoại hay máy khác thì mở lại email chìa khóa nhé.",
-    "daCoPhong": "Máy này đã có chìa khóa vào phòng học của bạn rồi nè. Mời bạn vào luôn:"
+    "daCoPhong": "Máy này đã có chìa khóa vào phòng học của bạn rồi nè. Mời bạn vào luôn:",
+    "xongMatKhau": "Mật khẩu vào lớp của bạn (mình cũng gửi trong email):"
   },
   "email": {
     "chiaKhoaTieuDe": "🔑 {phong}: chìa khóa của bạn đây (giữ thư này nha)",
-    "chiaKhoaMoDau": "Chào bạn,\nMình nhận được {gia} cho {mon} rồi nè (mã đơn {ma}). Cảm ơn bạn nhiều lắm, thật đó.\nNút bên dưới là chìa khóa riêng của bạn. Bấm vào là vào thẳng phòng, không cần tạo tài khoản, không cần nhớ mật khẩu. (Đời mình đủ mật khẩu rồi 😅)",
     "chiaKhoaNut": "Mở cửa vào phòng",
-    "buocDau": {
-      "emotion-course": "Tối nay bạn chỉ cần làm một việc: xem tập Mở đầu. Một tập thôi.\nXem xong thì bấm nút workbook ở đầu phòng học, làm phần của tập đó. Viết ba dòng cũng được, viết nguệch ngoạc cũng được, không ai chấm điểm đâu.\nTừ mai, mỗi ngày một tập là vừa. Lỡ bỏ vài hôm cũng không sao, phòng vẫn mở chờ bạn quay lại.\nHọc trong 7 ngày đầu mà thấy không hợp, bạn trả lời thư này một câu thôi, mình hoàn lại toàn bộ học phí. Không cần giải thích gì hết.",
-      "soi-chieu": "Vào phòng, bạn bấm \"Tải sổ về\". Mở sổ bằng máy tính hoặc iPad thì gõ thẳng vào được, còn mê viết tay thì in ra.\nSổ có năm căn phòng, mỗi tuần mở một căn. Tuần này bạn chỉ cần căn đầu tiên thôi. Chọn một tối nào đó, pha ly gì ấm ấm, rồi ngồi xuống tâm sự với chính chủ một lúc.\nViết lộn xộn cũng được. Sổ này của bạn, không ai đọc ngoài bạn."
+    "thuKhoa": {
+      "emotion-course": {
+        "moDau": "Chào bạn,\nMình nhận được {gia} cho {loai} {mon} rồi nè. Cảm ơn bạn đã chọn học cùng mình nhé.\nNút bên dưới là chìa khóa vào lớp. Bấm vào, nhập mật khẩu riêng của bạn (mình ghi ngay dưới nút) là vào được, không cần tạo tài khoản. (Lại thêm một mật khẩu, mình xin lỗi trước 😅)",
+        "matKhau": "Mật khẩu vào lớp của bạn:\n## {matkhau}",
+        "buocDau": "Tối nay, mình rủ bạn xem tập Mở đầu thôi. Xem xong, mở workbook ở đầu phòng học và làm phần tương ứng. Viết vài dòng cũng được, không cần viết hay.\nMỗi ngày một tập là vừa. Lỡ nghỉ vài hôm cũng không sao, cứ quay lại khi bạn sẵn sàng.\nTrong 7 ngày đầu, nếu thấy khóa học không phù hợp, bạn chỉ cần trả lời email này. Mình hoàn lại toàn bộ học phí, không cần giải thích gì đâu.",
+        "ket": "Nhớ giữ lại thư này nha:\n- Chìa khóa và mật khẩu dùng mãi, không hết hạn, và là của riêng bạn. Bạn giữ giúp mình nhé.\n- Trên máy đã vào lớp, lần sau bạn có thể ghé mayphung.com, bấm “Vào phòng học” ở góc trên.\n- Dùng máy khác thì mở lại email này, bấm nút bên trên rồi nhập mật khẩu.\nCó gì vướng, mail mình nha!"
+      },
+      "soi-chieu": {
+        "moDau": "Chào bạn,\nMình nhận được {gia} cho {mon} rồi nè. Cảm ơn bạn nhiều nhé.\nNút bên dưới là chìa khóa vào phòng của bạn. Bấm vào là vào thẳng, không cần tạo tài khoản hay nhớ mật khẩu.",
+        "matKhau": "",
+        "buocDau": "Vào phòng, bạn bấm “Tải sổ về” nhé.\nThích gõ thì mở bằng máy tính hoặc iPad. Thích viết tay thì in ra. Cách nào cũng được.\nCuốn sổ có năm căn phòng, mỗi tuần mình mở một căn. Tuần này, bạn chỉ cần bắt đầu với căn đầu tiên thôi.\nChọn một buổi tối, pha thứ gì ấm ấm, rồi ngồi xuống tâm sự với chính mình một lúc.\nViết lộn xộn cũng được. Đây là cuốn sổ của bạn, không phải bài kiểm tra văn đâu. 😊",
+        "ket": "Nhớ giữ lại thư này nha:\n- Chìa khóa dùng mãi, không hết hạn.\n- Trên máy đã vào phòng, lần sau bạn có thể ghé mayphung.com, bấm “Vào phòng học” ở góc trên.\n- Dùng máy khác thì mở lại email này và bấm nút bên trên.\nCó gì chưa ổn, mail cho mình nhé."
+      }
     },
-    "chiaKhoaKet": "Vài điều nhỏ để bạn khỏi lạc đường:\n- Giữ lại thư này nha. Chìa khóa dùng mãi, không hết hạn.\n- Trên máy bạn đã từng vào phòng, lần sau ghé mayphung.com bạn bấm \"Vào phòng học\" ở góc trên là vào thẳng.\n- Sang điện thoại hay máy khác thì mở lại thư này, bấm nút ở trên là xong.\n- Vướng chỗ nào, nút không chạy, hay chỉ muốn kể mình nghe bạn đang thấy sao, bạn cứ trả lời thư này. Mình đọc hết.",
     "thieuTieuDe": "Còn thiếu {thieu} cho {mon} nè bạn",
-    "thieuMoDau": "Chào bạn,\nMình nhận được {daNhan} cho {mon} (mã đơn {ma}). Giá món này là {gia}, nên còn thiếu {thieu} nữa. Chắc lúc gõ số bị lệch một chút, chuyện này hay gặp lắm, bạn đừng ngại nha.\nBạn chuyển nốt {thieu} vào tài khoản dưới đây, nội dung ghi đúng {ma}. Quét mã này thì số tiền và nội dung đã điền sẵn:",
-    "thieuKet": "Tiền về đủ là web tự gửi chìa khóa vào email này, bạn không cần nhắn gì thêm.\nNếu bạn chắc là đã chuyển đủ rồi, hoặc muốn lấy lại phần đã chuyển thay vì mua tiếp, bạn trả lời thư này kèm ảnh chụp giao dịch. Mình kiểm tra rồi báo bạn ngay.",
+    "thieuMoDau": "Chào bạn,\nMình nhận được {daNhan} cho {loai} {mon} rồi nha.\n{Loai} có giá {gia}, nên mình còn thiếu {thieu} nữa. Chắc lúc chuyển khoản bạn nhập lệch một chút. Không sao đâu nhé.\nBạn chuyển nốt {thieu} theo thông tin bên dưới nha:",
+    "thieuKet": "Khi nhận đủ tiền, website sẽ tự gửi chìa khóa vào email này. Bạn không cần nhắn gì thêm.\nNếu bạn đã chuyển đủ rồi, hoặc đổi ý và muốn nhận lại khoản đã chuyển, cứ trả lời email này kèm ảnh giao dịch. Mình kiểm tra và phản hồi bạn nhé.",
     "quaTieuDe": "May gửi bạn sổ tay {ten}",
     "quaMoDau": "Chào bạn,\nCảm ơn bạn đã ghé nhà May. Đây là sổ tay {ten} May đã hứa gửi bạn.",
     "quaNut": "Mở sổ tay",

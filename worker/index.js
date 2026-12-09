@@ -108,7 +108,9 @@ const THU = {
 const thuCua = (sp) => (sp && sp.thuongHieu === "yes" ? THU.yes : THU.may);
 const dien = (mau, v) => String(mau || "").replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 // Mỗi dòng một đoạn; dòng bắt đầu bằng "- " thành gạch đầu dòng
-const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map((x) => /^- /.test(x)
+const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map((x) => /^## /.test(x)
+  ? `<p style="margin:0 0 18px;padding:14px;background:#F4EBE0;border-radius:8px;text-align:center;font-size:22px;letter-spacing:3px;font-weight:bold;font-family:Menlo,Consolas,monospace">${x.slice(3)}</p>`
+  : /^- /.test(x)
   ? `<p style="margin:0 0 8px;padding-left:18px;text-indent:-14px">•&nbsp; ${x.slice(2)}</p>`
   : `<p style="margin:0 0 14px">${x}</p>`).join("");
 function khungEmail(noiDung, t = THU.may) {
@@ -200,21 +202,51 @@ async function xemDon(ma, env) {
   if (!don) return json({ ok: false }, 404);
   const out = { ok: true, trangThai: don.trangThai };
   if (don.trangThai === "da-nhan") {
-    if (don.phong) out.link = await linkPhong(env, don.phong, don.email);
+    if (don.phong) {
+      out.link = await linkPhong(env, don.phong, don.email);
+      if (phongCoMatKhau(don.phong)) out.matKhau = await matKhauCua(env, don.phong, don.email);
+    }
     else if (sanPham(don.sp)?.datTruoc) out.datTruoc = true;
   }
   return json(out);
 }
 
+// Mật khẩu vào lớp: tính ra từ TOKEN_SECRET + email, nên không phải lưu ở đâu và gửi lại thư vẫn ra đúng mật khẩu cũ
+const MK_CHU = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+async function hmacByte(env, msg) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.TOKEN_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg)));
+}
+async function matKhauCua(env, phong, email) {
+  const b = await hmacByte(env, `mat-khau:${phong}:${email.toLowerCase()}`);
+  let m = "";
+  for (let i = 0; i < 8; i++) m += MK_CHU[b[i] % MK_CHU.length];
+  return m.slice(0, 4) + "-" + m.slice(4);
+}
+const chuanMK = (x) => String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0").replace(/I/g, "1");
+async function dungMatKhau(env, phong, email, nhap) {
+  const a = chuanMK(nhap), b = chuanMK(await matKhauCua(env, phong, email));
+  if (!a || a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+async function dauMatKhau(env, phong, email) { return b64url(await hmacByte(env, `mk-ok:${phong}:${email.toLowerCase()}`)).slice(0, 32); }
+const phongCoMatKhau = (ten) => !!banHang.phong[ten]?.canMatKhau;
+const loaiMon = (phong) => (phong === "soi-chieu" ? "sổ" : "khóa học");
+
 async function guiChiaKhoa(env, don) {
   const link = await linkPhong(env, don.phong, don.email);
-  const v = { phong: banHang.phong[don.phong].ten, mon: don.ten, gia: tien(don.gia), ma: don.ma };
+  const loai = loaiMon(don.phong);
+  const v = { phong: banHang.phong[don.phong].ten, mon: don.ten, gia: tien(don.gia), ma: don.ma, loai, Loai: loai[0].toUpperCase() + loai.slice(1) };
+  if (phongCoMatKhau(don.phong)) v.matkhau = await matKhauCua(env, don.phong, don.email);
+  const C = E.thuKhoa?.[don.phong] || {};
   const t = thuCua(sanPham(don.sp));
   return guiEmail(env, {
     to: don.email,
     from: t.tu(),
     subject: dien(E.chiaKhoaTieuDe || "Chìa khóa vào {phong} của bạn", v),
-    html: khungEmail(doan(dien(E.chiaKhoaMoDau, v)) + nut(link, dien(E.chiaKhoaNut || "Vào {phong}", v), t) + doan(dien(E.buocDau?.[don.phong], v)) + doan(dien(E.chiaKhoaKet, v)), t),
+    html: khungEmail(doan(dien(C.moDau, v)) + nut(link, dien(E.chiaKhoaNut || "Vào {phong}", v), t) + (v.matkhau ? doan(dien(C.matKhau, v)) : "") + doan(dien(C.buocDau, v)) + doan(dien(C.ket, v)), t),
   });
 }
 
@@ -222,10 +254,12 @@ async function guiChiaKhoa(env, don) {
 function guiThieuTien(env, don) {
   const thieu = don.gia - (don.daNhan || 0);
   const nh = banHang.nganHang;
-  const v = { mon: don.ten, gia: tien(don.gia), ma: don.ma, daNhan: tien(don.daNhan || 0), thieu: tien(thieu) };
+  const loai = loaiMon(don.phong);
+  const v = { mon: don.ten, gia: tien(don.gia), ma: don.ma, daNhan: tien(don.daNhan || 0), thieu: tien(thieu), loai, Loai: loai[0].toUpperCase() + loai.slice(1) };
   const t = thuCua(sanPham(don.sp));
   const qr = qrUrl(thieu, don.ma);
-  const tk = `<p style="margin:0 0 14px;text-align:center">${qr ? `<img src="${esc(qr)}" width="220" alt="Mã QR chuyển ${esc(v.thieu)}" style="max-width:100%;border-radius:8px"><br>` : ""}<span style="font-size:14px">${esc(nh.ten)} · ${esc(nh.soTaiKhoan)} · ${esc(nh.chuTaiKhoan)}<br>Số tiền: <strong>${esc(v.thieu)}</strong> · Nội dung: <strong>${esc(don.ma)}</strong></span></p>`;
+  const tk = (qr ? `<p style="margin:0 0 14px;text-align:center"><img src="${esc(qr)}" width="220" alt="Mã QR chuyển ${esc(v.thieu)}" style="max-width:100%;border-radius:8px"></p>` : "")
+    + doan(`${nh.ten}\nSố tài khoản: ${nh.soTaiKhoan}\nChủ tài khoản: ${nh.chuTaiKhoan}\n- Số tiền: ${v.thieu}\n- Nội dung: ${don.ma}`);
   return guiEmail(env, {
     to: don.email,
     from: t.tu(),
@@ -595,6 +629,23 @@ async function phongHoc(request, env, url) {
   if (hopLe && (await env.DB.get(`thu-hoi:${ten}:${email.toLowerCase()}`))) {
     return new Response(trangKhoa(p.ten, "Chìa khóa này đã ngừng dùng. Nếu bạn nghĩ có nhầm lẫn, trả lời email của May để May xem giúp nhé."), { status: 403, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "set-cookie": `${cookieName}=; Path=/hoc/${ten}/; Max-Age=0; Secure; HttpOnly; SameSite=Lax` } });
   }
+  // Khoá có mật khẩu: người có chìa khóa vẫn phải nhập mật khẩu riêng, một lần cho mỗi máy
+  if (hopLe && p.canMatKhau && p.batMatKhau) {
+    const mkCk = `mk_${ten.replace(/-/g, "_")}`;
+    const ckMk = (request.headers.get("cookie") || "").split(/;\s*/).find((x) => x.startsWith(mkCk + "="));
+    const dau = await dauMatKhau(env, ten, email);
+    if (!(ckMk && decodeURIComponent(ckMk.slice(mkCk.length + 1)) === dau)) {
+      let nhap = url.searchParams.get("mk");
+      if (nhap == null && request.method === "POST") nhap = (await docBody(request)).matKhau ?? null;
+      if (nhap != null && (await dungMatKhau(env, ten, email, nhap))) {
+        const hd = new Headers({ location: url.pathname, "cache-control": "no-store" });
+        hd.append("set-cookie", `${mkCk}=${dau}; Path=/hoc/${ten}/; Max-Age=${3650 * NGAY}; Secure; HttpOnly; SameSite=Lax`);
+        hd.append("set-cookie", `${cookieName}=${encodeURIComponent(e + "." + k)}; Path=/hoc/${ten}/; Max-Age=${3650 * NGAY}; Secure; HttpOnly; SameSite=Lax`);
+        return new Response(null, { status: 303, headers: hd });
+      }
+      return new Response(trangMatKhau(p.ten, nhap != null), { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    }
+  }
   if ((laMay || hopLe) && url.pathname === `/hoc/${ten}/video`) return veTokenVideo(env, ten, url.searchParams.get("bai"));
   if (laMay || hopLe) {
     const res0 = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
@@ -617,6 +668,12 @@ function trangKhoa(ten, loiRieng) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
 <style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}</style></head>
 <body><main><h1>Phòng này cần chìa khóa</h1>${loiRieng ? `<p>${esc(loiRieng)}</p>` : `<p>Bạn mở <strong>${esc(ten)}</strong> bằng đường dẫn trong email May gửi sau khi thanh toán nhé. Mỗi người có một đường dẫn riêng.</p><p>Không tìm thấy email? Xem thử mục Quảng cáo, Spam, hoặc trả lời bất kỳ email nào của May để May gửi lại.</p>`}${site.contactEmail ? `<p>Mất thư hẳn rồi? Nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May gửi lại chìa khóa cho bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
+}
+
+function trangMatKhau(ten, sai) {
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
+<style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}input{font:inherit;font-size:20px;letter-spacing:3px;text-transform:uppercase;padding:12px;border:1px solid #bbb;border-radius:8px;width:100%;box-sizing:border-box;margin:6px 0 12px}button{background:#6E2A34;color:#FBF6EE;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:bold;cursor:pointer}.sai{color:#A8522B}</style></head>
+<body><main><h1>Mật khẩu vào lớp</h1><p>Chào bạn, mời bạn nhập mật khẩu vào <strong>${esc(ten)}</strong>. Mật khẩu nằm trong email May gửi sau khi thanh toán, ngay dưới nút vào lớp. Bạn chỉ cần nhập một lần trên mỗi máy.</p>${sai ? '<p class="sai">Mật khẩu chưa đúng. Bạn xem lại giúp mình nhé (không phân biệt chữ hoa, chữ thường).</p>' : ""}<form method="post" action=""><input name="matKhau" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" autofocus required><button type="submit">Vào lớp</button></form>${site.contactEmail ? `<p>Chưa thấy mật khẩu? Trả lời email của May hoặc nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May gửi lại cho bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
 }
 
 // ---------- trang quản lý ----------

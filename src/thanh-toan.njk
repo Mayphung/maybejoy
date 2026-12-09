@@ -69,6 +69,7 @@ navKey: o-xuong-may
   <section class="co-step" id="tt-xong" hidden>
     <p class="co-done">{{ T.xongTieuDe }}</p>
     <p>{{ T.xongLoi }}</p>
+    {% if T.xongMatKhau %}<p class="co-mk" id="tt-mk" hidden>{{ T.xongMatKhau }} <strong id="tt-mk-v"></strong></p>{% endif %}
     <a class="btn" id="tt-vao" href="#">{{ T.xongNut }}</a>
     {% if T.xongGhiNho %}<p class="co-note">{{ T.xongGhiNho }}</p>{% endif %}
   </section>

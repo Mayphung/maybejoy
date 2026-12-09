@@ -307,12 +307,14 @@
       if (d.qr) img.src = d.qr; else img.hidden = true;
       poll(d.ma, 0);
     };
-    var showDone = function (link) {
+    var showDone = function (link, mk) {
       document.getElementById('tt-qr').hidden = true;
       tt.hidden = true;
       document.getElementById('tt-xong').hidden = false;
       var vao = document.getElementById('tt-vao');
-      if (link) { vao.href = link; vao.hidden = false; } else vao.hidden = true;
+      if (link) { vao.href = mk ? link + '&mk=' + encodeURIComponent(mk) : link; vao.hidden = false; } else vao.hidden = true;
+      var mkEl = document.getElementById('tt-mk');
+      if (mkEl) { if (mk) { document.getElementById('tt-mk-v').textContent = mk; mkEl.hidden = false; } else mkEl.hidden = true; }
       var mp = link && link.match(/\/hoc\/([\w-]+)\//);
       if (mp) { ghiPhong(mp[1], link); hienPhong(); }
       var dc = document.getElementById('tt-da-co'); if (dc) dc.hidden = true;
@@ -322,7 +324,7 @@
       fetch('/api/don/' + ma, { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (r) {
-          if (r.ok && r.trangThai === 'da-nhan' && (r.link || r.datTruoc)) return showDone(r.link);
+          if (r.ok && r.trangThai === 'da-nhan' && (r.link || r.datTruoc)) return showDone(r.link, r.matKhau);
           if (n < 450) setTimeout(function () { poll(ma, n + 1); }, 4000);
         })
         .catch(function () { if (n < 450) setTimeout(function () { poll(ma, n + 1); }, 8000); });
