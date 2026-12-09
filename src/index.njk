@@ -12,22 +12,21 @@ bodyClass: p-home pm-giay
   <header class="tc-hero" id="noi-dung">
     {% set nm = t.nutMe %}
     <div class="tc-trai">
-      {% if nm and nm.hoi %}
-      <a class="tc-meo" href="{{ nm.link or '/me-cung-dang-hoc/' }}">
-        {% if nm.anh %}<span class="tc-meo-anh"><img src="{{ nm.anh }}" alt="{{ nm.anhMoTa }}" width="900" height="1200"></span>{% endif %}
-        <span class="tc-meo-chu">
-          <span class="hand tc-meo-hoi">{{ nm.hoi }}</span>
-          {% if nm.nut %}<span class="tc-meo-nut">{{ nm.nut }}<span class="tc-meo-mui" aria-hidden="true">→</span></span>{% endif %}
-        </span>
-        <svg class="tc-meo-tim" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 17 4 10C5 4 12 1 17 5C19 7 20 9 20 9C20 9 22 6 25 4C30 1 37 5 36 12C35 19 28 25 20 33Z" fill="#E8826B" stroke="#6E2A34" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span class="tc-meo-sao s1" aria-hidden="true">✦</span><span class="tc-meo-sao s2" aria-hidden="true">✧</span>
-      </a>
-      {% endif %}
       <figure class="tc-vom-bo">
         <div class="tc-vom"><img src="{{ t.anhDau }}" alt="{{ t.anhDauMoTa }}" width="900" height="1200" fetchpriority="high"></div>
         {% if t.anhDauChuThich %}<figcaption class="hand tc-chuthich">{{ t.anhDauChuThich }}</figcaption>{% endif %}
         {% if t.nhanAnh %}<span class="tc-dan">{{ t.nhanAnh }}</span>{% endif %}
       </figure>
+      {% if nm and nm.hoi %}
+      <a class="tc-meo" href="{{ nm.link or '/me-cung-dang-hoc/' }}">
+        <svg class="tc-meo-tim" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 17 4 10C5 4 12 1 17 5C19 7 20 9 20 9C20 9 22 6 25 4C30 1 37 5 36 12C35 19 28 25 20 33Z" fill="#E8826B" stroke="#6E2A34" stroke-width="2" stroke-linejoin="round"/></svg>
+        {% if nm.anh %}<span class="tc-meo-anh"><img src="{{ nm.anh }}" alt="{{ nm.anhMoTa }}" width="900" height="675" loading="lazy"></span>{% endif %}
+        <span class="tc-meo-chu">
+          <span class="hand tc-meo-hoi">{{ nm.hoi }}</span>
+          {% if nm.nut %}<span class="tc-meo-nut">{{ nm.nut }} <span class="tc-meo-mui" aria-hidden="true">→</span></span>{% endif %}
+        </span>
+      </a>
+      {% endif %}
     </div>
     <div class="tc-hero-chu">
       <h1>{{ t.tieuDe | mdInline | safe }}</h1>
