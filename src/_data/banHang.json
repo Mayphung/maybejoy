@@ -76,10 +76,17 @@
     "daCoPhong": "Máy này đã có chìa khóa vào phòng học của bạn rồi nè. Mời bạn vào luôn:"
   },
   "email": {
-    "chiaKhoaTieuDe": "Chìa khóa vào {phong} của bạn",
-    "chiaKhoaMoDau": "Chào bạn,\nMay đã nhận được {gia} cho {mon} (mã đơn {ma}). Cảm ơn bạn nhiều lắm.",
-    "chiaKhoaNut": "Vào {phong}",
-    "chiaKhoaKet": "Bạn giữ email này lại nhé: đường dẫn trên là chìa khóa riêng của bạn, dùng được mãi, trên điện thoại hay máy tính đều được.",
+    "chiaKhoaTieuDe": "🔑 {phong}: chìa khóa của bạn đây (giữ thư này nha)",
+    "chiaKhoaMoDau": "Chào bạn,\nMình nhận được {gia} cho {mon} rồi nè (mã đơn {ma}). Cảm ơn bạn nhiều lắm, thật đó.\nNút bên dưới là chìa khóa riêng của bạn. Bấm vào là vào thẳng phòng, không cần tạo tài khoản, không cần nhớ mật khẩu. (Đời mình đủ mật khẩu rồi 😅)",
+    "chiaKhoaNut": "Mở cửa vào phòng",
+    "buocDau": {
+      "emotion-course": "Tối nay bạn chỉ cần làm một việc: xem tập Mở đầu. Một tập thôi.\nXem xong thì bấm nút workbook ở đầu phòng học, làm phần của tập đó. Viết ba dòng cũng được, viết nguệch ngoạc cũng được, không ai chấm điểm đâu.\nTừ mai, mỗi ngày một tập là vừa. Lỡ bỏ vài hôm cũng không sao, phòng vẫn mở chờ bạn quay lại.\nHọc trong 7 ngày đầu mà thấy không hợp, bạn trả lời thư này một câu thôi, mình hoàn lại toàn bộ học phí. Không cần giải thích gì hết.",
+      "soi-chieu": "Vào phòng, bạn bấm \"Tải sổ về\". Mở sổ bằng máy tính hoặc iPad thì gõ thẳng vào được, còn mê viết tay thì in ra.\nSổ có năm căn phòng, mỗi tuần mở một căn. Tuần này bạn chỉ cần căn đầu tiên thôi. Chọn một tối nào đó, pha ly gì ấm ấm, rồi ngồi xuống tâm sự với chính chủ một lúc.\nViết lộn xộn cũng được. Sổ này của bạn, không ai đọc ngoài bạn."
+    },
+    "chiaKhoaKet": "Vài điều nhỏ để bạn khỏi lạc đường:\n- Giữ lại thư này nha. Chìa khóa dùng mãi, không hết hạn.\n- Trên máy bạn đã từng vào phòng, lần sau ghé mayphung.com bạn bấm \"Vào phòng học\" ở góc trên là vào thẳng.\n- Sang điện thoại hay máy khác thì mở lại thư này, bấm nút ở trên là xong.\n- Vướng chỗ nào, nút không chạy, hay chỉ muốn kể mình nghe bạn đang thấy sao, bạn cứ trả lời thư này. Mình đọc hết.",
+    "thieuTieuDe": "Còn thiếu {thieu} cho {mon} nè bạn",
+    "thieuMoDau": "Chào bạn,\nMình nhận được {daNhan} cho {mon} (mã đơn {ma}). Giá món này là {gia}, nên còn thiếu {thieu} nữa. Chắc lúc gõ số bị lệch một chút, chuyện này hay gặp lắm, bạn đừng ngại nha.\nBạn chuyển nốt {thieu} vào tài khoản dưới đây, nội dung ghi đúng {ma}. Quét mã này thì số tiền và nội dung đã điền sẵn:",
+    "thieuKet": "Tiền về đủ là web tự gửi chìa khóa vào email này, bạn không cần nhắn gì thêm.\nNếu bạn chắc là đã chuyển đủ rồi, hoặc muốn lấy lại phần đã chuyển thay vì mua tiếp, bạn trả lời thư này kèm ảnh chụp giao dịch. Mình kiểm tra rồi báo bạn ngay.",
     "quaTieuDe": "May gửi bạn sổ tay {ten}",
     "quaMoDau": "Chào bạn,\nCảm ơn bạn đã ghé nhà May. Đây là sổ tay {ten} May đã hứa gửi bạn.",
     "quaNut": "Mở sổ tay",

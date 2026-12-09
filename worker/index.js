@@ -107,7 +107,10 @@ const THU = {
 };
 const thuCua = (sp) => (sp && sp.thuongHieu === "yes" ? THU.yes : THU.may);
 const dien = (mau, v) => String(mau || "").replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
-const doan = (t) => esc(t).split(/\n/).map((x) => `<p style="margin:0 0 14px">${x}</p>`).join("");
+// Mỗi dòng một đoạn; dòng bắt đầu bằng "- " thành gạch đầu dòng
+const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map((x) => /^- /.test(x)
+  ? `<p style="margin:0 0 8px;padding-left:18px;text-indent:-14px">•&nbsp; ${x.slice(2)}</p>`
+  : `<p style="margin:0 0 14px">${x}</p>`).join("");
 function khungEmail(noiDung, t = THU.may) {
   return `<!doctype html><html><body style="margin:0;background:${t.nen};padding:28px 12px;font-family:Arial,Helvetica,sans-serif;color:${t.chu}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
@@ -211,7 +214,23 @@ async function guiChiaKhoa(env, don) {
     to: don.email,
     from: t.tu(),
     subject: dien(E.chiaKhoaTieuDe || "Chìa khóa vào {phong} của bạn", v),
-    html: khungEmail(doan(dien(E.chiaKhoaMoDau, v)) + nut(link, dien(E.chiaKhoaNut || "Vào {phong}", v), t) + doan(dien(E.chiaKhoaKet, v)), t),
+    html: khungEmail(doan(dien(E.chiaKhoaMoDau, v)) + nut(link, dien(E.chiaKhoaNut || "Vào {phong}", v), t) + doan(dien(E.buocDau?.[don.phong], v)) + doan(dien(E.chiaKhoaKet, v)), t),
+  });
+}
+
+// Chuyển thiếu tiền: báo người mua số còn thiếu, kèm mã QR cho đúng phần đó
+function guiThieuTien(env, don) {
+  const thieu = don.gia - (don.daNhan || 0);
+  const nh = banHang.nganHang;
+  const v = { mon: don.ten, gia: tien(don.gia), ma: don.ma, daNhan: tien(don.daNhan || 0), thieu: tien(thieu) };
+  const t = thuCua(sanPham(don.sp));
+  const qr = qrUrl(thieu, don.ma);
+  const tk = `<p style="margin:0 0 14px;text-align:center">${qr ? `<img src="${esc(qr)}" width="220" alt="Mã QR chuyển ${esc(v.thieu)}" style="max-width:100%;border-radius:8px"><br>` : ""}<span style="font-size:14px">${esc(nh.ten)} · ${esc(nh.soTaiKhoan)} · ${esc(nh.chuTaiKhoan)}<br>Số tiền: <strong>${esc(v.thieu)}</strong> · Nội dung: <strong>${esc(don.ma)}</strong></span></p>`;
+  return guiEmail(env, {
+    to: don.email,
+    from: t.tu(),
+    subject: dien(E.thieuTieuDe || "Còn thiếu {thieu} cho {mon}", v),
+    html: khungEmail(doan(dien(E.thieuMoDau, v)) + tk + doan(dien(E.thieuKet, v)), t),
   });
 }
 
@@ -292,13 +311,24 @@ async function sepay(request, env, ctx) {
     const don = await env.DB.get(`don:${ma}`, "json");
     if (!don) continue;
     khop = true;
-    if (soTien >= don.gia) {
+    // Cộng dồn: người mua chuyển thiếu rồi chuyển nốt (cùng mã) thì đủ là mở phòng
+    const tong = (don.trangThai === "da-nhan" ? 0 : don.daNhan || 0) + soTien;
+    if (tong >= don.gia) {
       ctx.waitUntil(xacNhanDon(env, don, "SePay"));
     } else {
-      don.ghiChu = `Nhận ${tx.transferAmount}, thiếu so với ${don.gia}`;
+      don.daNhan = tong;
+      don.ghiChu = `Đã nhận ${tong}, thiếu so với ${don.gia}`;
       await env.DB.put(`don:${ma}`, JSON.stringify(don), { expirationTtl: 30 * NGAY });
-      ctx.waitUntil(baoMay(env, `⚠️ Chuyển thiếu tiền: ${don.ten} · mã ${don.ma}`,
-        `<p>Có người chuyển khoản cho đơn <strong>${don.ma}</strong> (${esc(don.ten)}, ${tien(don.gia)}) nhưng chưa đủ tiền, nên web chưa gửi chìa khóa.</p><p>Người mua: ${esc(don.email)}<br>${noiDungCk}</p><p>May liên hệ người mua để bù phần thiếu. Khi đã đủ, vào <a href="${SITE}/quan-ly/">trang quản lý</a> bấm "Đã nhận tiền" ở đơn này.</p>`));
+      ctx.waitUntil((async () => {
+        let daBao = false;
+        try { daBao = await guiThieuTien(env, don); } catch (e) { console.log("Lỗi gửi thư thiếu tiền", ma, String(e)); }
+        await baoMay(env, `⚠️ Chuyển thiếu tiền: ${don.ten} · mã ${don.ma}`,
+          `<p>Có người chuyển khoản cho đơn <strong>${don.ma}</strong> (${esc(don.ten)}, ${tien(don.gia)}) nhưng chưa đủ tiền, nên web chưa gửi chìa khóa. Tổng đã nhận: ${tien(tong)}, còn thiếu ${tien(don.gia - tong)}.</p><p>Người mua: ${esc(don.email)}<br>${noiDungCk}</p>` +
+          (daBao
+            ? `<p>✅ Web đã tự gửi thư báo người mua chuyển nốt ${tien(don.gia - tong)}, kèm mã QR. Họ chuyển đủ (cùng mã đơn) là web tự gửi chìa khóa, May không cần làm gì.</p>`
+            : `<p style="color:#A8522B"><strong>⚠️ Chưa gửi được thư báo cho người mua.</strong> May nhắn họ chuyển nốt ${tien(don.gia - tong)} với nội dung ${don.ma}.</p>`) +
+          `<p>Nếu họ chuyển nốt mà ghi sai mã, vào <a href="${SITE}/quan-ly/">trang quản lý</a> bấm "Đã nhận tiền" ở đơn này.</p>`);
+      })());
     }
     break;
   }

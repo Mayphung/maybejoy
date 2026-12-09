@@ -555,10 +555,10 @@ content:
           - { name: emotion-course, type: object, fields: [{ name: ten, type: string }, { name: duongDan, type: string }] }
           - { name: soi-chieu, type: object, fields: [{ name: ten, type: string }, { name: duongDan, type: string }] }
       - name: quaTang
-        label: Cuốn nhỏ miễn phí (gửi khi có người để lại email ở trang chủ)
+        label: Sổ tay miễn phí (gửi khi có người để lại email ở trang chủ)
         type: object
         fields:
-          - { name: ten, label: Tên cuốn, type: string }
+          - { name: ten, label: Tên sổ tay, type: string }
           - { name: link, label: "Link file (Google Drive, để chế độ ai có link cũng xem được)", type: string }
       - name: chuThanhToan
         label: "Chữ trên trang thanh toán"
@@ -582,13 +582,22 @@ content:
           - { name: xongGhiNho, label: "Dòng dặn dưới nút vào phòng (lần sau vào bằng cách nào)", type: string }
           - { name: daCoPhong, label: "Khi người đã mua quay lại trang thanh toán", type: string }
       - name: email
-        label: "Email tự động ({phong} = tên phòng, {mon} = tên món, {gia} = giá, {ma} = mã đơn, {ten} = tên cuốn quà; xuống dòng = đoạn mới)"
+        label: "Email tự động ({phong} = tên phòng, {mon} = tên món, {gia} = giá, {ma} = mã đơn, {ten} = tên sổ tay quà; xuống dòng = đoạn mới)"
         type: object
         fields:
           - { name: chiaKhoaTieuDe, label: "Email chìa khóa: tiêu đề", type: string }
           - { name: chiaKhoaMoDau, label: "Email chìa khóa: đoạn đầu", type: text }
           - { name: chiaKhoaNut, label: "Email chìa khóa: chữ trên nút", type: string }
-          - { name: chiaKhoaKet, label: "Email chìa khóa: đoạn cuối", type: text }
+          - name: buocDau
+            label: "Email chìa khóa: việc đầu tiên nên làm (nằm ngay dưới nút, riêng cho từng món)"
+            type: object
+            fields:
+              - { name: emotion-course, label: "Khoá Cáu xong mới tiếc", type: text }
+              - { name: soi-chieu, label: "Sổ Tâm sự với chính chủ", type: text }
+          - { name: chiaKhoaKet, label: "Email chìa khóa: đoạn cuối (dòng bắt đầu bằng '- ' thành gạch đầu dòng)", type: text }
+          - { name: thieuTieuDe, label: "Email chuyển thiếu tiền: tiêu đề ({thieu} = số còn thiếu)", type: string }
+          - { name: thieuMoDau, label: "Email chuyển thiếu tiền: đoạn đầu, trước mã QR ({daNhan} = số đã nhận, {thieu} = số còn thiếu)", type: text }
+          - { name: thieuKet, label: "Email chuyển thiếu tiền: đoạn cuối", type: text }
           - { name: quaTieuDe, label: "Email quà tặng: tiêu đề", type: string }
           - { name: quaMoDau, label: "Email quà tặng: đoạn đầu", type: text }
           - { name: quaNut, label: "Email quà tặng: chữ trên nút", type: string }
