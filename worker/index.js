@@ -18,6 +18,7 @@
 // Món có "thuongHieu": "yes" trong banHang.json thì thư từ, chân thư, đường dẫn đều theo yeswithmay.com.
 import banHang from "../src/_data/banHang.json";
 import kiemTra from "../src/_data/kiemTra.json";
+import khoaHoc from "../src/_data/khoaHoc.json";
 import phapLy from "../src/_data/phapLy.json";
 import ywm from "../src/_data/ywm.json";
 import site from "../src/_data/site.json";
@@ -457,6 +458,36 @@ const tenBai = (ma) => (kiemTra.bai || []).find((x) => x.ma === ma)?.ten || ma;
 const csvO = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
 // ---------- phòng học ----------
+// Video trên Cloudflare Stream: video đặt chế độ "cần vé" (requireSignedURLs), máy chủ chỉ cấp vé
+// cho người đã qua kiểm tra chìa khóa, mỗi vé sống vài giờ rồi tự hết hạn.
+async function veTokenVideo(env, ten, so) {
+  const heads = { "content-type": "application/json", "cache-control": "private, no-store" };
+  const bai = ten === "emotion-course" ? (khoaHoc.emotionCourse?.bai || []).find((b) => String(b.so) === String(so)) : null;
+  if (!bai || !bai.streamId) return new Response(JSON.stringify({ ok: false }), { status: 404, headers: heads });
+  if (!env.CF_STREAM_TOKEN || !env.CF_ACCOUNT_ID) {
+    console.log("Chưa có CF_STREAM_TOKEN hoặc CF_ACCOUNT_ID");
+    return new Response(JSON.stringify({ ok: false }), { status: 503, headers: heads });
+  }
+  try {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/stream/${bai.streamId}/token`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.CF_STREAM_TOKEN}`, "content-type": "application/json" },
+      body: JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 6 * 3600 }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = await r.json().catch(() => ({}));
+    const token = j?.result?.token;
+    if (!r.ok || !token) {
+      console.log("Stream không cấp được vé", r.status, JSON.stringify(j?.errors || []).slice(0, 300));
+      return new Response(JSON.stringify({ ok: false }), { status: 502, headers: heads });
+    }
+    return new Response(JSON.stringify({ ok: true, url: `https://iframe.videodelivery.net/${token}` }), { headers: heads });
+  } catch (e) {
+    console.log("Lỗi xin vé Stream", String(e));
+    return new Response(JSON.stringify({ ok: false }), { status: 502, headers: heads });
+  }
+}
+
 async function phongHoc(request, env, url) {
   const ten = url.pathname.split("/")[2] || "";
   if (!banHang.phong[ten]) return env.ASSETS.fetch(request);
@@ -477,6 +508,7 @@ async function phongHoc(request, env, url) {
   if (hopLe && (await env.DB.get(`thu-hoi:${ten}:${email.toLowerCase()}`))) {
     return new Response(trangKhoa(p.ten, "Chìa khóa này đã ngừng dùng. Nếu bạn nghĩ có nhầm lẫn, trả lời email của May để May xem giúp nhé."), { status: 403, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "set-cookie": `${cookieName}=; Path=/hoc/${ten}/; Max-Age=0; Secure; HttpOnly; SameSite=Lax` } });
   }
+  if ((laMay || hopLe) && url.pathname === `/hoc/${ten}/video`) return veTokenVideo(env, ten, url.searchParams.get("bai"));
   if (laMay || hopLe) {
     const res0 = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
     const chu = laMay ? "May đang xem trước phòng này" : `Phòng học của: ${email.toLowerCase()}`;

@@ -33,7 +33,7 @@ navKey: o-xuong-may
           <span class="xong" aria-hidden="true">✓</span>
         </summary>
         {% if b.moTa %}<p class="hoc-mota">{{ b.moTa }}</p>{% endif %}
-        <div class="hoc-video" data-src="https://drive.google.com/file/d/{{ b.driveId }}/preview"></div>
+        {% if b.streamId %}<div class="hoc-video" data-stream="1"></div>{% else %}<div class="hoc-video" data-src="https://drive.google.com/file/d/{{ b.driveId }}/preview"></div>{% endif %}
         <div class="hoc-duoi">
           <label class="hoc-check"><input type="checkbox"> {{ H.daXem }}</label>
           {% if not loop.last and H.tapTiep %}<button type="button" class="hoc-tiep">{{ H.tapTiep }}</button>{% endif %}

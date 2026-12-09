@@ -166,10 +166,20 @@
     var nap = function (d) {
       var v = d.querySelector('.hoc-video');
       if (v && !v.firstChild) {
-        var f = document.createElement('iframe');
-        f.src = v.dataset.src; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy';
-        f.title = 'Video bài học';
-        v.appendChild(f);
+        var gan = function (src) {
+          var f = document.createElement('iframe');
+          f.src = src; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy';
+          f.title = 'Video bài học';
+          v.appendChild(f);
+        };
+        if (v.dataset.stream) {
+          // Video trên Stream: xin "vé xem" ngắn hạn từ máy chủ (chỉ cấp khi có chìa khóa hợp lệ)
+          var so = d.closest('.hoc-bai').dataset.so;
+          fetch('video?bai=' + encodeURIComponent(so), { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (j) { if (j && j.url && !v.firstChild) gan(j.url); else throw 0; })
+            .catch(function () { v.innerHTML = '<p class="hoc-loi">Video chưa mở được. Bạn tải lại trang giúp mình, vẫn không được thì trả lời email của May nhé.</p>'; });
+        } else if (v.dataset.src) gan(v.dataset.src);
       }
     };
     bais.forEach(function (b) {

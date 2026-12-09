@@ -16,7 +16,9 @@
   // Nơi lưu đơn hàng và email đăng ký. Lần deploy đầu Cloudflare tự tạo.
   "kv_namespaces": [{ "binding": "DB" }],
   "vars": {
-    "EMAIL_MAY": "phung.p.vn@gmail.com"
+    "EMAIL_MAY": "phung.p.vn@gmail.com",
+    // Mã tài khoản Cloudflare (không bí mật). Khóa CF_STREAM_TOKEN thì May nhập trong Cloudflare, không để ở đây.
+    "CF_ACCOUNT_ID": "e3ec6d6db7d63b769f7e7f54d4f3f1b8"
   },
   "observability": { "enabled": true },
   // Thư báo cáo tuần: 01:00 giờ quốc tế thứ Hai = 8 giờ sáng thứ Hai ở Việt Nam

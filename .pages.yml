@@ -784,7 +784,8 @@ content:
             fields:
               - { name: so, label: Số tập, type: number }
               - { name: ten, label: Tên tập, type: string }
-              - { name: driveId, label: "Mã file video trên Google Drive", type: string }
+              - { name: streamId, label: "Mã video trên Cloudflare Stream (có mã này thì phát bằng Stream, bỏ qua mã Drive)", type: string }
+              - { name: driveId, label: "Mã file video trên Google Drive (chỉ dùng khi chưa có mã Stream)", type: string }
       - name: soiChieu
         label: Tâm sự với chính chủ
         type: object
