@@ -488,6 +488,36 @@ async function veTokenVideo(env, ten, so) {
   }
 }
 
+// Trang cho May: so tên video trên Stream (EP0-…, EP1-…) với mã đang dùng trong phòng học
+async function kiemTraVideo(env) {
+  if (!env.CF_STREAM_TOKEN || !env.CF_ACCOUNT_ID) return html(khungTrang("Kiểm tra video", "<h1>Kiểm tra video</h1><p>Chưa có khóa CF_STREAM_TOKEN trên Cloudflare.</p>"));
+  let ds = [];
+  let loi = "";
+  try {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/stream?per_page=200`, { headers: { authorization: `Bearer ${env.CF_STREAM_TOKEN}` }, signal: AbortSignal.timeout(8000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.result)) loi = `Stream trả lỗi ${r.status}: ${JSON.stringify(j.errors || []).slice(0, 200)}`;
+    else ds = j.result;
+  } catch (e) { loi = String(e); }
+  if (loi) return html(khungTrang("Kiểm tra video", `<h1>Kiểm tra video</h1><p>${esc(loi)}</p>`));
+  const theoSo = {};
+  for (const v of ds) {
+    const m = /^EP(\d+)\b/i.exec(String(v.meta?.name || ""));
+    if (m) (theoSo[Number(m[1])] ||= []).push(v);
+  }
+  const bai = khoaHoc.emotionCourse?.bai || [];
+  const dong = bai.map((b) => {
+    const cacVideo = theoSo[b.so] || [];
+    const v = cacVideo.length === 1 ? cacVideo[0] : null;
+    const khoa = v ? (v.requireSignedURLs ? "✅" : "❌ chưa bật Require Signed URLs") + " · " + ((v.allowedOrigins || []).includes("mayphung.com") ? "✅ mayphung.com" : "❌ Allowed Origins chưa có mayphung.com") : "";
+    const phut = v?.duration > 0 ? `${Math.floor(v.duration / 60)}:${String(Math.round(v.duration % 60)).padStart(2, "0")}` : "";
+    const ghi = !cacVideo.length ? "❌ không thấy video tên EP" + b.so : cacVideo.length > 1 ? "❌ có " + cacVideo.length + " video cùng số EP" + b.so : (b.streamId === v.uid ? "✅ web đang dùng đúng mã" : "ℹ️ web chưa dùng mã này");
+    return `<tr><td>${b.so}</td><td>${esc(b.ten)}</td><td>${esc(v?.meta?.name || "")}</td><td><code>${esc(v?.uid || "")}</code></td><td>${phut}</td><td>${khoa}</td><td>${ghi}</td></tr>`;
+  }).join("");
+  const muaLa = ds.filter((v) => !/^EP\d+\b/i.test(String(v.meta?.name || ""))).map((v) => `${esc(v.meta?.name || "(không tên)")} <code>${esc(v.uid)}</code>`).join("<br>");
+  return html(khungTrang("Kiểm tra video", `<h1>Kiểm tra video Stream</h1><p>Mỗi dòng là một tập trong phòng học, ghép với video trên Stream theo số EP trong tên video.</p><table><tr><th>Tập</th><th>Tên tập trong phòng học</th><th>Tên video trên Stream</th><th>Mã video</th><th>Dài</th><th>Khóa</th><th>Ghi chú</th></tr>${dong}</table>${muaLa ? `<h2>Video khác trên Stream</h2><p>${muaLa}</p>` : ""}<p><a href="/quan-ly/">← Về trang quản lý</a></p>`));
+}
+
 async function phongHoc(request, env, url) {
   const ten = url.pathname.split("/")[2] || "";
   if (!banHang.phong[ten]) return env.ASSETS.fetch(request);
@@ -806,6 +836,10 @@ export default {
         const ds = await dsLienHe(env, 10000);
         const csv = "ngay,bai,ket_qua,gan_thu_hai,email,zalo\n" + ds.map((x) => [new Date(x.luc).toISOString().slice(0, 10), tenBai(x.bai), tenKq(x.bai, x.kq), x.phu ? tenKq(x.bai, x.phu) : "", x.email, x.zalo].map(csvO).join(",")).join("\n");
         return new Response("\ufeff" + csv, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="kiem-tra-mayphung.csv"', "cache-control": "no-store" } });
+      }
+      if (p === "/quan-ly/video") {
+        if (!(await laMayDangNhap(request, env))) return Response.redirect(`${url.origin}/quan-ly/`, 303);
+        return await kiemTraVideo(env);
       }
       if (p === "/quan-ly/" || p === "/quan-ly") return await quanLy(request, env, url);
       if (p.startsWith("/api/")) return json({ ok: false }, 404);
