@@ -561,7 +561,7 @@ content:
         type: object
         hidden: true
         fields:
-          - { name: emotion-course, type: object, fields: [{ name: ten, type: string }, { name: duongDan, type: string }, { name: canMatKhau, type: boolean }, { name: batMatKhau, type: boolean }] }
+          - { name: emotion-course, type: object, fields: [{ name: ten, type: string }, { name: duongDan, type: string }, { name: canMatKhau, type: boolean }, { name: batMatKhau, type: boolean }, { name: gioiHanMay, type: number }] }
           - { name: soi-chieu, type: object, fields: [{ name: ten, type: string }, { name: duongDan, type: string }] }
       - name: quaTang
         label: Sổ tay miễn phí (gửi khi có người để lại email ở trang chủ)

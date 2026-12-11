@@ -231,7 +231,9 @@ async function dungMatKhau(env, phong, email, nhap) {
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
-async function dauMatKhau(env, phong, email) { return b64url(await hmacByte(env, `mk-ok:${phong}:${email.toLowerCase()}`)).slice(0, 32); }
+// Mỗi máy đã nhập mật khẩu có một mã riêng (nằm trong cookie, ký bằng TOKEN_SECRET); danh sách mã của từng người mua lưu ở KV để giới hạn số máy
+async function kyThietBi(env, phong, email, id) { return b64url(await hmacByte(env, `may:${phong}:${email.toLowerCase()}:${id}`)).slice(0, 32); }
+const maMayMoi = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const phongCoMatKhau = (ten) => !!banHang.phong[ten]?.canMatKhau;
 const loaiMon = (phong) => (phong === "soi-chieu" ? "sổ" : "khóa học");
 
@@ -629,17 +631,32 @@ async function phongHoc(request, env, url) {
   if (hopLe && (await env.DB.get(`thu-hoi:${ten}:${email.toLowerCase()}`))) {
     return new Response(trangKhoa(p.ten, "Chìa khóa này đã ngừng dùng. Nếu bạn nghĩ có nhầm lẫn, trả lời email của May để May xem giúp nhé."), { status: 403, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "set-cookie": `${cookieName}=; Path=/hoc/${ten}/; Max-Age=0; Secure; HttpOnly; SameSite=Lax` } });
   }
-  // Khoá có mật khẩu: người có chìa khóa vẫn phải nhập mật khẩu riêng, một lần cho mỗi máy
+  // Khoá có mật khẩu: người có chìa khóa vẫn phải nhập mật khẩu riêng, một lần cho mỗi máy, và mỗi người dùng được tối đa vài máy.
+  // Đã nhập đúng một lần thì cả trang lẫn video đều mở, không hỏi lại.
   if (hopLe && p.canMatKhau && p.batMatKhau) {
+    const gioiHan = p.gioiHanMay || 3;
     const mkCk = `mk_${ten.replace(/-/g, "_")}`;
+    const khoaMay = `may:${ten}:${email.toLowerCase()}`;
     const ckMk = (request.headers.get("cookie") || "").split(/;\s*/).find((x) => x.startsWith(mkCk + "="));
-    const dau = await dauMatKhau(env, ten, email);
-    if (!(ckMk && decodeURIComponent(ckMk.slice(mkCk.length + 1)) === dau)) {
+    let idMay = null;
+    if (ckMk) {
+      const [id, sig] = decodeURIComponent(ckMk.slice(mkCk.length + 1)).split(".");
+      if (id && sig && sig === (await kyThietBi(env, ten, email, id))) idMay = id;
+    }
+    const dsMay = (await env.DB.get(khoaMay, "json")) || [];
+    if (!(idMay && dsMay.includes(idMay))) {
       let nhap = url.searchParams.get("mk");
       if (nhap == null && request.method === "POST") nhap = (await docBody(request)).matKhau ?? null;
       if (nhap != null && (await dungMatKhau(env, ten, email, nhap))) {
+        let id = idMay;
+        if (!id || !dsMay.includes(id)) {
+          if (dsMay.length >= gioiHan) return new Response(trangHetMay(p.ten, gioiHan), { status: 403, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+          id = id || maMayMoi();
+          dsMay.push(id);
+          await env.DB.put(khoaMay, JSON.stringify(dsMay));
+        }
         const hd = new Headers({ location: url.pathname, "cache-control": "no-store" });
-        hd.append("set-cookie", `${mkCk}=${dau}; Path=/hoc/${ten}/; Max-Age=${3650 * NGAY}; Secure; HttpOnly; SameSite=Lax`);
+        hd.append("set-cookie", `${mkCk}=${encodeURIComponent(id + "." + (await kyThietBi(env, ten, email, id)))}; Path=/hoc/${ten}/; Max-Age=${3650 * NGAY}; Secure; HttpOnly; SameSite=Lax`);
         hd.append("set-cookie", `${cookieName}=${encodeURIComponent(e + "." + k)}; Path=/hoc/${ten}/; Max-Age=${3650 * NGAY}; Secure; HttpOnly; SameSite=Lax`);
         return new Response(null, { status: 303, headers: hd });
       }
@@ -668,6 +685,12 @@ function trangKhoa(ten, loiRieng) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
 <style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}</style></head>
 <body><main><h1>Phòng này cần chìa khóa</h1>${loiRieng ? `<p>${esc(loiRieng)}</p>` : `<p>Bạn mở <strong>${esc(ten)}</strong> bằng đường dẫn trong email May gửi sau khi thanh toán nhé. Mỗi người có một đường dẫn riêng.</p><p>Không tìm thấy email? Xem thử mục Quảng cáo, Spam, hoặc trả lời bất kỳ email nào của May để May gửi lại.</p>`}${site.contactEmail ? `<p>Mất thư hẳn rồi? Nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May gửi lại chìa khóa cho bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
+}
+
+function trangHetMay(ten, soMay) {
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
+<style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}</style></head>
+<body><main><h1>Chìa khóa này đã dùng đủ ${soMay} máy rồi</h1><p>Mỗi người mua dùng được tối đa ${soMay} máy (điện thoại, máy tính, máy tính bảng đều tính). Mật khẩu của bạn đúng, chỉ là máy này là máy thứ ${soMay + 1}.</p><p>Bạn đổi máy mới hoặc muốn mở thêm? ${site.contactEmail ? `Trả lời email của May hoặc nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua,` : "Trả lời email của May,"} May mở lại cho bạn.</p><p><a href="/">← Về nhà May</a></p></main></body></html>`;
 }
 
 function trangMatKhau(ten, sai) {
@@ -725,6 +748,7 @@ async function quanLy(request, env, url) {
       const khoa = `thu-hoi:${don.phong}:${don.email}`;
       if (body.hanhDong === "thu-hoi") await env.DB.put(khoa, String(Date.now()));
       else if (body.hanhDong === "mo-lai") await env.DB.delete(khoa);
+      else if (body.hanhDong === "dat-lai-may" && don.phong) await env.DB.delete(`may:${don.phong}:${don.email.toLowerCase()}`);
       else if (body.hanhDong === "gui-lai" && don.trangThai === "da-nhan" && don.phong) await guiChiaKhoa(env, don);
       else if (body.hanhDong === "xac-nhan") await xacNhanDon(env, don, "May xác nhận tay");
     }
@@ -735,6 +759,7 @@ async function quanLy(request, env, url) {
   const dons = (await Promise.all(list.keys.map((x) => env.DB.get(x.name, "json")))).filter(Boolean).sort((a, b) => b.luc - a.luc);
   const dk = await env.DB.list({ prefix: "dk:" });
   const daThuHoi = new Set((await env.DB.list({ prefix: "thu-hoi:" })).keys.map((x) => x.name));
+  const soMay = new Map(await Promise.all((await env.DB.list({ prefix: "may:" })).keys.map(async (x) => [x.name, ((await env.DB.get(x.name, "json")) || []).length])));
   const nutForm = (ma, hd, chu, hoi, mau) =>
     `<form method="post" style="display:inline" onsubmit="return confirm('${hoi}')"><input type="hidden" name="ma" value="${ma}"><input type="hidden" name="hanhDong" value="${hd}"><button${mau ? ` style="background:${mau}"` : ""}>${chu}</button></form> `;
   const rows = dons
@@ -746,7 +771,8 @@ async function quanLy(request, env, url) {
           (bi
             ? nutForm(d.ma, "mo-lai", "Mở lại", `Mở lại chìa khóa cho ${esc(d.email)}?`)
             : nutForm(d.ma, "gui-lai", "Gửi lại chìa khóa", `Gửi lại email chìa khóa cho ${esc(d.email)}?`, "#A8522B") +
-              nutForm(d.ma, "thu-hoi", "Thu hồi", `Thu hồi chìa khóa của ${esc(d.email)}? Người này sẽ không vào phòng được nữa.`, "#7A6C64"));
+              nutForm(d.ma, "thu-hoi", "Thu hồi", `Thu hồi chìa khóa của ${esc(d.email)}? Người này sẽ không vào phòng được nữa.`, "#7A6C64") +
+              (banHang.phong[d.phong]?.batMatKhau ? `<br><small>🖥 ${soMay.get(`may:${d.phong}:${d.email.toLowerCase()}`) || 0}/${banHang.phong[d.phong].gioiHanMay || 3} máy</small> ` + nutForm(d.ma, "dat-lai-may", "Đặt lại máy", `Xóa danh sách máy của ${esc(d.email)}? Người này sẽ nhập lại mật khẩu trên máy mình dùng.`, "#7A6C64") : ""));
       } else if (d.trangThai === "da-nhan") {
         tt = `✅ đã nhận (đặt trước)<br><small>${esc(d.nguon || "")}</small>`;
       } else {

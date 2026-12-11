@@ -47,7 +47,8 @@
       "ten": "Cáu xong mới tiếc",
       "duongDan": "/hoc/emotion-course/",
       "canMatKhau": true,
-      "batMatKhau": false
+      "batMatKhau": true,
+      "gioiHanMay": 3
     },
     "soi-chieu": {
       "ten": "Tâm sự với chính chủ",
@@ -86,7 +87,7 @@
         "moDau": "Chào bạn,\nMình nhận được {gia} cho {loai} {mon} rồi nè. Cảm ơn bạn đã chọn học cùng mình nhé.\nNút bên dưới là chìa khóa vào lớp. Bấm vào, nhập mật khẩu riêng của bạn (mình ghi ngay dưới nút) là vào được, không cần tạo tài khoản. (Lại thêm một mật khẩu, mình xin lỗi trước 😅)",
         "matKhau": "Mật khẩu vào lớp của bạn:\n## {matkhau}",
         "buocDau": "Tối nay, mình rủ bạn xem tập Mở đầu thôi. Xem xong, mở workbook ở đầu phòng học và làm phần tương ứng. Viết vài dòng cũng được, không cần viết hay.\nMỗi ngày một tập là vừa. Lỡ nghỉ vài hôm cũng không sao, cứ quay lại khi bạn sẵn sàng.\nTrong 7 ngày đầu, nếu thấy khóa học không phù hợp, bạn chỉ cần trả lời email này. Mình hoàn lại toàn bộ học phí, không cần giải thích gì đâu.",
-        "ket": "Nhớ giữ lại thư này nha:\n- Chìa khóa và mật khẩu dùng mãi, không hết hạn, và là của riêng bạn. Bạn giữ giúp mình nhé.\n- Trên máy đã vào lớp, lần sau bạn có thể ghé mayphung.com, bấm “Vào phòng học” ở góc trên.\n- Dùng máy khác thì mở lại email này, bấm nút bên trên rồi nhập mật khẩu.\nCó gì vướng, mail mình nha!"
+        "ket": "Nhớ giữ lại thư này nha:\n- Chìa khóa và mật khẩu dùng mãi, không hết hạn, và là của riêng bạn. Bạn giữ giúp mình nhé.\n- Trên máy đã vào lớp, lần sau bạn có thể ghé mayphung.com, bấm “Vào phòng học” ở góc trên.\nCó gì vướng, mail mình nha!"
       },
       "soi-chieu": {
         "moDau": "Chào bạn,\nMình nhận được {gia} cho {mon} rồi nè. Cảm ơn bạn nhiều nhé.\nNút bên dưới là chìa khóa vào phòng của bạn. Bấm vào là vào thẳng, không cần tạo tài khoản hay nhớ mật khẩu.",
