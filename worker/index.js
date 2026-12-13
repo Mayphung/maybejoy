@@ -252,6 +252,24 @@ async function guiChiaKhoa(env, don) {
   });
 }
 
+// Người mua cũ (thư chưa có mật khẩu) hoặc quên mật khẩu: tự gửi mật khẩu vào đúng email lúc mua, mỗi 5 phút một lần
+async function guiMatKhauRieng(env, phong, email) {
+  const kl = `gui-mk:${phong}:${email.toLowerCase()}`;
+  if (await env.DB.get(kl)) return "gan-day";
+  const C = E.matKhauRieng || {};
+  const v = { phong: banHang.phong[phong].ten, matkhau: await matKhauCua(env, phong, email), soMay: banHang.phong[phong].gioiHanMay || 3 };
+  const t = THU.may;
+  const link = await linkPhong(env, phong, email);
+  const ok = await guiEmail(env, {
+    to: email,
+    subject: dien(C.tieuDe || "Mật khẩu vào {phong} của bạn", v),
+    html: khungEmail(doan(dien(C.moDau, v)) + doan("## " + v.matkhau) + nut(link, dien(E.chiaKhoaNut || "Vào {phong}", v), t) + doan(dien(C.ket, v)), t),
+  });
+  if (ok) await env.DB.put(kl, "1", { expirationTtl: 300 });
+  return ok ? "da-gui" : "loi";
+}
+const gonEmail = (e) => e.replace(/^(.).*(@.*)$/, "$1***$2");
+
 // Chuyển thiếu tiền: báo người mua số còn thiếu, kèm mã QR cho đúng phần đó
 function guiThieuTien(env, don) {
   const thieu = don.gia - (don.daNhan || 0);
@@ -646,7 +664,18 @@ async function phongHoc(request, env, url) {
     const dsMay = (await env.DB.get(khoaMay, "json")) || [];
     if (!(idMay && dsMay.includes(idMay))) {
       let nhap = url.searchParams.get("mk");
-      if (nhap == null && request.method === "POST") nhap = (await docBody(request)).matKhau ?? null;
+      let guiThu = false;
+      if (request.method === "POST") {
+        const bd = await docBody(request);
+        if (nhap == null) nhap = bd.matKhau ?? null;
+        guiThu = !!bd.guiMatKhau;
+      }
+      if (guiThu) {
+        let kq = "loi";
+        try { kq = await guiMatKhauRieng(env, ten, email); } catch (er) { console.log("Lỗi gửi mật khẩu riêng", String(er)); }
+        const tb = kq === "loi" ? "Mình chưa gửi được thư lúc này. Bạn thử lại sau ít phút, hoặc nhắn May giúp mình nhé." : `Mình vừa gửi mật khẩu vào email ${gonEmail(email)} (email bạn dùng lúc mua). Bạn xem cả mục Quảng cáo và Spam nhé. Thư có thể đến chậm vài phút.${kq === "gan-day" ? " (Mình mới gửi cách đây chưa lâu, bạn xem lại hộp thư trước nha.)" : ""}`;
+        return new Response(trangMatKhau(p.ten, false, tb), { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+      }
       if (nhap != null && (await dungMatKhau(env, ten, email, nhap))) {
         let id = idMay;
         if (!id || !dsMay.includes(id)) {
@@ -693,10 +722,10 @@ function trangHetMay(ten, soMay) {
 <body><main><h1>Chìa khóa này đã dùng đủ ${soMay} máy rồi</h1><p>Mỗi người mua dùng được tối đa ${soMay} máy (điện thoại, máy tính, máy tính bảng đều tính). Mật khẩu của bạn đúng, chỉ là máy này là máy thứ ${soMay + 1}.</p><p>Bạn đổi máy mới hoặc muốn mở thêm? ${site.contactEmail ? `Trả lời email của May hoặc nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua,` : "Trả lời email của May,"} May mở lại cho bạn.</p><p><a href="/">← Về nhà May</a></p></main></body></html>`;
 }
 
-function trangMatKhau(ten, sai) {
+function trangMatKhau(ten, sai, thongBao) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ten)} — May Phung</title>
-<style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}input{font:inherit;font-size:20px;letter-spacing:3px;text-transform:uppercase;padding:12px;border:1px solid #bbb;border-radius:8px;width:100%;box-sizing:border-box;margin:6px 0 12px}button{background:#6E2A34;color:#FBF6EE;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:bold;cursor:pointer}.sai{color:#A8522B}</style></head>
-<body><main><h1>Mật khẩu vào lớp</h1><p>Chào bạn, mời bạn nhập mật khẩu vào <strong>${esc(ten)}</strong>. Mật khẩu nằm trong email May gửi sau khi thanh toán, ngay dưới nút vào lớp. Bạn chỉ cần nhập một lần trên mỗi máy.</p>${sai ? '<p class="sai">Mật khẩu chưa đúng. Bạn xem lại giúp mình nhé (không phân biệt chữ hoa, chữ thường).</p>' : ""}<form method="post" action=""><input name="matKhau" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" autofocus required><button type="submit">Vào lớp</button></form>${site.contactEmail ? `<p>Chưa thấy mật khẩu? Trả lời email của May hoặc nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May gửi lại cho bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
+<style>body{margin:0;background:#F4EBE0;color:#362A24;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}main{max-width:460px;background:#FFFDF8;padding:34px 30px;border-radius:12px}h1{font-family:Georgia,serif;color:#6E2A34;font-weight:500;margin:0 0 12px}a{color:#A8522B}input{font:inherit;font-size:20px;letter-spacing:3px;text-transform:uppercase;padding:12px;border:1px solid #bbb;border-radius:8px;width:100%;box-sizing:border-box;margin:6px 0 12px}button{background:#6E2A34;color:#FBF6EE;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:bold;cursor:pointer}.sai{color:#A8522B}button.phu{background:#FBF6EE;color:#6E2A34;border:1px solid #6E2A34}</style></head>
+<body><main><h1>Mật khẩu vào lớp</h1><p>Chào bạn, mời bạn nhập mật khẩu vào <strong>${esc(ten)}</strong>. Mật khẩu nằm trong email May gửi sau khi thanh toán, ngay dưới nút vào lớp. Bạn chỉ cần nhập một lần trên mỗi máy.</p>${sai ? '<p class="sai">Mật khẩu chưa đúng. Bạn xem lại giúp mình nhé (không phân biệt chữ hoa, chữ thường).</p>' : ""}${thongBao ? `<p class="sai">${esc(thongBao)}</p>` : ""}<form method="post" action=""><input name="matKhau" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" autofocus required><button type="submit">Vào lớp</button></form><p>Chưa có mật khẩu (ví dụ thư bạn nhận trước ngày 12/12), hoặc bạn quên mất?</p><form method="post" action=""><input type="hidden" name="guiMatKhau" value="1"><button type="submit" class="phu">Gửi mật khẩu vào email của mình</button></form>${site.contactEmail ? `<p>Vẫn chưa được? Nhắn <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> kèm email bạn dùng lúc mua, May xem giúp bạn.</p>` : ""}<p><a href="/">← Về nhà May</a></p></main></body></html>`;
 }
 
 // ---------- trang quản lý ----------

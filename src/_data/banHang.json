@@ -96,6 +96,11 @@
         "ket": "Nhớ giữ lại thư này nha:\n- Chìa khóa dùng mãi, không hết hạn.\n- Trên máy đã vào phòng, lần sau bạn có thể ghé mayphung.com, bấm “Vào phòng học” ở góc trên.\n- Dùng máy khác thì mở lại email này và bấm nút bên trên.\nCó gì chưa ổn, mail cho mình nhé."
       }
     },
+    "matKhauRieng": {
+      "tieuDe": "🔑 Mật khẩu vào {phong} của bạn",
+      "moDau": "Chào bạn,\nMình gửi bạn mật khẩu vào lớp {phong} đây. Bạn bấm nút bên dưới, nhập mật khẩu này một lần trên mỗi máy là vào được.\nMật khẩu của bạn:",
+      "ket": "Mỗi người dùng được tối đa {soMay} máy. Có gì vướng, mail mình nha!"
+    },
     "thieuTieuDe": "Còn thiếu {thieu} cho {mon} nè bạn",
     "thieuMoDau": "Chào bạn,\nMình nhận được {daNhan} cho {loai} {mon} rồi nha.\n{Loai} có giá {gia}, nên mình còn thiếu {thieu} nữa. Chắc lúc chuyển khoản bạn nhập lệch một chút. Không sao đâu nhé.\nBạn chuyển nốt {thieu} theo thông tin bên dưới nha:",
     "thieuKet": "Khi nhận đủ tiền, website sẽ tự gửi chìa khóa vào email này. Bạn không cần nhắn gì thêm.\nNếu bạn đã chuyển đủ rồi, hoặc đổi ý và muốn nhận lại khoản đã chuyển, cứ trả lời email này kèm ảnh giao dịch. Mình kiểm tra và phản hồi bạn nhé.",

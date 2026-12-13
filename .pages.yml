@@ -617,6 +617,13 @@ content:
                   - { name: matKhau, label: "Phần mật khẩu (để trống nếu sổ không cần)", type: text }
                   - { name: buocDau, label: "Việc đầu tiên nên làm", type: text }
                   - { name: ket, label: "Đoạn cuối", type: text }
+          - name: matKhauRieng
+            label: "Email gửi lại mật khẩu (người mua bấm 'Gửi mật khẩu vào email của mình' ở trang nhập mật khẩu). {phong} = tên phòng, {soMay} = số máy tối đa"
+            type: object
+            fields:
+              - { name: tieuDe, label: "Tiêu đề", type: string }
+              - { name: moDau, label: "Đoạn đầu (mật khẩu hiện ngay sau đoạn này, rồi tới nút vào lớp)", type: text }
+              - { name: ket, label: "Đoạn cuối", type: text }
           - { name: thieuTieuDe, label: "Email chuyển thiếu tiền: tiêu đề ({thieu} = số còn thiếu)", type: string }
           - { name: thieuMoDau, label: "Email chuyển thiếu tiền: đoạn đầu, trước mã QR ({daNhan} số đã nhận, {thieu} số còn thiếu, {loai} khóa học hoặc sổ, {Loai} viết hoa chữ đầu)", type: text }
           - { name: thieuKet, label: "Email chuyển thiếu tiền: đoạn cuối", type: text }
