@@ -9,6 +9,8 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => baoLoi(kiemTraNguon(), "dữ liệu"));
   eleventyConfig.on("eleventy.after", ({ dir }) => baoLoi(kiemTraKetQua(dir.output), "trang đã dựng"));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Sổ tay thực hành của khóa học: nằm trong phòng học nên chỉ mở được khi có chìa khóa
+  eleventyConfig.addPassthroughCopy({ "src/tai-lieu/so-tay-thuc-hanh-om-ap-cam-xuc.pdf": "hoc/emotion-course/so-tay-thuc-hanh.pdf" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
