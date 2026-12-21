@@ -180,6 +180,8 @@ async function taoDon(request, env) {
   let ma = taoMa();
   for (let i = 0; i < 3 && (await env.DB.get(`don:${ma}`)); i++) ma = taoMa();
   const don = { ma, email, sp: sp.ma, ten: sp.ten, gia: sp.gia, phong: sp.phong, trangThai: "cho", luc: Date.now(), dongY: dongY() };
+  const hoTen = String(body.hoTen || "").replace(/[<>&"'\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  if (hoTen) don.hoTen = hoTen;
   const ng = nguonGon(body.nguon);
   if (ng) don.utm = ng;
   await env.DB.put(`don:${ma}`, JSON.stringify(don), { expirationTtl: 30 * NGAY });
@@ -314,6 +316,7 @@ async function xacNhanDon(env, don, nguon) {
   let daGui = null;
   try {
     if (don.phong) {
+      if (don.hoTen) await env.DB.put(`goi:${don.email.toLowerCase()}`, don.hoTen);
       const ds = (await env.DB.get(`mua:${don.email}`, "json")) || [];
       if (!ds.includes(don.phong)) ds.push(don.phong);
       await env.DB.put(`mua:${don.email}`, JSON.stringify(ds));
@@ -771,7 +774,7 @@ async function quanLy(request, env, url) {
       let ok = 0;
       for (let i = 0; i < ds.length; i++) {
         if (i) await new Promise((r) => setTimeout(r, 700));
-        if (await guiEmail(env, { to: env.EMAIL_MAY, subject: `(Gửi thử ${i + 1}/${ds.length}) ${ds[i].tieuDe}`, html: await dungThuDH(env, TD_PHONG, env.EMAIL_MAY, ds[i], i < ds.length - 1) })) ok++;
+        if (await guiEmail(env, { to: env.EMAIL_MAY, subject: `(Gửi thử ${i + 1}/${ds.length}) ${ds[i].tieuDe}`, html: await dungThuDH(env, TD_PHONG, env.EMAIL_MAY, ds[i], i < ds.length - 1, "Khoa") })) ok++;
       }
       return Response.redirect(`${url.origin}/quan-ly/?thuThu=${ok}`, 303);
     }
@@ -887,18 +890,19 @@ const TD_SO_TAP = (khoaHoc.emotionCourse?.bai || []).length || 15;
 async function linkHuyThu(env, phong, email) {
   return `${SITE}/api/huy-thu?p=${phong}&e=${b64urlText(email.toLowerCase())}&k=${await kyTen(env, "huy-thu:" + phong, email)}`;
 }
-async function dungThuDH(env, phong, email, thu, huy) {
+async function dungThuDH(env, phong, email, thu, huy, ten = "") {
   const link = await linkPhong(env, phong, email);
-  const [truoc, sau] = String(thu.noiDung || "").split(/\n?\{nut\}\n?/);
+  const noi = String(thu.noiDung || "").replace(/^\{ten\} ơi,/, ten ? `${ten} ơi,` : "Chào bạn,");
+  const [truoc, sau] = noi.split(/\n?\{nut\}\n?/);
   const nutHtml = nut(link, thu.nutChu || thuDH.nutTuan || "Vào phòng học");
   const than = doan(truoc) + nutHtml + (sau ? doan(sau) : "");
   const chan = huy ? `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(await linkHuyThu(env, phong, email))}" style="color:${THU.may.phu}">${esc(thuDH.chuHuy || "Không nhận thư nhắc nữa")}</a></p>` : "";
   return khungEmail(than, THU.may, chan);
 }
-async function guiThuDH(env, phong, email, thu, huy = true) {
+async function guiThuDH(env, phong, email, thu, huy = true, ten = "") {
   // Còn ngoặc vuông hay chữ tạm thì không gửi
   if (/[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\(https:\/\/[^)\s]+\)/g, ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
-  return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy) });
+  return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy, ten) });
 }
 const thuDHBiChan = async (env, phong, email) =>
   !!(await env.DB.get(`thu-hoi:${phong}:${email}`)) || !!(await env.DB.get(`huy-thu:${phong}:${email}`));
@@ -909,7 +913,7 @@ async function guiThuZ(env, phong, email) {
   const khoa = `dh:${phong}:${email}`;
   const st = (await env.DB.get(khoa, "json")) || { n: -1 };
   if (st.n >= 6) return false;
-  const ok = await guiThuDH(env, phong, email, thuDH.thuZ, false);
+  const ok = await guiThuDH(env, phong, email, thuDH.thuZ, false, (await env.DB.get(`goi:${email}`)) || "");
   if (ok) await env.DB.put(khoa, JSON.stringify({ n: 6, luc: Date.now() }));
   return ok;
 }
@@ -964,7 +968,7 @@ async function chayThuDongHanh(env, bayGio = Date.now()) {
       if (st.n === 6) {
         // Thư Z2 (lời nhắn tiếp tục hành trình + bộ kit): 7 ngày sau thư Z, lúc 8 giờ tối
         if (gioVN === 20 && thuDH.thuZ2 && bayGio - (st.luc || 0) >= 7 * 24 * 3600000) {
-          try { if (await guiThuDH(env, TD_PHONG, email, thuDH.thuZ2, true)) { await env.DB.put(khoa, JSON.stringify({ n: 7, luc: bayGio })); gui++; } } catch (e) { console.log("Lỗi thư Z2", String(e)); }
+          try { if (await guiThuDH(env, TD_PHONG, email, thuDH.thuZ2, true, (await env.DB.get(`goi:${email}`)) || "")) { await env.DB.put(khoa, JSON.stringify({ n: 7, luc: bayGio })); gui++; } } catch (e) { console.log("Lỗi thư Z2", String(e)); }
         }
         continue;
       }
@@ -979,7 +983,7 @@ async function chayThuDongHanh(env, bayGio = Date.now()) {
       }
       if (!thu) continue;
       try {
-        if (await guiThuDH(env, TD_PHONG, email, thu, huy)) { await env.DB.put(khoa, JSON.stringify({ n, luc: bayGio })); gui++; }
+        if (await guiThuDH(env, TD_PHONG, email, thu, huy, don.hoTen || "")) { await env.DB.put(khoa, JSON.stringify({ n, luc: bayGio })); gui++; }
       } catch (e) { console.log("Lỗi thư đồng hành", don.ma, String(e)); }
     }
     cursor = l.list_complete ? null : l.cursor;

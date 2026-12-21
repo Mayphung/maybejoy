@@ -22,7 +22,7 @@ Trong trang này, "May" là người vận hành mayphung.com, yeswithmay.com c�
 
 **Khi bạn để lại email để nhận kết quả bài test.** May lưu email cùng tên bài, kết quả, điểm từng kiểu và thời điểm gửi. May dùng chúng để gửi thư phân tích cho bạn, thỉnh thoảng gửi bài viết mới, và để biết bài test nào đang giúp được nhiều người.
 
-**Khi bạn mua hàng.** May lưu email, món bạn mua, giá, mã đơn, thời điểm và trạng thái thanh toán. May dùng chúng để nhận ra khoản chuyển khoản của bạn, gửi link vào học hoặc thư xác nhận đặt trước, giao sản phẩm, hỗ trợ, hoàn tiền khi cần, và giữ sổ sách.
+**Khi bạn mua hàng.** May lưu email, tên bạn muốn May gọi (nếu bạn điền), món bạn mua, giá, mã đơn, thời điểm và trạng thái thanh toán. May dùng chúng để nhận ra khoản chuyển khoản của bạn, gửi link vào học hoặc thư xác nhận đặt trước, giao sản phẩm, hỗ trợ, hoàn tiền khi cần, và giữ sổ sách.
 
 **Khi bạn học khóa học có mật khẩu.** Web lưu mã của các máy bạn đã nhập mật khẩu (tối đa 3 máy) để mật khẩu không bị chia sẻ rộng, và lưu những tập bạn đã đánh dấu "xem xong" để biết khi nào bạn đã xem hết khóa. Mỗi người mua khóa học nhận vài thư đồng hành bằng email lúc mua: thư chào, mỗi tuần một thư trong 5 tuần, và một thư chúc mừng khi xem xong khóa. Cuối mỗi thư tuần có link để bạn ngừng nhận thư nhắc bất cứ lúc nào.
 
