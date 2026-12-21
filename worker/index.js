@@ -976,7 +976,7 @@ async function chayThuDongHanh(env, bayGio = Date.now()) {
       const td = (await env.DB.get(`td:${TD_PHONG}:${email}`, "json")) || [];
       let thu = null, n = st.n, huy = true;
       if (td.length >= TD_SO_TAP) { thu = thuDH.thuZ; n = 6; huy = false; }
-      else if (st.n < 0 && tuoi >= 1 && tuoi < 168) { thu = thuDH.thuA; n = 0; }
+      else if (st.n < 0 && tuoi >= 1 && tuoi < 168 && gioVN >= 7 && gioVN <= 22) { thu = thuDH.thuA; n = 0; } // thư chào không gửi lúc nửa đêm
       else if (gioVN === 20) {
         const tuan = Math.min(5, Math.floor(tuoi / 168));
         if (tuan >= 1 && st.n < tuan) { thu = thuDH.tuan[tuan - 1]; n = tuan; }
