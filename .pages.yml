@@ -558,6 +558,13 @@ content:
           - { name: xemTruoc, label: "Dòng xem trước (chưa dùng)", type: string }
           - { name: nutChu, label: "Chữ trên nút", type: string }
           - { name: noiDung, label: "Nội dung ('{nut}' = chỗ đặt nút)", type: text }
+      - name: thuZ2
+        label: "Thư Z2: lời nhắn tiếp tục hành trình + bộ kit, gửi 7 ngày sau thư Z. Link viết dạng [chữ](https://...)"
+        type: object
+        fields:
+          - { name: tieuDe, label: "Tiêu đề", type: string }
+          - { name: nutChu, label: "Chữ trên nút", type: string }
+          - { name: noiDung, label: "Nội dung ('{nut}' = chỗ đặt nút)", type: text }
 
   - name: ban-hang
     label: "💳 Bán hàng: tài khoản nhận tiền, giá, quà tặng"

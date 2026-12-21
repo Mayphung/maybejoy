@@ -109,7 +109,8 @@ const THU = {
 const thuCua = (sp) => (sp && sp.thuongHieu === "yes" ? THU.yes : THU.may);
 const dien = (mau, v) => String(mau || "").replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 // Mỗi dòng một đoạn; dòng bắt đầu bằng "- " thành gạch đầu dòng
-const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map((x) => /^## /.test(x)
+const lienKet = (x) => x.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" style="color:#6E2A34">$1</a>');
+const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map(lienKet).map((x) => /^## /.test(x)
   ? `<p style="margin:0 0 18px;padding:14px;background:#F4EBE0;border-radius:8px;text-align:center;font-size:22px;letter-spacing:3px;font-weight:bold;font-family:Menlo,Consolas,monospace">${x.slice(3)}</p>`
   : /^- /.test(x)
   ? `<p style="margin:0 0 8px;padding-left:18px;text-indent:-14px">•&nbsp; ${x.slice(2)}</p>`
@@ -766,7 +767,7 @@ async function quanLy(request, env, url) {
     }
     if (body.hanhDong === "gui-thu-thu-dong-hanh" && env.EMAIL_MAY) {
       // Gửi thử cả 7 thư vào Gmail của May (không cần bật công tắc), cách nhau chút để Resend không chặn
-      const ds = [thuDH.thuA, ...thuDH.tuan, thuDH.thuZ];
+      const ds = [thuDH.thuA, ...thuDH.tuan, thuDH.thuZ, thuDH.thuZ2].filter(Boolean);
       let ok = 0;
       for (let i = 0; i < ds.length; i++) {
         if (i) await new Promise((r) => setTimeout(r, 700));
@@ -835,7 +836,7 @@ ${thieu.length ? `<p style="color:#A8522B">Máy chủ còn thiếu: ${thieu.join
 </p>
 <table><tr><th>Lúc</th><th>Mã</th><th>Món</th><th>Email</th><th>Trạng thái</th></tr>${rows || '<tr><td colspan="5">Chưa có đơn nào.</td></tr>'}</table>
 <form method="post"><input type="hidden" name="hanhDong" value="gui-thu-bao-cao"><p>${url.searchParams.get("baoCao") ? "✅ Đã gửi thư báo cáo thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư báo cáo tự gửi mỗi thứ Hai lúc 8 giờ sáng. <button>Gửi thử ngay</button></p></form>
-<form method="post" onsubmit="return confirm('Gửi 7 thư đồng hành thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="gui-thu-thu-dong-hanh"><p>${url.searchParams.get("thuThu") ? "✅ Đã gửi " + esc(url.searchParams.get("thuThu")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư đồng hành cho người mua khóa: ${thuDH.bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử 7 thư vào Gmail của May</button></p></form>
+<form method="post" onsubmit="return confirm('Gửi 8 thư đồng hành thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="gui-thu-thu-dong-hanh"><p>${url.searchParams.get("thuThu") ? "✅ Đã gửi " + esc(url.searchParams.get("thuThu")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư đồng hành cho người mua khóa: ${thuDH.bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử 8 thư vào Gmail của May</button></p></form>
 <h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin-top:34px">Email đăng ký</h2>
 <p><a href="/quan-ly/email.csv">Tải danh sách email (file CSV, nhập được vào Kit)</a></p>
 ${await (async () => {
@@ -879,7 +880,7 @@ async function docBody(request) {
 // ---------- Thư đồng hành cho người mua khóa Cáu xong mới tiếc ----------
 // Công tắc: thuDongHanh.json → "bat". Nội dung từng thư nằm trong file đó để May sửa trong Pages CMS.
 // Thư A: khoảng 1 giờ sau khi mua. Thư tuần 1 đến 5: ngày 7, 14, 21, 28, 35, lúc 8 giờ tối giờ Việt Nam.
-// Thư Z: ngay khi người học đánh dấu xong cả khóa. Trạng thái mỗi người: dh:<phòng>:<email> = { n } (n: 0 = thư A, 1 đến 5 = thư tuần, 6 = thư Z).
+// Thư Z: ngay khi người học đánh dấu xong cả khóa. Thư Z2 (bộ kit): 7 ngày sau thư Z. Trạng thái mỗi người: dh:<phòng>:<email> = { n } (n: 0 = thư A, 1 đến 5 = thư tuần, 6 = thư Z, 7 = thư Z2).
 const TD_PHONG = "emotion-course";
 const TD_SO_TAP = (khoaHoc.emotionCourse?.bai || []).length || 15;
 
@@ -896,7 +897,7 @@ async function dungThuDH(env, phong, email, thu, huy) {
 }
 async function guiThuDH(env, phong, email, thu, huy = true) {
   // Còn ngoặc vuông hay chữ tạm thì không gửi
-  if (/[\[\]]|TODO/.test(String(thu.noiDung || "") + String(thu.tieuDe || ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
+  if (/[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\(https:\/\/[^)\s]+\)/g, ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
   return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy) });
 }
 const thuDHBiChan = async (env, phong, email) =>
@@ -955,12 +956,19 @@ async function chayThuDongHanh(env, bayGio = Date.now()) {
       const don = await env.DB.get(k.name, "json");
       if (!don || don.trangThai !== "da-nhan" || don.phong !== TD_PHONG || !don.nhanLuc || don.nhanLuc < tu || !emailHopLe(don.email)) continue;
       const tuoi = (bayGio - don.nhanLuc) / 3600000;
-      if (tuoi > 24 * 50) continue;
       const email = don.email.toLowerCase();
       if (await thuDHBiChan(env, TD_PHONG, email)) continue;
       const khoa = `dh:${TD_PHONG}:${email}`;
       const st = (await env.DB.get(khoa, "json")) || { n: -1 };
-      if (st.n >= 6) continue;
+      if (st.n >= 7) continue;
+      if (st.n === 6) {
+        // Thư Z2 (lời nhắn tiếp tục hành trình + bộ kit): 7 ngày sau thư Z, lúc 8 giờ tối
+        if (gioVN === 20 && thuDH.thuZ2 && bayGio - (st.luc || 0) >= 7 * 24 * 3600000) {
+          try { if (await guiThuDH(env, TD_PHONG, email, thuDH.thuZ2, true)) { await env.DB.put(khoa, JSON.stringify({ n: 7, luc: bayGio })); gui++; } } catch (e) { console.log("Lỗi thư Z2", String(e)); }
+        }
+        continue;
+      }
+      if (tuoi > 24 * 50) continue;
       const td = (await env.DB.get(`td:${TD_PHONG}:${email}`, "json")) || [];
       let thu = null, n = st.n, huy = true;
       if (td.length >= TD_SO_TAP) { thu = thuDH.thuZ; n = 6; huy = false; }
