@@ -566,6 +566,32 @@ content:
           - { name: nutChu, label: "Chữ trên nút", type: string }
           - { name: noiDung, label: "Nội dung ('{nut}' = chỗ đặt nút)", type: text }
 
+  - name: bo-kit
+    label: "🧰 Bộ kit sau khóa học (trang riêng cho người học: /hoc/emotion-course/bo-kit/)"
+    type: file
+    path: src/_data/boKit.json
+    format: json
+    fields:
+      - { name: tieuDe, label: "Tiêu đề trang", type: string }
+      - { name: loiChao, label: "Lời mở đầu", type: text }
+      - { name: tieuDeBai, label: "Tiêu đề phần bài đọc", type: string }
+      - name: bai
+        label: "Bài đọc (mỗi bài một lúc cần). Link bài viết dạng /viet/tên-bài/"
+        type: object
+        list: true
+        fields:
+          - { name: luc, label: "Lúc cần (vd: Khi đầu quá tải)", type: string }
+          - { name: ten, label: "Tên bài", type: string }
+          - { name: y, label: "Ý lấy ra", type: text }
+          - { name: link, label: "Link bài", type: string }
+      - { name: tieuDeThe, label: "Tiêu đề thẻ nhắc", type: string }
+      - { name: ghiChuThe, label: "Dòng dưới thẻ nhắc", type: string }
+      - { name: nhip, label: "Nhịp năm bước", type: string }
+      - { name: thoVuong, label: "Dòng thở vuông", type: string }
+      - { name: cau, label: "Những câu mang theo (mỗi dòng một câu)", type: string, list: true }
+      - { name: cuoi, label: "Câu cuối thẻ", type: text }
+      - { name: veLop, label: "Chữ link về phòng học", type: string }
+
   - name: ban-hang
     label: "💳 Bán hàng: tài khoản nhận tiền, giá, quà tặng"
     type: file

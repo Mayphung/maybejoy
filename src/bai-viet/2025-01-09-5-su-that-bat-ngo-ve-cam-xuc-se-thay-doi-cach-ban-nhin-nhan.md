@@ -55,7 +55,7 @@ Hãy chỉ hít thở và quan sát. Và ghi lại trải nghiệm của bạn.
 
 Cảm xúc và suy nghĩ như một vòng xoáy. Có thể cùng nâng lên hay nhấn chìm tụi mình. Hai yếu tố này tác động lẫn nhau mạnh mẽ.
 
-Nghiên cứu từ Đại học Stanford (2013) cho thấy rằng việc “reframing” (tái diễn giải, đặt lại ý nghĩa) một tình huống căng thẳng như một thử thách thay vì một mối đe dọa có thể làm giảm các phản ứng sinh lý liên quan đến stress. Điều này có nghĩa là ý nghĩa bạn đặt cho mỗi tình huống xảy ra ảnh hưởng rất nhiều đến cảm xúc bạn sẽ có.
+Nghiên cứu của nhóm Jamieson, Nock và Mendes (Đại học Harvard và Đại học California, San Francisco, 2012) cho thấy khi người tham gia được hướng dẫn nhìn phản ứng căng thẳng của cơ thể như một sự huy động sức lực để đối phó, thay vì dấu hiệu mình sắp hỏng việc, cơ thể họ có phản ứng tim mạch thích nghi hơn trong lúc làm bài khó. Điều này có nghĩa là ý nghĩa bạn đặt cho mỗi tình huống xảy ra ảnh hưởng rất nhiều đến cảm xúc bạn sẽ có.
 
 Khi đối mặt với một tình huống khó khăn như bị mất việc, bị lừa tiền hay bị thất tình, bạn sẽ tự nhủ:
 

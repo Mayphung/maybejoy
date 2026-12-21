@@ -27,7 +27,7 @@ Nhưng rồi, khi đào sâu một chút vào khoa học đằng sau vụ 90s n�
 
 ### 1. Chuyện Gì Xảy Ra Trong 90 Giây?
 
-Theo nghiên cứu của Tiến sĩ Jill Bolte Taylor (một chuyên gia giải phẫu thần kinh nổi tiếng xuất thân từ Đại học Harvard cực kỳ thông thái), não bộ của tụi mình xử lý một tình huống “tổn thương sâu sắc” hay “tức điên người”
+Theo Tiến sĩ Jill Bolte Taylor (một chuyên gia giải phẫu thần kinh nổi tiếng xuất thân từ Đại học Harvard cực kỳ thông thái), não bộ của tụi mình xử lý một tình huống “tổn thương sâu sắc” hay “tức điên người”
 
 #### Giai đoạn 1: Anh nói vậy ý là sao??
 
@@ -124,6 +124,6 @@ Thì….
 
 Chúng sẽ đến, và chắc chắn sẽ đi. Vấn đề không phải là làm sao để không có mây, mà là học cách ngắm mây trôi, nhận thông điệp rồi bước tiếp.
 
-Và đừng quá áp lực về con số 90 giây. Đôi khi là 100 giây, có khi là 80 giây. Quan trọng là bạn đã bắt đầu nhìn cảm xúc của mình một cách khác – không phải kẻ thù cần đánh bại, mà là những vị khách cần được đón tiếp, lắng nghe, và… có thể là tiễn đi đúng lúc.
+Và đừng quá áp lực về con số 90 giây. Đó là ước tính của bà Taylor, mình chưa thấy nghiên cứu độc lập nào kiểm chứng đúng con số này. Đôi khi là 100 giây, có khi là 80 giây. Quan trọng là bạn đã bắt đầu nhìn cảm xúc của mình một cách khác – không phải kẻ thù cần đánh bại, mà là những vị khách cần được đón tiếp, lắng nghe, và… có thể là tiễn đi đúng lúc.
 
 P/S: Nếu bạn đọc được đến đây, cảm xúc của bạn lúc này thế nào? 😊

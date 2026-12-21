@@ -1,0 +1,25 @@
+{
+  "tieuDe": "Bộ kit sau khóa học",
+  "loiChao": "Mười lăm tập xem xong rồi, còn lại là chuyện dùng đến. Trang này gom lại những thứ May nghĩ bạn sẽ cần khi cơn nóng giận hay sợ hãi ập tới. Bạn lưu trang này lại, lúc nào cần thì mở ra, chọn đúng một thứ và làm thử.",
+  "tieuDeBai": "Sáu bài đọc, mỗi bài một lúc cần",
+  "bai": [
+    { "luc": "Khi cơn nóng giận hay sợ hãi vừa ập tới", "ten": "Làm sao khi cảm xúc bị kích thích?", "y": "Năm bước: hít thở, gọi tên cảm xúc, quan sát, nhìn kỹ yếu tố kích thích, rồi hít thở ôm ấp.", "link": "/viet/lam-sao-khi-cam-xuc-bi-kich-thich/" },
+    { "luc": "Khi cơn giận cứ tua lại trong đầu", "ten": "Tui điên tới não phải làm sao???", "y": "Cảm xúc dâng lên rồi sẽ rút. Thử ngồi yên khoảng 90 giây, ngắm nó như ngắm mây. Con số 90 giây là ước chừng, bạn đừng bấm giờ từng giây nhé.", "link": "/viet/tui-dien-toi-nao-phai-lam-sao/" },
+    { "luc": "Khi đầu quá tải", "ten": "Làm sao vượt qua cảm giác quá tải?", "y": "Nhắm mắt thở, chọn một thứ làm tâm điểm để quan sát.", "link": "/viet/lam-sao-vuot-qua-cam-giac-qua-tai/" },
+    { "luc": "Khi muốn nói \"tại họ\"", "ten": "Tại sao não mình nghiện đổ lỗi như nghiện cà phê?", "y": "Chờ 90 giây hoặc 24 giờ trước khi nói, và thử câu \"Mình cảm thấy… khi…\".", "link": "/viet/tai-sao-nao-minh-nghien-do-loi-nhu-nghien-ca-phe/" },
+    { "luc": "Khi bạn đang tự chê mình", "ten": "Tự chỉ trích bản thân: tử tế với mình sao khó ghê", "y": "Vì sao mình hay tự chỉ trích, và vì sao nó không giúp mình giỏi hơn. Cuối bài có danh sách nghiên cứu.", "link": "/viet/tu-chi-trich-ban-than-tu-te-voi-minh-sao-kho-ghe/" },
+    { "luc": "Khi muốn hiểu cảm xúc nhiều hơn một chút", "ten": "5 sự thật bất ngờ về cảm xúc", "y": "Gọi tên cảm xúc giúp mình tự chủ hơn. Đói, mệt, thiếu ngủ cũng làm cảm xúc đổi màu.", "link": "/viet/5-su-that-bat-ngo-ve-cam-xuc-se-thay-doi-cach-ban-nhin-nhan-moi-su/" }
+  ],
+  "tieuDeThe": "Thẻ nhắc một trang",
+  "ghiChuThe": "Bạn chụp màn hình hoặc in ra, dán chỗ dễ thấy.",
+  "nhip": "Dừng lại → Thở → Nhận ra → Lắng nghe → Lựa chọn",
+  "thoVuong": "Thở vuông: hít vào 4 nhịp, giữ 4 nhịp, thở ra 4 nhịp. Lặp 3 đến 5 vòng.",
+  "cau": [
+    "Dừng lại trước. Thở trước. Rồi mới quyết định.",
+    "Cảm xúc không cần mình xét xử. Nó cần một khoảng đủ yên để được nghe.",
+    "Nghe thấy tiếng tự ti không có nghĩa là phải nghe theo nó.",
+    "Nghe thấy \"để mai\", rồi hỏi: hôm nay mình có thể làm phiên bản nhỏ nhất của việc này là gì?"
+  ],
+  "cuoi": "Mình không cần trở thành một người không còn buồn, giận, sợ hay lo. Có lẽ điều mình đang học là cách ở bên chính mình khi những cảm xúc ấy đến, với thêm một chút tò mò, một chút khoảng thở, và một chút dịu dàng.",
+  "veLop": "Về phòng học"
+}

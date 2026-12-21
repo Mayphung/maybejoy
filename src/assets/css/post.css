@@ -87,3 +87,9 @@ body.p-post,body.p-page{background:var(--cream)}
 @media (max-width:560px){.cd-luoi{gap:10px}.cd-o{padding:14px;min-height:170px}.cd-hoi{font-size:16.5px}.cd-tron{width:52px;height:52px}}
 .co-da-co{background:#FFF6EA;border:1px solid #EBD9C3;border-radius:12px;padding:18px 20px;margin:0 0 26px}
 .co-da-co p{margin:0 0 12px}
+.kit-ds{list-style:none;padding:0;max-width:680px}
+.kit-ds li{margin:0 0 20px;line-height:1.65}
+.kit-the{max-width:680px;background:#FFFDF8;border:1px solid #E5D8CA;border-radius:12px;padding:22px 24px;margin:0 0 14px}
+.kit-the .kit-nhip{font-weight:bold;color:#6E2A34;font-size:19px;margin-top:0}
+.kit-the ul{padding-left:20px}
+@media print{.kit nav,.kit .meta{display:none}}

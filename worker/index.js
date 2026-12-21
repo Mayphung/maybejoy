@@ -893,7 +893,14 @@ async function linkHuyThu(env, phong, email) {
 async function dungThuDH(env, phong, email, thu, huy, ten = "") {
   const link = await linkPhong(env, phong, email);
   const noi = String(thu.noiDung || "").replace(/^\{ten\} ơi,/, ten ? `${ten} ơi,` : "Chào bạn,");
-  const [truoc, sau] = noi.split(/\n?\{nut\}\n?/);
+  let noi2 = noi;
+  if (noi2.includes("{linkKit}")) noi2 = noi2.replace(/\{linkKit\}/g, `${SITE}/hoc/${phong}/bo-kit/?e=${b64urlText(email.toLowerCase())}&k=${await kyTen(env, phong, email)}`);
+  if (noi2.includes("{sotay}")) {
+    // Dòng giới thiệu sổ: chỉ hiện với người chưa mua sổ
+    const daMua = ((await env.DB.get(`mua:${email.toLowerCase()}`, "json")) || []).includes("soi-chieu");
+    noi2 = noi2.split("\n").filter((l) => !(daMua && l.startsWith("{sotay}"))).map((l) => l.replace(/^\{sotay\}/, "")).join("\n");
+  }
+  const [truoc, sau] = noi2.split(/\n?\{nut\}\n?/);
   const nutHtml = nut(link, thu.nutChu || thuDH.nutTuan || "Vào phòng học");
   const than = doan(truoc) + nutHtml + (sau ? doan(sau) : "");
   const chan = huy ? `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(await linkHuyThu(env, phong, email))}" style="color:${THU.may.phu}">${esc(thuDH.chuHuy || "Không nhận thư nhắc nữa")}</a></p>` : "";
@@ -901,7 +908,7 @@ async function dungThuDH(env, phong, email, thu, huy, ten = "") {
 }
 async function guiThuDH(env, phong, email, thu, huy = true, ten = "") {
   // Còn ngoặc vuông hay chữ tạm thì không gửi
-  if (/[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\(https:\/\/[^)\s]+\)/g, ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
+  if (/[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\([^)\s]+\)/g, ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
   return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy, ten) });
 }
 const thuDHBiChan = async (env, phong, email) =>

@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Bộ kit sau khóa học
+permalink: /hoc/emotion-course/bo-kit/
+noindex: true
+css: post
+bodyClass: p-post p-hoc
+navKey: o-xuong-may
+---
+{% set K = boKit %}
+<div class="wrap">
+{% include "nav.njk" %}
+<main class="article hoc kit" id="noi-dung">
+  <div class="meta">{{ khoaHoc.chu.dongNho }}</div>
+  <h1>{{ K.tieuDe }}</h1>
+  <p class="hoc-chao">{{ K.loiChao }}</p>
+  {% if K.bai and K.bai.length %}
+  <h2>{{ K.tieuDeBai }}</h2>
+  <ul class="kit-ds">
+    {% for b in K.bai %}{% if b.ten and b.link %}
+    <li><span class="hand">{{ b.luc }}</span><br><a href="{{ b.link }}"><strong>{{ b.ten }}</strong></a><br>{{ b.y }}</li>
+    {% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+  <h2>{{ K.tieuDeThe }}</h2>
+  <div class="kit-the">
+    <p class="kit-nhip">{{ K.nhip }}</p>
+    <p>{{ K.thoVuong }}</p>
+    <ul>{% for c in K.cau %}<li>{{ c }}</li>{% endfor %}</ul>
+    <p class="hand">{{ K.cuoi }}</p>
+  </div>
+  <p class="hand">{{ K.ghiChuThe }}</p>
+  <p><a href="/hoc/emotion-course/">← {{ K.veLop }}</a></p>
+</main>
+{% include "foot.njk" %}
+</div>
