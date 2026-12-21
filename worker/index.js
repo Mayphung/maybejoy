@@ -764,6 +764,16 @@ async function quanLy(request, env, url) {
       await guiBaoCaoTuan(env, true);
       return Response.redirect(`${url.origin}/quan-ly/?baoCao=1`, 303);
     }
+    if (body.hanhDong === "gui-thu-thu-dong-hanh" && env.EMAIL_MAY) {
+      // Gửi thử cả 7 thư vào Gmail của May (không cần bật công tắc), cách nhau chút để Resend không chặn
+      const ds = [thuDH.thuA, ...thuDH.tuan, thuDH.thuZ];
+      let ok = 0;
+      for (let i = 0; i < ds.length; i++) {
+        if (i) await new Promise((r) => setTimeout(r, 700));
+        if (await guiEmail(env, { to: env.EMAIL_MAY, subject: `(Gửi thử ${i + 1}/${ds.length}) ${ds[i].tieuDe}`, html: await dungThuDH(env, TD_PHONG, env.EMAIL_MAY, ds[i], i < ds.length - 1) })) ok++;
+      }
+      return Response.redirect(`${url.origin}/quan-ly/?thuThu=${ok}`, 303);
+    }
     if (body.hanhDong === "gui-qua-con-thieu" && banHang.quaTang.link && env.RESEND_API_KEY) {
       for (const e of await chuaNhanQua(env)) {
         if (!(await guiQua(env, e.email))) continue;
@@ -825,6 +835,7 @@ ${thieu.length ? `<p style="color:#A8522B">Máy chủ còn thiếu: ${thieu.join
 </p>
 <table><tr><th>Lúc</th><th>Mã</th><th>Món</th><th>Email</th><th>Trạng thái</th></tr>${rows || '<tr><td colspan="5">Chưa có đơn nào.</td></tr>'}</table>
 <form method="post"><input type="hidden" name="hanhDong" value="gui-thu-bao-cao"><p>${url.searchParams.get("baoCao") ? "✅ Đã gửi thư báo cáo thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư báo cáo tự gửi mỗi thứ Hai lúc 8 giờ sáng. <button>Gửi thử ngay</button></p></form>
+<form method="post" onsubmit="return confirm('Gửi 7 thư đồng hành thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="gui-thu-thu-dong-hanh"><p>${url.searchParams.get("thuThu") ? "✅ Đã gửi " + esc(url.searchParams.get("thuThu")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư đồng hành cho người mua khóa: ${thuDH.bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử 7 thư vào Gmail của May</button></p></form>
 <h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin-top:34px">Email đăng ký</h2>
 <p><a href="/quan-ly/email.csv">Tải danh sách email (file CSV, nhập được vào Kit)</a></p>
 ${await (async () => {
