@@ -22,6 +22,7 @@ import khoaHoc from "../src/_data/khoaHoc.json";
 import phapLy from "../src/_data/phapLy.json";
 import ywm from "../src/_data/ywm.json";
 import site from "../src/_data/site.json";
+import thuDH from "../src/_data/thuDongHanh.json";
 
 const SITE = "https://mayphung.com";
 const SITE_YES = ywm.url || "https://yeswithmay.com";
@@ -113,14 +114,14 @@ const doan = (t) => esc(t).split(/\n/).filter((x) => x.trim()).map((x) => /^## /
   : /^- /.test(x)
   ? `<p style="margin:0 0 8px;padding-left:18px;text-indent:-14px">•&nbsp; ${x.slice(2)}</p>`
   : `<p style="margin:0 0 14px">${x}</p>`).join("");
-function khungEmail(noiDung, t = THU.may) {
+function khungEmail(noiDung, t = THU.may, chanThem = "") {
   return `<!doctype html><html><body style="margin:0;background:${t.nen};padding:28px 12px;font-family:Arial,Helvetica,sans-serif;color:${t.chu}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:${t.the};border-radius:10px;padding:30px 28px">
 <tr><td style="font-size:16px;line-height:1.7">${noiDung}
 <p style="margin:28px 0 0">${esc(t.ky()).replace(/\n/g, "<br>")}</p>
 </td></tr></table>
-<p style="font-size:12px;color:${t.phu};margin:16px 0 0">${esc(t.chan)}</p>
+<p style="font-size:12px;color:${t.phu};margin:16px 0 0">${esc(t.chan)}</p>${chanThem}
 </td></tr></table></body></html>`;
 }
 const nut = (href, chu, t = THU.may) =>
@@ -692,6 +693,7 @@ async function phongHoc(request, env, url) {
       return new Response(trangMatKhau(p.ten, nhap != null), { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
     }
   }
+  if (hopLe && request.method === "POST" && url.pathname === `/hoc/${ten}/tien-do`) return await luuTienDo(request, env, ten, email);
   if ((laMay || hopLe) && url.pathname === `/hoc/${ten}/video`) return veTokenVideo(env, ten, url.searchParams.get("bai"));
   if (laMay || hopLe) {
     const res0 = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
@@ -863,6 +865,109 @@ async function docBody(request) {
   return fd ? Object.fromEntries(fd) : {};
 }
 
+// ---------- Thư đồng hành cho người mua khóa Cáu xong mới tiếc ----------
+// Công tắc: thuDongHanh.json → "bat". Nội dung từng thư nằm trong file đó để May sửa trong Pages CMS.
+// Thư A: khoảng 1 giờ sau khi mua. Thư tuần 1 đến 5: ngày 7, 14, 21, 28, 35, lúc 8 giờ tối giờ Việt Nam.
+// Thư Z: ngay khi người học đánh dấu xong cả khóa. Trạng thái mỗi người: dh:<phòng>:<email> = { n } (n: 0 = thư A, 1 đến 5 = thư tuần, 6 = thư Z).
+const TD_PHONG = "emotion-course";
+const TD_SO_TAP = (khoaHoc.emotionCourse?.bai || []).length || 15;
+
+async function linkHuyThu(env, phong, email) {
+  return `${SITE}/api/huy-thu?p=${phong}&e=${b64urlText(email.toLowerCase())}&k=${await kyTen(env, "huy-thu:" + phong, email)}`;
+}
+async function dungThuDH(env, phong, email, thu, huy) {
+  const link = await linkPhong(env, phong, email);
+  const [truoc, sau] = String(thu.noiDung || "").split(/\n?\{nut\}\n?/);
+  const nutHtml = nut(link, thu.nutChu || thuDH.nutTuan || "Vào phòng học");
+  const than = doan(truoc) + nutHtml + (sau ? doan(sau) : "");
+  const chan = huy ? `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(await linkHuyThu(env, phong, email))}" style="color:${THU.may.phu}">${esc(thuDH.chuHuy || "Không nhận thư nhắc nữa")}</a></p>` : "";
+  return khungEmail(than, THU.may, chan);
+}
+async function guiThuDH(env, phong, email, thu, huy = true) {
+  // Còn ngoặc vuông hay chữ tạm thì không gửi
+  if (/[\[\]]|TODO/.test(String(thu.noiDung || "") + String(thu.tieuDe || ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
+  return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy) });
+}
+const thuDHBiChan = async (env, phong, email) =>
+  !!(await env.DB.get(`thu-hoi:${phong}:${email}`)) || !!(await env.DB.get(`huy-thu:${phong}:${email}`));
+
+async function guiThuZ(env, phong, email) {
+  email = email.toLowerCase();
+  if (!thuDH.bat || (await thuDHBiChan(env, phong, email))) return false;
+  const khoa = `dh:${phong}:${email}`;
+  const st = (await env.DB.get(khoa, "json")) || { n: -1 };
+  if (st.n >= 6) return false;
+  const ok = await guiThuDH(env, phong, email, thuDH.thuZ, false);
+  if (ok) await env.DB.put(khoa, JSON.stringify({ n: 6, luc: Date.now() }));
+  return ok;
+}
+
+// Học viên đánh dấu "Mình xem xong tập này rồi": lưu danh sách tập đã xem (chỉ thêm, không bớt)
+async function luuTienDo(request, env, phong, email) {
+  const bd = await docBody(request);
+  const moi = String(bd.ds || "").split(",").map((x) => parseInt(x, 10)).filter((x) => Number.isInteger(x) && x >= 0 && x < TD_SO_TAP);
+  const khoa = `td:${phong}:${email.toLowerCase()}`;
+  const cu = (await env.DB.get(khoa, "json")) || [];
+  const gop = [...new Set([...cu, ...moi])].sort((a, b) => a - b);
+  if (gop.length !== cu.length) await env.DB.put(khoa, JSON.stringify(gop));
+  if (gop.length >= TD_SO_TAP && cu.length < TD_SO_TAP && phong === TD_PHONG) {
+    try { await guiThuZ(env, phong, email); } catch (e) { console.log("Lỗi gửi thư Z", String(e)); }
+  }
+  return json({ ok: true, so: gop.length });
+}
+
+async function huyThu(request, env, url) {
+  const p = url.searchParams.get("p") || "";
+  let email = "";
+  try { email = b64urlDecodeText(url.searchParams.get("e") || ""); } catch { email = ""; }
+  const k = url.searchParams.get("k") || "";
+  if (!banHang.phong[p] || !email || !env.TOKEN_SECRET || (await kyTen(env, "huy-thu:" + p, email)) !== k) {
+    return html(khungTrang("Thư nhắc", "<h1>Link này chưa đúng</h1><p>Bạn trả lời email của May, May sẽ ngừng gửi giúp bạn nhé.</p>"), 400);
+  }
+  if (request.method === "POST") {
+    await env.DB.put(`huy-thu:${p}:${email.toLowerCase()}`, "1");
+    return html(khungTrang("Thư nhắc", "<h1>May đã ngừng gửi thư nhắc</h1><p>Phòng học của bạn vẫn mở như cũ. Khi nào cần, bạn cứ ghé nhé.</p>"));
+  }
+  return html(khungTrang("Thư nhắc", `<h1>Ngừng nhận thư nhắc?</h1><p>May sẽ không gửi thư nhắc hằng tuần cho ${esc(gonEmail(email))} nữa. Phòng học của bạn vẫn mở.</p><form method="post"><button>Ừ, ngừng gửi nhé</button></form>`));
+}
+
+// Chạy mỗi giờ. Gửi tối đa 40 thư mỗi lần, để không vượt giới hạn Resend miễn phí
+async function chayThuDongHanh(env, bayGio = Date.now()) {
+  if (!thuDH.bat) return 0;
+  const tu = thuDH.tuNgay ? Date.parse(thuDH.tuNgay + "T00:00:00+07:00") : 0;
+  const gioVN = new Date(bayGio + 7 * 3600 * 1000).getUTCHours();
+  let gui = 0, cursor;
+  do {
+    const l = await env.DB.list({ prefix: "don:", cursor });
+    for (const k of l.keys) {
+      if (gui >= 40) return gui;
+      const don = await env.DB.get(k.name, "json");
+      if (!don || don.trangThai !== "da-nhan" || don.phong !== TD_PHONG || !don.nhanLuc || don.nhanLuc < tu || !emailHopLe(don.email)) continue;
+      const tuoi = (bayGio - don.nhanLuc) / 3600000;
+      if (tuoi > 24 * 50) continue;
+      const email = don.email.toLowerCase();
+      if (await thuDHBiChan(env, TD_PHONG, email)) continue;
+      const khoa = `dh:${TD_PHONG}:${email}`;
+      const st = (await env.DB.get(khoa, "json")) || { n: -1 };
+      if (st.n >= 6) continue;
+      const td = (await env.DB.get(`td:${TD_PHONG}:${email}`, "json")) || [];
+      let thu = null, n = st.n, huy = true;
+      if (td.length >= TD_SO_TAP) { thu = thuDH.thuZ; n = 6; huy = false; }
+      else if (st.n < 0 && tuoi >= 1 && tuoi < 168) { thu = thuDH.thuA; n = 0; }
+      else if (gioVN === 20) {
+        const tuan = Math.min(5, Math.floor(tuoi / 168));
+        if (tuan >= 1 && st.n < tuan) { thu = thuDH.tuan[tuan - 1]; n = tuan; }
+      }
+      if (!thu) continue;
+      try {
+        if (await guiThuDH(env, TD_PHONG, email, thu, huy)) { await env.DB.put(khoa, JSON.stringify({ n, luc: bayGio })); gui++; }
+      } catch (e) { console.log("Lỗi thư đồng hành", don.ma, String(e)); }
+    }
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  return gui;
+}
+
 // ---------- Thư báo cáo mỗi thứ Hai (Cloudflare tự chạy theo lịch trong wrangler.jsonc) ----------
 async function lietKe(env, prefix) {
   const out = [];
@@ -976,7 +1081,8 @@ async function trangYes(request, env, url) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(guiBaoCaoTuan(env));
+    if (event.cron === "0 1 * * 1") ctx.waitUntil(guiBaoCaoTuan(env));
+    else ctx.waitUntil(chayThuDongHanh(env).catch((e) => console.log("Lỗi thư đồng hành", String(e))));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -989,6 +1095,7 @@ export default {
       if (p === "/api/dang-ky" && request.method === "POST") return await dangKy(request, env, ctx);
       if (p === "/api/don" && request.method === "POST") return await taoDon(request, env);
       if (p.startsWith("/api/don/") && request.method === "GET") return await xemDon(p.slice(9).toUpperCase(), env);
+      if (p === "/api/huy-thu") return await huyThu(request, env, url);
       if (p === "/api/sepay" && request.method === "POST") return await sepay(request, env, ctx);
       if (p.startsWith("/hoc/")) return await phongHoc(request, env, url);
       if (p === "/quan-ly/email.csv") {

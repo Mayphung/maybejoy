@@ -22,5 +22,6 @@
   },
   "observability": { "enabled": true },
   // Thư báo cáo tuần: 01:00 giờ quốc tế thứ Hai = 8 giờ sáng thứ Hai ở Việt Nam
-  "triggers": { "crons": ["0 1 * * 1"] }
+  // Thư đồng hành cho người mua khóa: chạy mỗi giờ (chỉ gửi khi thuDongHanh.json bật)
+  "triggers": { "crons": ["0 1 * * 1", "0 * * * *"] }
 }

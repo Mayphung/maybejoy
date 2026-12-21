@@ -158,6 +158,15 @@
     var seen = store.get(HK) || {};
     var bais = hoc.querySelectorAll('.hoc-bai');
     var tienDo = document.getElementById('hoc-tien-do');
+    // Học viên thật (không phải May xem trước): báo máy chủ những tập đã đánh dấu, để biết khi nào xong cả khóa
+    var chuPhong = document.querySelector('[data-chu-phong]');
+    var baoTienDo = function () {
+      if (!chuPhong || chuPhong.getAttribute('data-hoc-vien') !== '1' || location.pathname.indexOf('/hoc/emotion-course') !== 0) return;
+      var ds = [];
+      bais.forEach(function (b) { if (seen[b.dataset.so]) ds.push(b.dataset.so); });
+      if (!ds.length) return;
+      try { fetch('tien-do', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'ds=' + encodeURIComponent(ds.join(',')) }).catch(function () {}); } catch (e) {}
+    };
     var capNhat = function () {
       var n = 0;
       bais.forEach(function (b) { var on = !!seen[b.dataset.so]; b.classList.toggle('da-xem', on); b.querySelector('.hoc-check input').checked = on; if (on) n++; });
@@ -187,18 +196,18 @@
       if (d.open) nap(d);
       d.addEventListener('toggle', function () { if (d.open) nap(d); });
       b.querySelector('.hoc-check input').addEventListener('change', function (e) {
-        seen[b.dataset.so] = e.target.checked; store.set(HK, seen); capNhat();
+        seen[b.dataset.so] = e.target.checked; store.set(HK, seen); capNhat(); baoTienDo();
       });
       var tiep = b.querySelector('.hoc-tiep');
       if (tiep) tiep.addEventListener('click', function () {
         var sau = b.nextElementSibling && b.nextElementSibling.querySelector('details');
         if (!sau) return;
-        seen[b.dataset.so] = true; store.set(HK, seen); capNhat();
+        seen[b.dataset.so] = true; store.set(HK, seen); capNhat(); baoTienDo();
         d.open = false; sau.open = true;
         b.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
-    capNhat();
+    capNhat(); baoTienDo();
   }
 
   /* ---------- Cáu xong mới tiếc ---------- */
