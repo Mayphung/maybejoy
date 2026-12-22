@@ -1070,7 +1070,8 @@ async function nhanThu(request, env, url) {
     if (!cu.loai.includes("chung")) cu.loai.push("chung");
     cu.dongY = dongY();
     await env.DB.put(k, JSON.stringify(cu));
-    if (await env.DB.get(`huy-thu:${BT_PHONG}:${email}`)) await env.DB.delete(`huy-thu:${BT_PHONG}:${email}`);
+    // Link mời chỉ có ở thư cuối của sổ, nên gỡ luôn lệnh ngừng thư sổ: loạt đó đã xong, không có thư nhắc nào gửi lại
+    for (const p of [BT_PHONG, SO_PHONG]) if (await env.DB.get(`huy-thu:${p}:${email}`)) await env.DB.delete(`huy-thu:${p}:${email}`);
     return html(khungTrang("Thư của May", "<h1>Xong rồi nè!</h1><p>Chừng ba tuần nữa May gửi bạn bài đầu tiên nhé.</p>"));
   }
   return html(khungTrang("Thư của May", `<h1>Nhận bài viết của May?</h1><p>Chừng ba tuần một lần, May gửi một bài viết hoặc video tới ${esc(gonEmail(email))}. Bạn ngừng nhận lúc nào cũng được. <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></p><form method="post"><button>Ừ, gửi mình nhé</button></form>`));
@@ -1091,6 +1092,8 @@ async function chayThuSo(env, bayGio = Date.now(), toiDa = 40) {
     if (chan(SO_PHONG, email)) continue;
     const khoa = `dh:${SO_PHONG}:${email}`;
     const st = (await env.DB.get(khoa, "json")) || { n: 0 };
+    // Chưa nhận thư nào mà đã tới tuần cuối (mua từ trước khi bật thư): bỏ qua, vì thư 5 là lời kết của cả loạt
+    if (tuan === 5 && !st.n) continue;
     // Người mua từ trước, mới bật thư giữa chừng: hai thư vẫn cách nhau ít nhất 5 ngày rưỡi
     if (st.n >= tuan || bayGio - (st.luc || 0) < 5.5 * NGAY * 1000 || (await vuaNhanThu(env, email, bayGio))) continue;
     try {

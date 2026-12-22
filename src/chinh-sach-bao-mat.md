@@ -20,11 +20,13 @@ Trong trang này, "May" là người vận hành mayphung.com, yeswithmay.com c�
 
 **Khi bạn làm bài test.** Câu trả lời và kết quả được gửi về web để chấm và để May thống kê, giúp bài test tốt hơn. Phần này không kèm tên hay email của bạn.
 
-**Khi bạn để lại email để nhận kết quả bài test.** May lưu email cùng tên bài, kết quả, điểm từng kiểu và thời điểm gửi. May dùng chúng để gửi thư phân tích cho bạn, thỉnh thoảng gửi bài viết mới, và để biết bài test nào đang giúp được nhiều người.
+**Khi bạn để lại email để nhận kết quả bài test.** May lưu email cùng tên bài, kết quả, điểm từng kiểu và thời điểm gửi. May dùng chúng để gửi thư phân tích cho bạn, chừng ba tuần một lần gửi một bài viết hoặc video hợp với bài test bạn đã làm, và để biết bài test nào đang giúp được nhiều người.
 
-**Khi bạn mua hàng.** May lưu email, tên bạn muốn May gọi (nếu bạn điền), món bạn mua, giá, mã đơn, thời điểm và trạng thái thanh toán. May dùng chúng để nhận ra khoản chuyển khoản của bạn, gửi link vào học hoặc thư xác nhận đặt trước, giao sản phẩm, hỗ trợ, hoàn tiền khi cần, và giữ sổ sách.
+**Khi bạn mua hàng.** May lưu email, tên bạn muốn May gọi (nếu bạn điền), món bạn mua, giá, mã đơn, thời điểm và trạng thái thanh toán. May dùng chúng để nhận ra khoản chuyển khoản của bạn, gửi link vào học hoặc thư xác nhận đặt trước, giao sản phẩm, hỗ trợ, hoàn tiền khi cần, và giữ sổ sách. Khi đặt mua khóa học hoặc sổ viết, bạn có thể tự đánh dấu ô nhận bài viết hay video của May, chừng ba tuần một lần. Ô này không đánh dấu sẵn, và không đánh dấu thì bạn vẫn mua bình thường. May chỉ gửi loại thư này cho người mua đã đồng ý: đánh dấu ô đó, bấm nhận trong thư của May, hoặc đã đăng ký nhận bài viết hay để lại email ở bài test.
 
-**Khi bạn học khóa học có mật khẩu.** Web lưu mã của các máy bạn đã nhập mật khẩu (tối đa 3 máy) để mật khẩu không bị chia sẻ rộng, và lưu những tập bạn đã đánh dấu "xem xong" để biết khi nào bạn đã xem hết khóa. Mỗi người mua khóa học nhận vài thư đồng hành bằng email lúc mua: thư chào, mỗi tuần một thư trong 5 tuần, và một thư chúc mừng khi xem xong khóa. Cuối mỗi thư tuần có link để bạn ngừng nhận thư nhắc bất cứ lúc nào.
+**Khi bạn học khóa học có mật khẩu.** Web lưu mã của các máy bạn đã nhập mật khẩu (tối đa 3 máy) để mật khẩu không bị chia sẻ rộng, và lưu những tập bạn đã đánh dấu "xem xong" để biết khi nào bạn đã xem hết khóa. Mỗi người mua khóa học nhận vài thư đồng hành bằng email lúc mua: thư chào, mỗi tuần một thư trong 5 tuần, một thư chúc mừng khi xem xong khóa, và một thư gợi ý bài đọc thêm sau đó một tuần. Cuối mỗi thư tuần có link để bạn ngừng nhận thư nhắc bất cứ lúc nào.
+
+**Khi bạn mua sổ viết "Căn nhà bên trong".** Bạn nhận mỗi tuần một thư nhắc viết trong 5 tuần, bằng email lúc mua. Cuối mỗi thư có link để bạn ngừng nhận bất cứ lúc nào.
 
 **Khi bạn chia sẻ cảm nhận về khóa học.** Nếu bạn trả lời thư của May và đồng ý, May có thể đăng lại cảm nhận của bạn trên website và các kênh của May. May giấu tên nếu bạn muốn, và bạn nhắn May bất cứ lúc nào để gỡ xuống.
 
@@ -45,7 +47,7 @@ May không thu số căn cước, số thẻ, mật khẩu ngân hàng hay mã O
 
 ## 4. May dựa vào đâu để xử lý dữ liệu
 
-- **Sự đồng ý của bạn:** với email đăng ký và bài test. Bạn đồng ý bằng cách tự nhập email và bấm gửi, ngay cạnh dòng thông báo có dẫn tới trang này. Web ghi lại thời điểm bạn gửi và phiên bản chính sách lúc đó.
+- **Sự đồng ý của bạn:** với email đăng ký, bài test, và thư ba tuần một lần gửi người mua. Bạn đồng ý bằng cách tự nhập email và bấm gửi, ngay cạnh dòng thông báo có dẫn tới trang này, tự đánh dấu ô nhận thư khi đặt mua, hoặc bấm nút nhận bài viết từ link trong thư. Web ghi lại thời điểm bạn gửi và phiên bản chính sách lúc đó.
 - **Thực hiện giao dịch bạn yêu cầu:** với đơn hàng.
 - **Nghĩa vụ theo pháp luật:** giữ chứng từ thanh toán theo quy định về kế toán, thuế, và cung cấp thông tin khi cơ quan nhà nước có thẩm quyền yêu cầu đúng luật.
 
@@ -54,7 +56,7 @@ May không thu số căn cước, số thẻ, mật khẩu ngân hàng hay mã O
 Để web chạy được, May dùng một số dịch vụ. Mỗi dịch vụ chỉ nhận phần dữ liệu cần cho việc của nó:
 
 - **Cloudflare:** đặt web, máy chủ và kho dữ liệu. Nhật ký kỹ thuật của máy chủ (có thể gồm địa chỉ IP) được giữ trong thời gian ngắn để vận hành và bảo vệ web. Cloudflare cũng đếm lượt xem trang trên mayphung.com (Cloudflare Web Analytics) để May biết bài nào được đọc và trang nào tải chậm. Cách đếm này không dùng cookie, không dùng bộ nhớ trình duyệt và không dùng địa chỉ IP để nhận ra bạn; May chỉ thấy số tổng, không thấy từng người.
-- **Resend:** gửi thư tự động (sổ tay, kết quả bài test, link vào học, xác nhận đơn).
+- **Resend:** gửi thư tự động (sổ tay, kết quả bài test, link vào học, xác nhận đơn, thư nhắc mỗi tuần, bài viết và video ba tuần một lần).
 - **Kit:** giữ danh sách email và gửi bản tin.
 - **SePay** và **ngân hàng MB:** nhận tiền và báo giao dịch.
 - **Google:** phông chữ trên mayphung.com tải từ máy chủ Google (nên Google nhận địa chỉ IP của bạn khi bạn mở mayphung.com; yeswithmay.com dùng phông chữ đặt sẵn trên web, không gọi tới Google); video và tài liệu trong phòng học nằm trên Google Drive; thư bạn trả lời May đi về hộp thư Gmail của May.
@@ -88,7 +90,7 @@ Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, bạn có qu
 
 Cách thực hiện:
 
-- **Hủy nhận thư:** bấm link hủy ở cuối bản tin, hoặc trả lời thư với chữ "hủy".
+- **Hủy nhận thư:** bấm link hủy ở cuối thư, hoặc trả lời thư với chữ "hủy". Bấm ngừng ở bất kỳ thư nhắc hay thư ba tuần một lần nào thì cả hai loại đều ngừng; thư về đơn hàng và link vào học vẫn gửi khi cần.
 - **Các yêu cầu khác:** gửi thư về email ở mục 1, từ chính địa chỉ email đang có trong dữ liệu, để May biết đúng là bạn. May xác nhận đã nhận trong 3 ngày làm việc và thực hiện trong thời hạn pháp luật quy định.
 
 Rút lại sự đồng ý không ảnh hưởng tới việc xử lý đã diễn ra trước đó. Thông tin đơn hàng mà pháp luật buộc phải giữ thì May giữ đủ thời hạn rồi mới xoá.

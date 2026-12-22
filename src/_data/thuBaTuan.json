@@ -1,6 +1,6 @@
 {
-  "batMua": false,
-  "batTest": false,
+  "batMua": true,
+  "batTest": true,
   "ngayCach": 21,
   "ngayDauTest": 14,
   "tuNgayTest": "",
@@ -101,9 +101,9 @@
     {
       "bai": "gan-ket, yeu-thuong",
       "tieuDe": "Hiểu nhau khó hơn yêu nhau hả?",
-      "noiDung": "{ten} ơi,\nBạn biết món người ấy thích ăn. Bạn có biết người ấy sợ điều gì không?\nYêu thì có thể bắt đầu từ những điều mình nhìn thấy. Còn hiểu nhau đôi khi là học cách nghe cả điều người kia chưa nói ra, và hỏi thêm thay vì đoán hộ.\n{nut}\nTối nay bạn thử hỏi người ấy một câu chưa hỏi bao giờ ha!",
-      "nutChu": "Xem video này",
-      "link": "https://www.tiktok.com/@may.be.joy/video/7617490854260837652"
+      "noiDung": "{ten} ơi,\nBạn biết món người ấy thích ăn. Bạn có biết người ấy sợ điều gì không?\nYêu thì có thể bắt đầu từ những điều mình nhìn thấy. Còn hiểu nhau đôi khi là học cách nghe cả điều người kia chưa nói ra, và hỏi thêm thay vì đoán hộ.\nMình có viết một bài ngắn về chuyện lắng nghe:\n{nut}\nTối nay bạn thử hỏi người ấy một câu chưa hỏi bao giờ ha!",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/lang-nghe/"
     },
     {
       "bai": "",
