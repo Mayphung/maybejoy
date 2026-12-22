@@ -23,6 +23,8 @@ import phapLy from "../src/_data/phapLy.json";
 import ywm from "../src/_data/ywm.json";
 import site from "../src/_data/site.json";
 import thuDH from "../src/_data/thuDongHanh.json";
+import thuSo from "../src/_data/thuSo.json";
+import thuBT from "../src/_data/thuBaTuan.json";
 
 const SITE = "https://mayphung.com";
 const SITE_YES = ywm.url || "https://yeswithmay.com";
@@ -78,7 +80,7 @@ function qrUrl(so, ma) {
 }
 
 // ---------- gửi email ----------
-async function guiEmail(env, { to, subject, html, replyTo, from }) {
+async function guiEmail(env, { to, subject, html, replyTo, from, headers }) {
   if (!env.RESEND_API_KEY) {
     console.log("Chưa có RESEND_API_KEY, bỏ qua email tới", to, subject);
     return false;
@@ -88,7 +90,7 @@ async function guiEmail(env, { to, subject, html, replyTo, from }) {
     r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: from || env.EMAIL_FROM || FROM, to: [to], subject, html, reply_to: replyTo || env.EMAIL_MAY || undefined }),
+      body: JSON.stringify({ from: from || env.EMAIL_FROM || FROM, to: [to], subject, html, reply_to: replyTo || env.EMAIL_MAY || undefined, headers }),
       signal: AbortSignal.timeout(8000),
     });
   } catch (e) {
@@ -778,6 +780,26 @@ async function quanLy(request, env, url) {
       }
       return Response.redirect(`${url.origin}/quan-ly/?thuThu=${ok}`, 303);
     }
+    const boThu = { "gui-thu-so": "so", "gui-thu-ba-tuan-mua": "mua", "gui-thu-ba-tuan-test": "test" }[body.hanhDong];
+    if (boThu && env.EMAIL_MAY) {
+      // Gửi thử cả bộ vào Gmail của May (không cần bật công tắc)
+      const ds = (boThu === "so" ? thuSo.tuan : thuBT[boThu]) || [];
+      let ok = 0;
+      for (let i = 0; i < ds.length; i++) {
+        if (i) await new Promise((r) => setTimeout(r, 700));
+        const dau = `(Gửi thử ${i + 1}/${ds.length}) `;
+        const gui = boThu === "so"
+          ? guiThuDH(env, SO_PHONG, env.EMAIL_MAY, { ...thuSoDu(ds[i]), tieuDe: dau + ds[i].tieuDe }, true, "Khoa")
+          : guiThuBT(env, env.EMAIL_MAY, ds[i], boThu === "mua" ? "Khoa" : "", dau);
+        if (await gui) ok++;
+      }
+      return Response.redirect(`${url.origin}/quan-ly/?boThu=${boThu}&so=${ok}`, 303);
+    }
+    if (body.hanhDong === "ngung-gui") {
+      const e = String(body.email || "").trim().toLowerCase();
+      if (emailHopLe(e)) await env.DB.put(`huy-thu:${BT_PHONG}:${e}`, "1");
+      return Response.redirect(`${url.origin}/quan-ly/?ngung=${emailHopLe(e) ? 1 : 0}`, 303);
+    }
     if (body.hanhDong === "gui-qua-con-thieu" && banHang.quaTang.link && env.RESEND_API_KEY) {
       for (const e of await chuaNhanQua(env)) {
         if (!(await guiQua(env, e.email))) continue;
@@ -840,6 +862,9 @@ ${thieu.length ? `<p style="color:#A8522B">Máy chủ còn thiếu: ${thieu.join
 <table><tr><th>Lúc</th><th>Mã</th><th>Món</th><th>Email</th><th>Trạng thái</th></tr>${rows || '<tr><td colspan="5">Chưa có đơn nào.</td></tr>'}</table>
 <form method="post"><input type="hidden" name="hanhDong" value="gui-thu-bao-cao"><p>${url.searchParams.get("baoCao") ? "✅ Đã gửi thư báo cáo thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư báo cáo tự gửi mỗi thứ Hai lúc 8 giờ sáng. <button>Gửi thử ngay</button></p></form>
 <form method="post" onsubmit="return confirm('Gửi 8 thư đồng hành thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="gui-thu-thu-dong-hanh"><p>${url.searchParams.get("thuThu") ? "✅ Đã gửi " + esc(url.searchParams.get("thuThu")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}Thư đồng hành cho người mua khóa: ${thuDH.bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử 8 thư vào Gmail của May</button></p></form>
+${[["so", "gui-thu-so", "Thư mỗi tuần cho người mua sổ Căn nhà bên trong", thuSo.bat, thuSo.tuan], ["mua", "gui-thu-ba-tuan-mua", "Thư 3 tuần một lần cho người đã mua khóa hoặc sổ", thuBT.batMua, thuBT.mua], ["test", "gui-thu-ba-tuan-test", "Thư 3 tuần một lần cho người làm bài test", thuBT.batTest, thuBT.test]].map(([ma, hd, ten, bat, ds]) =>
+  `<form method="post" onsubmit="return confirm('Gửi ${ds.length} thư thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="${hd}"><p>${url.searchParams.get("boThu") === ma ? "✅ Đã gửi " + esc(url.searchParams.get("so")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}${ten}: ${bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử ${ds.length} thư vào Gmail của May</button></p></form>`).join("\n")}
+<form method="post"><input type="hidden" name="hanhDong" value="ngung-gui"><p>${url.searchParams.get("ngung") === "1" ? "✅ Đã ngừng gửi cho người này. " : url.searchParams.get("ngung") === "0" ? "Email chưa đúng, May xem lại nhé. " : ""}Có người trả lời "hủy"? Dán email của họ vào đây để ngừng thư 3 tuần: <input type="email" name="email" required style="font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px"> <button>Ngừng gửi</button></p></form>
 <h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin-top:34px">Email đăng ký</h2>
 <p><a href="/quan-ly/email.csv">Tải danh sách email (file CSV, nhập được vào Kit)</a></p>
 ${await (async () => {
@@ -892,7 +917,7 @@ async function linkHuyThu(env, phong, email) {
 }
 async function dungThuDH(env, phong, email, thu, huy, ten = "") {
   const link = await linkPhong(env, phong, email);
-  const noi = String(thu.noiDung || "").replace(/^\{ten\} ơi,/, ten ? `${ten} ơi,` : "Chào bạn,");
+  const noi = String(thu.noiDung || "").replace(/^\{ten\} ơi,/, () => (ten ? `${ten} ơi,` : "Chào bạn,"));
   let noi2 = noi;
   if (noi2.includes("{linkKit}")) noi2 = noi2.replace(/\{linkKit\}/g, `${SITE}/hoc/${phong}/bo-kit/?e=${b64urlText(email.toLowerCase())}&k=${await kyTen(env, phong, email)}`);
   if (noi2.includes("{sotay}")) {
@@ -903,12 +928,13 @@ async function dungThuDH(env, phong, email, thu, huy, ten = "") {
   const [truoc, sau] = noi2.split(/\n?\{nut\}\n?/);
   const nutHtml = nut(link, thu.nutChu || thuDH.nutTuan || "Vào phòng học");
   const than = doan(truoc) + nutHtml + (sau ? doan(sau) : "");
-  const chan = huy ? `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(await linkHuyThu(env, phong, email))}" style="color:${THU.may.phu}">${esc(thuDH.chuHuy || "Không nhận thư nhắc nữa")}</a></p>` : "";
+  const chan = huy ? `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(await linkHuyThu(env, phong, email))}" style="color:${THU.may.phu}">${esc(thu.chuHuy || thuDH.chuHuy || "Không nhận thư nhắc nữa")}</a></p>` : "";
   return khungEmail(than, THU.may, chan);
 }
+const conChuTam = (thu) => /[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\([^)\s]+\)/g, ""));
 async function guiThuDH(env, phong, email, thu, huy = true, ten = "") {
   // Còn ngoặc vuông hay chữ tạm thì không gửi
-  if (/[\[\]]|TODO/.test((String(thu.noiDung || "") + String(thu.tieuDe || "")).replace(/\[[^\]]+\]\([^)\s]+\)/g, ""))) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
+  if (conChuTam(thu)) { console.log("Thư đồng hành còn chữ tạm, chưa gửi"); return false; }
   return guiEmail(env, { to: email, subject: thu.tieuDe, html: await dungThuDH(env, phong, email, thu, huy, ten) });
 }
 const thuDHBiChan = async (env, phong, email) =>
@@ -944,13 +970,17 @@ async function huyThu(request, env, url) {
   let email = "";
   try { email = b64urlDecodeText(url.searchParams.get("e") || ""); } catch { email = ""; }
   const k = url.searchParams.get("k") || "";
-  if (!banHang.phong[p] || !email || !env.TOKEN_SECRET || (await kyTen(env, "huy-thu:" + p, email)) !== k) {
+  const baTuan = p === BT_PHONG;
+  if (!(banHang.phong[p] || baTuan) || !email || !env.TOKEN_SECRET || (await kyTen(env, "huy-thu:" + p, email)) !== k) {
     return html(khungTrang("Thư nhắc", "<h1>Link này chưa đúng</h1><p>Bạn trả lời email của May, May sẽ ngừng gửi giúp bạn nhé.</p>"), 400);
   }
   if (request.method === "POST") {
     await env.DB.put(`huy-thu:${p}:${email.toLowerCase()}`, "1");
-    return html(khungTrang("Thư nhắc", "<h1>May đã ngừng gửi thư nhắc</h1><p>Phòng học của bạn vẫn mở như cũ. Khi nào cần, bạn cứ ghé nhé.</p>"));
+    return html(khungTrang("Thư nhắc", baTuan
+      ? "<h1>May đã ngừng gửi thư</h1><p>Cảm ơn bạn đã đọc thư của May. Khi nào nhớ, bạn cứ ghé mayphung.com chơi nhé.</p>"
+      : "<h1>May đã ngừng gửi thư nhắc</h1><p>Phòng học của bạn vẫn mở như cũ. Khi nào cần, bạn cứ ghé nhé.</p>"));
   }
+  if (baTuan) return html(khungTrang("Thư của May", `<h1>Ngừng nhận thư?</h1><p>May sẽ không gửi bài viết và video cho ${esc(gonEmail(email))} nữa.</p><form method="post"><button>Ừ, ngừng gửi nhé</button></form>`));
   return html(khungTrang("Thư nhắc", `<h1>Ngừng nhận thư nhắc?</h1><p>May sẽ không gửi thư nhắc hằng tuần cho ${esc(gonEmail(email))} nữa. Phòng học của bạn vẫn mở.</p><form method="post"><button>Ừ, ngừng gửi nhé</button></form>`));
 }
 
@@ -996,6 +1026,144 @@ async function chayThuDongHanh(env, bayGio = Date.now()) {
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   return gui;
+}
+
+// ---------- Thư mỗi tuần cho người mua sổ Căn nhà bên trong ----------
+// Công tắc: thuSo.json → "bat". 5 thư, ngày 7, 14, 21, 28, 35, lúc 8 giờ tối. Trạng thái: dh:soi-chieu:<email> = { n, luc } (n: 1 đến 5).
+const SO_PHONG = "soi-chieu";
+const thuSoDu = (thu) => ({ ...thu, nutChu: thuSo.nutTuan, chuHuy: thuSo.chuHuy });
+
+async function chayThuSo(env, bayGio = Date.now(), toiDa = 40) {
+  if (!thuSo.bat || new Date(bayGio + 7 * 3600 * 1000).getUTCHours() !== 20) return 0;
+  const tu = thuSo.tuNgay ? Date.parse(thuSo.tuNgay + "T00:00:00+07:00") : 0;
+  let gui = 0;
+  for (const don of await lietKe(env, "don:")) {
+    if (gui >= toiDa) break;
+    if (don.trangThai !== "da-nhan" || don.phong !== SO_PHONG || !don.nhanLuc || don.nhanLuc < tu || !emailHopLe(don.email)) continue;
+    const ngay = (bayGio - don.nhanLuc) / (NGAY * 1000);
+    const tuan = Math.min(5, Math.floor(ngay / 7));
+    if (tuan < 1 || ngay > 50) continue;
+    const email = don.email.toLowerCase();
+    if (await thuDHBiChan(env, SO_PHONG, email)) continue;
+    const khoa = `dh:${SO_PHONG}:${email}`;
+    const st = (await env.DB.get(khoa, "json")) || { n: 0 };
+    // Người mua từ trước, mới bật thư giữa chừng: hai thư vẫn cách nhau ít nhất 5 ngày rưỡi
+    if (st.n >= tuan || bayGio - (st.luc || 0) < 5.5 * NGAY * 1000) continue;
+    try {
+      if (await guiThuDH(env, SO_PHONG, email, thuSoDu(thuSo.tuan[tuan - 1]), true, don.hoTen || "")) { await env.DB.put(khoa, JSON.stringify({ n: tuan, luc: bayGio })); gui++; }
+    } catch (e) { console.log("Lỗi thư sổ", don.ma, String(e)); }
+  }
+  return gui;
+}
+
+// ---------- Thư 3 tuần một lần: một bài viết hoặc một video ----------
+// Nội dung và công tắc: thuBaTuan.json. "batMua" cho người đã mua khóa hoặc sổ (bắt đầu sau khi hết thư riêng của món đó),
+// "batTest" cho người làm bài test có để lại email. Chạy lúc 7 giờ tối, mỗi ngày tối đa 40 thư, ai chờ lâu nhất gửi trước.
+// Trạng thái: bt:<email> = { luc, da: [mã bài đã gửi] }, metadata { luc }. Mã bài lấy từ link, nên không ai nhận một bài hai lần,
+// kể cả khi người làm test sau này mua hàng. Hết thư thì đứng yên; May thêm thư mới vào danh sách là chạy tiếp.
+// Ngừng nhận: huy-thu:ba-tuan:<email>. Ai đã ngừng nhận thư nhắc, hay bị thu hồi chìa khóa, thì cũng không nhận thư này.
+const BT_PHONG = "ba-tuan";
+const maBaiBT = (thu) => String(thu.link || "").replace(/[?#].*$/, "").split("/").filter(Boolean).pop() || "";
+const thuBTDung = (thu) => /^https:\/\/\S+$/.test(thu.link || "") && !!thu.tieuDe && !!thu.noiDung && !conChuTam(thu);
+const hopBaiTest = (thu, bai) => { const c = String(thu.bai || "").split(",").map((x) => x.trim()).filter(Boolean); return !c.length || c.some((x) => bai.has(x)); };
+
+async function guiThuBT(env, email, thu, ten = "", dau = "") {
+  if (!thuBTDung(thu)) { console.log("Thư 3 tuần thiếu link hoặc còn chữ tạm, chưa gửi", thu.tieuDe); return false; }
+  const huy = await linkHuyThu(env, BT_PHONG, email);
+  const [truoc, sau] = String(thu.noiDung).replace(/^\{ten\} ơi,/, () => (ten ? `${ten} ơi,` : "Chào bạn,")).split(/\n?\{nut\}\n?/);
+  const than = doan(truoc) + nut(thu.link, thu.nutChu || "Đọc bài này") + (sau ? doan(sau) : "");
+  const chan = `<p style="font-size:12px;margin:8px 0 0"><a href="${esc(huy)}" style="color:${THU.may.phu}">${esc(thuBT.chuHuy || "Không nhận thư này nữa")}</a></p>`;
+  return guiEmail(env, {
+    to: email, subject: dau + thu.tieuDe, html: khungEmail(than, THU.may, chan),
+    headers: { "List-Unsubscribe": `<${huy}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+  });
+}
+
+async function khoaKV(env, prefix) {
+  const out = [];
+  let cursor;
+  do {
+    const l = await env.DB.list({ prefix, cursor });
+    out.push(...l.keys);
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  return out;
+}
+
+async function chayThuBaTuan(env, bayGio = Date.now()) {
+  if (!(thuBT.batMua || thuBT.batTest) || new Date(bayGio + 7 * 3600 * 1000).getUTCHours() !== 19) return 0;
+  const MS = NGAY * 1000;
+  const cach = Math.max(14, Number(thuBT.ngayCach) || 21) * MS;
+  const chan = new Set([...(await khoaKV(env, "huy-thu:")), ...(await khoaKV(env, "thu-hoi:"))].map((k) => k.name.split(":").slice(2).join(":").toLowerCase()));
+  const lucBT = new Map((await khoaKV(env, "bt:")).map((k) => [k.name.slice(3), k.metadata?.luc || 0]));
+
+  // Người mua: chỉ khi mọi chuỗi thư riêng của họ đã xong (đủ 5 thư tuần, hoặc đã quá 50 ngày từ lúc mua)
+  const mua = new Map();
+  for (const don of await lietKe(env, "don:")) {
+    if (don.trangThai !== "da-nhan" || ![TD_PHONG, SO_PHONG].includes(don.phong) || !emailHopLe(don.email)) continue;
+    const email = don.email.toLowerCase();
+    const m = mua.get(email) || { ten: "", don: [] };
+    if (don.hoTen) m.ten = don.hoTen;
+    m.don.push(don);
+    mua.set(email, m);
+  }
+  const cho = [];
+  if (thuBT.batMua) for (const [email, m] of mua) {
+    if (chan.has(email) || (lucBT.get(email) || 0) + cach - MS / 12 > bayGio) continue;
+    let xong = true, moc = lucBT.get(email) || 0;
+    for (const don of m.don) {
+      const st = (await env.DB.get(`dh:${don.phong}:${email}`, "json")) || { n: 0, luc: 0 };
+      if (st.n < 5 && bayGio - (don.nhanLuc || 0) <= 50 * MS) { xong = false; break; }
+      moc = Math.max(moc, st.luc || 0);
+    }
+    if (xong && moc + cach - MS / 12 <= bayGio) cho.push({ email, ten: m.ten, tu: moc + cach, ds: thuBT.mua || [] });
+  }
+
+  // Người làm test: thư đầu sau bài test gần nhất ít nhất 14 ngày. Ai đã mua thì theo danh sách người mua
+  if (thuBT.batTest) {
+    const tuTest = thuBT.tuNgayTest ? Date.parse(thuBT.tuNgayTest + "T00:00:00+07:00") : 0;
+    const nguoi = new Map();
+    for (const x of await dsLienHe(env, 100000)) {
+      const email = String(x.email || "").toLowerCase();
+      if (!emailHopLe(email) || mua.has(email) || chan.has(email) || x.luc < tuTest) continue;
+      const n = nguoi.get(email) || { luc: 0, bai: new Set() };
+      n.luc = Math.max(n.luc, x.luc || 0);
+      n.bai.add(x.bai);
+      nguoi.set(email, n);
+    }
+    for (const [email, n] of nguoi) {
+      const tu = Math.max(n.luc + (Number(thuBT.ngayDauTest) || 14) * MS, lucBT.has(email) ? lucBT.get(email) + cach : 0);
+      if (tu - MS / 12 <= bayGio) cho.push({ email, ten: "", tu, ds: (thuBT.test || []).filter((t) => hopBaiTest(t, n.bai)) });
+    }
+  }
+
+  let gui = 0, loi = 0;
+  for (const c of cho.sort((a, b) => a.tu - b.tu)) {
+    if (gui >= 40 || loi >= 3) break;
+    const khoa = `bt:${c.email}`;
+    const cu = await env.DB.get(khoa, "json");
+    const da = cu?.da || [];
+    const thu = c.ds.find((t) => thuBTDung(t) && !da.includes(maBaiBT(t)));
+    if (!thu) continue;
+    if (gui || loi) await new Promise((r) => setTimeout(r, 600));
+    // Ghi trước rồi mới gửi: nếu kho dữ liệu hết lượt ghi thì dừng luôn, không ai bị nhận trùng thư
+    await env.DB.put(khoa, JSON.stringify({ luc: bayGio, da: [...da, maBaiBT(thu)] }), { metadata: { luc: bayGio } });
+    let ok = false;
+    try { ok = await guiThuBT(env, c.email, thu, c.ten); } catch (e) { console.log("Lỗi thư 3 tuần", String(e)); }
+    if (ok) { gui++; continue; }
+    loi++;
+    if (cu) await env.DB.put(khoa, JSON.stringify(cu), { metadata: { luc: cu.luc } });
+    else await env.DB.delete(khoa);
+  }
+  return gui;
+}
+
+// Mỗi giờ chạy một lần. Thư tuần của khóa và của sổ dùng chung giới hạn 40 thư mỗi lần
+async function chayThuTuDong(env, bayGio = Date.now()) {
+  let daGui = 0;
+  try { daGui = await chayThuDongHanh(env, bayGio); } catch (e) { console.log("Lỗi thư đồng hành", String(e)); }
+  try { await chayThuSo(env, bayGio, 40 - daGui); } catch (e) { console.log("Lỗi thư sổ", String(e)); }
+  try { await chayThuBaTuan(env, bayGio); } catch (e) { console.log("Lỗi thư 3 tuần", String(e)); }
 }
 
 // ---------- Thư báo cáo mỗi thứ Hai (Cloudflare tự chạy theo lịch trong wrangler.jsonc) ----------
@@ -1112,7 +1280,7 @@ async function trangYes(request, env, url) {
 export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "0 1 * * 1") ctx.waitUntil(guiBaoCaoTuan(env));
-    else ctx.waitUntil(chayThuDongHanh(env).catch((e) => console.log("Lỗi thư đồng hành", String(e))));
+    else ctx.waitUntil(chayThuTuDong(env));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);

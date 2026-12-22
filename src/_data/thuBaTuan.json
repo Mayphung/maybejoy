@@ -1,0 +1,144 @@
+{
+  "batMua": false,
+  "batTest": false,
+  "ngayCach": 21,
+  "ngayDauTest": 14,
+  "tuNgayTest": "",
+  "chuHuy": "Bạn không muốn nhận thư này nữa? Bấm vào đây, May sẽ ngừng gửi.",
+  "mua": [
+    {
+      "tieuDe": "Ai đón bạn lúc trời mưa?",
+      "noiDung": "{ten} ơi,\nBạn có từng mong ai đó tự nhiên xuất hiện đúng lúc mình cần nhất không?\nMình từng mong vậy lâu lắm. Rồi mình nghĩ tới chuyện đi đón con: trời nắng hay mưa, tới giờ là phải có mặt thôi. Với con thì mình làm được. Còn với chính mình thì sao ta?\nMình viết bài này về chuyện tập có mặt cho chính mình. Hôm nào lỡ quên thì mai quay lại đón tiếp.\n{nut}\nHôm nay bạn đã ghé đón mình chưa?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/co-mat-cho-chinh-minh/"
+    },
+    {
+      "tieuDe": "30 anh giọt sơn và một bài học năm 19 tuổi",
+      "noiDung": "{ten} ơi,\nBạn có bao giờ nói một câu hoàn toàn đúng, mà người nghe lại giận không?\nNăm 19 tuổi, mình phụ một buổi chụp hình quảng cáo sơn, việc của mình là nhờ 30 anh mặc đồ giọt sơn xếp hàng lại. Mấy anh chọc mình quá trời. Chuyện sau đó dạy mình một điều tới giờ vẫn dùng: người ta thường phản ứng với cách mình nói, trước khi kịp nghe mình nói gì.\n{nut}\nTrước khi nói một chuyện khó, mình hay tự hỏi: mình muốn người kia cảm thấy thế nào sau câu này? Bạn thử hỏi một lần xem có khác không ha!",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/noi-sao-hon-noi-gi/"
+    },
+    {
+      "tieuDe": "Hôm nay bạn định làm mấy việc cùng lúc?",
+      "noiDung": "{ten} ơi,\nBạn đang đọc thư này trong lúc làm việc gì khác đúng không? 😄\nMình cũng vậy hoài. Cho tới khi sức khỏe bắt mình chậm lại, và mình học một chuyện mà ở tuổi 42 mới chịu học: không làm hết một lúc được. Chọn một thứ thôi. Đi bộ. Uống nước. Ngủ.\nMình kể lại trong bài này, ngắn thôi:\n{nut}\nNếu hôm nay chỉ được chọn một việc cho mình, bạn chọn việc nào?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/one-thing-at-a-time/"
+    },
+    {
+      "tieuDe": "\"Cảm ơn bạn, nhưng tuần này mình không đi được\"",
+      "noiDung": "{ten} ơi,\nLần gần nhất bạn gật đầu, rồi về nhà tiếc hùi hụi là lúc nào?\nMình từng sợ nói không lắm. Sợ người ta buồn, sợ người ta nghĩ mình chảnh. Cho tới khi mình để ý: một ngày có 24 tiếng, gật đầu với việc này là đang lắc đầu với một việc khác, có khi là giấc ngủ của chính mình.\nTrong bài có 2 bước để từ chối mà không cần bịa lý do, cũng không cần giải thích dài dòng.\n{nut}\nTuần này có lời mời nào bạn muốn thử không?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/2-buoc-don-gian-de-tu-choi-lich-thiep/"
+    },
+    {
+      "tieuDe": "Mình sai ở đâu, và không sai ở đâu?",
+      "noiDung": "{ten} ơi,\nKhi có chuyện không vui, câu đầu tiên trong đầu bạn có phải là \"tại mình dở\" không?\nCâu đó nghe như đang nhận trách nhiệm, mà thật ra nó rộng quá, chẳng chỉ cho mình được phải sửa cái gì. Mình đang tập đổi nó thành một câu khác: \"Phần của mình là...\"\nNói vậy thì phần nào của mình mình nhận, phần nào không phải thì thôi.\n{nut}\nBạn thử với một chuyện tuần này nha. Phần của bạn là gì?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/khi-minh-hay-do-loi-cho-chinh-minh-va-hoc-cach-nhin-lai-cho-dung/"
+    },
+    {
+      "tieuDe": "Bạn có hay... khuyên không?",
+      "noiDung": "{ten} ơi,\nCó ai đó than thở là mình ngứa miệng muốn khuyên liền. Khó nhịn lắm luôn á.\nMà lời khuyên của mình đúng là đúng trong cuộc đời mình, còn cuộc đời người ta có những góc mình đâu thấy hết. Nhiều khi ngồi nghe thôi đã giúp được nhiều rồi.\nMình viết bài này để tự nhắc cái miệng của mình:\n{nut}\nLần tới có người kể chuyện, bạn thử chỉ hỏi \"rồi sao nữa?\" xem ha!",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/dua-ra-loi-khuyen-la-viec-vo-ich-nhat/"
+    },
+    {
+      "tieuDe": "Người trúng số và người chăm chỉ, bạn chọn ai?",
+      "noiDung": "{ten} ơi,\nNếu được chọn, bạn muốn trúng số hay muốn siêng?\nỪ thì ai mà chẳng muốn trúng số. Nhưng chờ hoài chưa thấy, nên mình viết bài này về lựa chọn còn lại: một thói quen, nhỏ tới mức hôm mệt nhất cũng làm được.\n{nut}\nBước nhỏ nhất bạn làm được ngay tối nay là gì? Nhỏ nữa đi. Nhỏ nữa. Đó, cái đó đó 😄",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/suc-manh-cua-buoc-chan-nho-moi-ngay/"
+    },
+    {
+      "tieuDe": "Có ai từng thấy bạn lúc luộm thuộm nhất chưa?",
+      "noiDung": "{ten} ơi,\nNhà có khách, bạn có gom hết đồ bừa bộn nhét vô một phòng rồi đóng cửa lại không?\nVới người mình thương, nhiều khi tụi mình cũng vậy. Chỗ gọn gàng thì mời vào, chỗ lộn xộn thì khóa kỹ. Mình từng ráng \"diễn\" hoàn hảo rồi, mệt lắm mà vẫn trật hoài.\nBài này mình viết về một câu nói mình thấy lãng mạn nhất nhì từng nghe: hãy cho chị thấy em lúc chưa hoàn hảo.\n{nut}\nAi là người bạn dám mở căn phòng đó cho xem? Nhắn họ một câu cảm ơn tối nay nha.",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/hay-cho-chi-thay-em-luc-chua-hoan-hao/"
+    }
+  ],
+  "test": [
+    {
+      "bai": "gan-ket",
+      "tieuDe": "Một người muốn nói, một người chỉ muốn im",
+      "noiDung": "{ten} ơi,\nLúc căng thẳng, bạn cần được hỏi han hay cần được để yên?\nCòn người thương của bạn thì sao?\nNhiều cặp vướng đúng chỗ này. Một người cần nói chuyện, cần được ôm. Người kia cần im lặng để nghĩ. Rồi người này tưởng mình bị bỏ rơi, trong khi người kia nghĩ mình đang làm đúng.\nMình có quay một video ngắn về chuyện đó:\n{nut}\nTối nay bạn hỏi người ấy thử: \"Lúc căng thẳng, anh/em muốn mình làm gì?\" Có khi câu trả lời khác xa bạn đoán đó.",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7615637979985448212"
+    },
+    {
+      "bai": "cang-thang",
+      "tieuDe": "4 bước cho lúc sắp nổ tung",
+      "noiDung": "{ten} ơi,\nLúc căng quá, bạn có kịp nhớ ra mình định bình tĩnh không? 😄\nMình thì hay nhớ ra... sau khi đã lỡ. Nên mình gom lại còn 4 bước cho dễ thuộc: đặt tên cho cảm xúc, hít thở, dừng lại chưa phản ứng, rồi chọn không tua lại chuyện đó thêm lần nữa.\n{nut}\nBạn thử bước 1 ngay bây giờ nha: cảm giác của bạn lúc này tên gì?",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7585236835111095572"
+    },
+    {
+      "bai": "yeu-thuong",
+      "tieuDe": "Yêu nhau mà sao cứ lệch sóng?",
+      "noiDung": "{ten} ơi,\nCó khi nào bạn thương người ta hết lòng, mà người ta vẫn nói \"em/anh có quan tâm gì đâu\" không?\nCó thể hai người đang nói hai ngôn ngữ khác nhau. Bạn rửa chén cả tuần, còn người kia chỉ chờ một câu khen.\nBạn biết kiểu của mình qua bài test rồi. Video này nói về cả 5 kiểu, xem chung với người ấy rồi đoán kiểu của nhau cũng vui:\n{nut}\nĐoán trật thì cười thôi, đừng giận nha!",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7563299680130534677"
+    },
+    {
+      "bai": "gan-ket, cang-thang",
+      "tieuDe": "Hủy hẹn có một bữa, mà sao giận dữ vậy?",
+      "noiDung": "{ten} ơi,\nBạn có từng nổi giận vì một chuyện nhỏ, rồi tự hỏi sao mình giận dữ vậy không?\nNgày xưa yêu đương, người ta đột ngột hủy hẹn là mình điên lắm. Sau này nhìn kỹ lại, dưới cơn giận đó là một nỗi sợ: sợ bị bỏ rơi.\nMình kể lại trong bài này, kèm mấy bước để thử khi cảm xúc ập tới:\n{nut}\nLần tới thấy mình phản ứng hơi quá so với chuyện đang xảy ra, bạn thử hỏi: mình đang sợ điều gì ta?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/lam-sao-khi-cam-xuc-bi-kich-thich/"
+    },
+    {
+      "bai": "yeu-thuong",
+      "tieuDe": "Ôm bao lâu thì đủ?",
+      "noiDung": "{ten} ơi,\nLần gần nhất bạn ôm ai đó lâu hơn ba giây là khi nào?\nÔm chào thì nhanh lắm, vỗ vỗ lưng hai cái là xong. Mình thích kiểu ôm khác: đứng yên, hít một hơi sâu, và chưa ai vội buông.\nTrong bài có mấy mẹo ôm tan chảy của mình:\n{nut}\nTối nay bạn thử một cái thật chậm nha. Không có ai ở cạnh thì tự ôm mình cũng tính.",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/5-suc-manh-ky-dieu-cua-mot-cai-om/"
+    },
+    {
+      "bai": "cang-thang",
+      "tieuDe": "Nghỉ một chút mà thấy có lỗi là sao ta?",
+      "noiDung": "{ten} ơi,\nBạn có hay nằm nghỉ mà trong đầu vẫn chạy danh sách việc chưa làm không?\nNgười thì mệt rã, mà cứ ngồi yên là thấy mình vô dụng. Mình có quay một video ngắn về cái bẫy đó:\n{nut}\nXem xong, bạn cho mình nghỉ thêm 5 phút nữa nha. Danh sách việc không chạy đi đâu đâu.",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7622329336879664405"
+    },
+    {
+      "bai": "gan-ket, yeu-thuong",
+      "tieuDe": "Hiểu nhau khó hơn yêu nhau hả?",
+      "noiDung": "{ten} ơi,\nBạn biết món người ấy thích ăn. Bạn có biết người ấy sợ điều gì không?\nYêu thì tới nhanh lắm, còn hiểu nhau thì phải học từ từ. Học cả những lúc vui, lẫn những chỗ người ta từng đau.\n{nut}\nTối nay bạn thử hỏi người ấy một câu chưa hỏi bao giờ ha!",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7617490854260837652"
+    },
+    {
+      "bai": "",
+      "tieuDe": "Tốt bụng, hay là đang sợ?",
+      "noiDung": "{ten} ơi,\nLần gần nhất bạn nói \"sao cũng được\" mà trong lòng không được chút nào là khi nào?\nCó lúc mình chiều người ta vì thương. Cũng có lúc mình gật đầu chỉ vì sợ người ta phiền, sợ người ta đi mất.\nVideo này có 6 dấu hiệu để bạn soi thử, xem cho vui thôi nha, không phải để chẩn đoán gì đâu:\n{nut}\nBạn trúng mấy dấu? Trả lời thư này kể mình nghe với.",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7588186052536323348"
+    },
+    {
+      "bai": "gan-ket, yeu-thuong",
+      "tieuDe": "Bạn đang ở kiểu căng thẳng nào?",
+      "noiDung": "{ten} ơi,\nLúc căng thẳng, bạn nổi nóng, đứng hình, hay lao vào sửa hết mọi thứ?\nMình có một video về 5 ngôn ngữ căng thẳng. Xem để nhận ra mình, rồi để ý người ở cạnh mình luôn. Có khi họ lạnh lùng vậy thôi, thật ra đang căng muốn xỉu.\n{nut}\nMuốn biết rõ hơn về mình, bạn làm thử [bài test căng thẳng](https://mayphung.com/kiem-tra/cang-thang/) nha. Miễn phí, mấy phút là xong.",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7577102172509293845"
+    },
+    {
+      "bai": "",
+      "tieuDe": "Bà giám thị trong đầu bạn hôm nay nói gì?",
+      "noiDung": "{ten} ơi,\nCon làm đổ ly nước cam, mình nói \"không sao, lau là xong\". Mình làm đổ ly cà phê thì trong đầu có người la um lên.\nBạn có người đó trong đầu không? Mình gọi là bà giám thị. Già, khó tính, và đi làm không nghỉ ngày nào.\n{nut}\nLần tới bà ấy lên tiếng, bạn thử hỏi: nếu bạn thân mình làm đổ ly này, mình sẽ nói gì với nó?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/tu-chi-trich-ban-than-tu-te-voi-minh-sao-kho-ghe/"
+    },
+    {
+      "bai": "",
+      "tieuDe": "\"Lười\" hay là đang ngán?",
+      "noiDung": "{ten} ơi,\nViệc gì bạn đã dời sang \"mai\" nhiều lần nhất tháng này?\nTrong khoản trì hoãn, mình là chúa tể. Nên mình đi học cách trị, thử trên chính mình rồi viết lại. Cái mình dùng nhiều nhất là bẻ việc ra nhỏ xíu, xong một miếng thì tự khen một cái.\n{nut}\nMiếng đầu tiên của việc đó nhỏ cỡ nào thì bạn chịu làm tối nay?",
+      "nutChu": "Đọc bài này",
+      "link": "https://mayphung.com/viet/chua-tri-tri-hoan-thay-luoi-bang-yeu/"
+    },
+    {
+      "bai": "",
+      "tieuDe": "Chọn A hay chọn B đây trời?",
+      "noiDung": "{ten} ơi,\nCó chuyện gì bạn cứ nghĩ tới nghĩ lui mà chưa quyết được không?\nĐi học thì được dạy đủ thứ, mà hình như chẳng ai dạy mình cách quyết định. Mình có một video nói về chuyện đó:\n{nut}\nMuốn đọc kỹ hơn thì mình có viết [một bài dài](https://mayphung.com/viet/ra-quyet-dinh-de-minh-khong-hoi-han/), trong đó có quy tắc 10-10-10: quyết định này ảnh hưởng tới mình ra sao sau 10 phút, 10 tháng, 10 năm.",
+      "nutChu": "Xem video này",
+      "link": "https://www.tiktok.com/@may.be.joy/video/7560733880198663431"
+    }
+  ]
+}

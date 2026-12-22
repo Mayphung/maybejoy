@@ -192,6 +192,15 @@ export function kiemTraKetQua(thuMuc = path.join(GOC, "_site")) {
       if (/bit by bit/i.test(chu)) loi.push(`${ten}: trang yeswithmay lẫn chữ "bit by bit" của mayphung.com.`);
     }
   }
+  // Thư 3 tuần một lần: đủ tiêu đề, đúng mã bài test, và link tới mayphung.com phải mở được (bài đổi tiêu đề là link đổi theo)
+  const thuBT = json("src/_data/thuBaTuan.json");
+  const maTest = new Set((json("src/_data/kiemTra.json").bai || []).map((b) => b.ma));
+  for (const [ten, ds] of [["người đã mua", thuBT.mua], ["người làm test", thuBT.test]]) for (const t of ds || []) {
+    const goi = `✉️ Thư 3 tuần một lần (${ten}), thư "${t.tieuDe || "chưa có tiêu đề"}"`;
+    if (!t.tieuDe || !t.noiDung || !/^https:\/\/\S+$/.test(t.link || "")) loi.push(`${goi}: thiếu tiêu đề, nội dung hoặc link https://.`);
+    for (const m of String(t.bai || "").split(",").map((x) => x.trim()).filter(Boolean)) if (!maTest.has(m)) loi.push(`${goi}: không có bài test "${m}".`);
+    for (const k of `${t.link} ${t.noiDung}`.matchAll(/https:\/\/mayphung\.com(\/[^\s)?#]*)/g)) if (!fs.existsSync(path.join(thuMuc, k[1], k[1].endsWith("/") ? "index.html" : ""))) loi.push(`${goi}: link ${k[0]} không mở được. Mở bài trên web rồi chép lại link.`);
+  }
   // Giá khoá học trên trang bán và thẻ Ở xưởng May phải khớp giá thu tiền
   const kd = (banHang.sanPham || []).find((s) => s.ma === "emotion-course");
   if (kd) {

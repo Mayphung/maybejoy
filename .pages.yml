@@ -566,6 +566,57 @@ content:
           - { name: nutChu, label: "Chữ trên nút", type: string }
           - { name: noiDung, label: "Nội dung ('{nut}' = chỗ đặt nút)", type: text }
 
+  - name: thu-so
+    label: "✉️ Thư cho người mua sổ Căn nhà bên trong (gửi tự động, 5 tuần, mỗi tuần một thư)"
+    type: file
+    path: src/_data/thuSo.json
+    format: json
+    fields:
+      - { name: bat, label: "Bật gửi thư tự động (tắt thì không gửi gì)", type: boolean }
+      - { name: tuNgay, label: "Chỉ gửi cho người mua từ ngày này trở đi (viết dạng 2026-12-22; để trống = gửi cho cả người đã mua)", type: string }
+      - { name: nutTuan, label: "Chữ trên nút mở sổ", type: string }
+      - { name: chuHuy, label: "Dòng nhỏ cuối thư: bấm để không nhận thư nhắc nữa", type: string }
+      - name: tuan
+        label: "Thư mỗi tuần (thứ tự: ngày 7, 14, 21, 28, 35. Đừng thêm bớt dòng)"
+        type: object
+        list: true
+        fields:
+          - { name: ngay, label: "Gửi sau ngày mua (đừng đổi)", type: number }
+          - { name: tieuDe, label: "Tiêu đề", type: string }
+          - { name: noiDung, label: "Nội dung. '{ten} ơi,' tự đổi thành tên người mua (không có tên thì thành 'Chào bạn,'). '{nut}' = chỗ đặt nút. Dòng bắt đầu bằng '- ' thành gạch đầu dòng. Lời ký web tự thêm", type: text }
+
+  - name: thu-ba-tuan
+    label: "✉️ Thư 3 tuần một lần (gửi tự động: bài viết hoặc video)"
+    type: file
+    path: src/_data/thuBaTuan.json
+    format: json
+    fields:
+      - { name: batMua, label: "Bật cho người đã mua khóa hoặc sổ (bắt đầu 3 tuần sau khi hết thư riêng)", type: boolean }
+      - { name: batTest, label: "Bật cho người làm bài test có để lại email", type: boolean }
+      - { name: ngayCach, label: "Cách nhau bao nhiêu ngày (ít nhất 14)", type: number }
+      - { name: ngayDauTest, label: "Người làm test: thư đầu tiên sau bài test bao nhiêu ngày", type: number }
+      - { name: tuNgayTest, label: "Chỉ gửi cho người làm test từ ngày này trở đi (viết dạng 2026-12-22; để trống = gửi cho cả người đã làm trước đó)", type: string }
+      - { name: chuHuy, label: "Dòng nhỏ cuối thư: bấm để không nhận nữa", type: string }
+      - name: mua
+        label: "Thư cho người đã mua (gửi theo thứ tự từ trên xuống. Thêm thư mới thì thêm ở cuối)"
+        type: object
+        list: true
+        fields:
+          - { name: tieuDe, label: "Tiêu đề", type: string }
+          - { name: noiDung, label: "Nội dung ('{ten} ơi,' = tên người nhận, '{nut}' = chỗ đặt nút)", type: text }
+          - { name: nutChu, label: "Chữ trên nút", type: string }
+          - { name: link, label: "Link bài viết hoặc video (https://...)", type: string }
+      - name: test
+        label: "Thư cho người làm bài test (gửi theo thứ tự từ trên xuống. Thêm thư mới thì thêm ở cuối)"
+        type: object
+        list: true
+        fields:
+          - { name: bai, label: "Dành cho bài test nào: gan-ket, cang-thang, yeu-thuong (cách nhau bằng dấu phẩy; để trống = ai cũng nhận)", type: string }
+          - { name: tieuDe, label: "Tiêu đề", type: string }
+          - { name: noiDung, label: "Nội dung ('{ten} ơi,' thành 'Chào bạn,', '{nut}' = chỗ đặt nút)", type: text }
+          - { name: nutChu, label: "Chữ trên nút", type: string }
+          - { name: link, label: "Link bài viết hoặc video (https://...)", type: string }
+
   - name: bo-kit
     label: "🧰 Bộ kit sau khóa học (trang riêng cho người học: /hoc/emotion-course/bo-kit/)"
     type: file
