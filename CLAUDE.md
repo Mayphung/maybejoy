@@ -40,5 +40,5 @@ Chạy tay: `npm run kiem-tra`. Thêm quy tắc mới vào file này khi May s�
 - `src/_data/*.json`: chữ và cài đặt (site, trangChu, banHang, khoangDung, kiemTra, xuong, phapLy…).
 - `src/bai-viet/`, `src/nhat-ky/`: bài dài và trang ngắn.
 - `worker/index.js`: đăng ký email, đơn hàng, SePay, phòng học `/hoc/`, bài test `/api/kiem-tra`, trang quản lý `/quan-ly/`, thư báo cáo tuần (cron trong `wrangler.jsonc`, 8 giờ sáng thứ Hai giờ Việt Nam).
-- Thư tự động (worker, chạy mỗi giờ): `thuDongHanh.json` (người mua khoá), `thuSo.json` (người mua sổ, 5 tuần), `thuBaTuan.json` (3 tuần một lần: `mua` cho người đã mua sau khi hết thư riêng, `test` cho người làm bài test). Mỗi file có công tắc riêng. Bật thư mới thì chính sách bảo mật phải nói tới thư đó.
+- Thư tự động (worker, chạy mỗi giờ): `thuDongHanh.json` (người mua khoá), `thuSo.json` (người mua sổ, 5 tuần), `thuBaTuan.json` (3 tuần một lần: `mua` cho người đã mua sau khi hết thư riêng, `test` cho người làm bài test). Mỗi file có công tắc riêng. Bật thư mới thì chính sách bảo mật phải nói tới thư đó. Quy tắc chung: mỗi người tối đa một thư tự động trong 48 giờ; ngừng nhận một loại là ngừng hết (trừ thư đơn hàng); người mua chỉ nhận thư 3 tuần khi đã đồng ý (`dongYNhanThu`).
 - Sổ tay đầy đủ cho May: https://claude.ai/artifact/TptLkHNpwFZjLnDyDgb5Ws

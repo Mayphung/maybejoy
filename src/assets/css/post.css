@@ -39,6 +39,8 @@ body.p-post,body.p-page{background:var(--cream)}
 .co-email{display:block;font-size:14px;color:var(--burgundy);font-weight:500}
 .co-email input{display:block;width:100%;margin-top:8px;padding:12px 4px;font:inherit;font-size:17px;border:0;border-bottom:2px solid var(--charcoal);background:transparent;color:var(--charcoal)}
 .co-note{font-size:14px;color:#7A6C64;margin:12px 0 22px}
+.co-nhan{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.co-nhan input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--burgundy)}
 .co-ma{letter-spacing:1px;color:var(--burgundy)}
 .co-wait{font-size:22px;color:var(--terracotta-dark);text-align:center}
 .co-wait .dots{display:inline-block;animation:coBlink 1.4s infinite}

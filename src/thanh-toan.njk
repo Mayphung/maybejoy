@@ -43,6 +43,8 @@ navKey: o-xuong-may
     </label>{% endif %}
     <p class="co-note">{{ T.ghiChuEmail }}</p>
     {% if T.dongY %}<p class="co-note">{{ T.dongY }} <a href="/dieu-khoan/">{{ site.chu.dieuKhoan or "Điều khoản" }}</a> và <a href="/chinh-sach-bao-mat/">{{ site.chu.chinhSach or "Chính sách bảo mật" }}</a>.</p>{% endif %}
+    {# Ô xin gửi bài viết: chỉ hiện khi thư 3 tuần cho người mua đang bật. Không đánh dấu sẵn #}
+    {% if thuBaTuan.batMua and T.nhanThu %}<label class="co-note co-nhan" for="tt-nhan"><input id="tt-nhan" type="checkbox" name="nhanThu"> <span>{{ T.nhanThu }}</span></label>{% endif %}
     <button class="btn" type="submit">{{ T.nutTiep }}</button>
     <div class="form-msg" id="tt-msg" aria-live="polite"></div>
   </form>

@@ -351,7 +351,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.textContent = 'Email chưa đúng, bạn xem lại giúp May nhé.'; return; }
       var btn = tt.querySelector('button[type=submit]');
       btn.disabled = true; m.textContent = '';
-      fetch('/api/don', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, hoTen: (document.getElementById('tt-ten') || {}).value || '', sp: sp, nguon: nguon() }) })
+      fetch('/api/don', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, hoTen: (document.getElementById('tt-ten') || {}).value || '', nhanThu: !!(document.getElementById('tt-nhan') || {}).checked, sp: sp, nguon: nguon() }) })
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (!r.ok) throw new Error(r.loi || '');

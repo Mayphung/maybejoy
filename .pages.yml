@@ -583,7 +583,7 @@ content:
         fields:
           - { name: ngay, label: "Gửi sau ngày mua (đừng đổi)", type: number }
           - { name: tieuDe, label: "Tiêu đề", type: string }
-          - { name: noiDung, label: "Nội dung. '{ten} ơi,' tự đổi thành tên người mua (không có tên thì thành 'Chào bạn,'). '{nut}' = chỗ đặt nút. Dòng bắt đầu bằng '- ' thành gạch đầu dòng. Lời ký web tự thêm", type: text }
+          - { name: noiDung, label: "Nội dung. '{ten} ơi,' tự đổi thành tên người mua (không có tên thì thành 'Chào bạn,'). '{nut}' = chỗ đặt nút. Dòng bắt đầu bằng '- ' thành gạch đầu dòng. Dòng '{daNhan}' chỉ hiện với người đã đồng ý nhận thư 3 tuần, dòng '{moiNhan}' chỉ hiện với người chưa. Lời ký web tự thêm", type: text }
 
   - name: thu-ba-tuan
     label: "✉️ Thư 3 tuần một lần (gửi tự động: bài viết hoặc video)"
@@ -700,6 +700,7 @@ content:
           - { name: tenMo, label: "Chữ mờ trong ô tên", type: string }
           - { name: ghiChuEmail, label: "Ghi chú dưới ô email", type: text }
           - { name: dongY, label: "Câu đồng ý trước link Điều khoản và Chính sách bảo mật", type: string }
+          - { name: nhanThu, label: "Ô xin gửi bài viết 3 tuần một lần (chỉ hiện khi thư 3 tuần cho người mua đang bật)", type: string }
           - { name: nutTiep, label: "Nút tiếp tục", type: string }
           - { name: buoc1, label: "Bước 1", type: text }
           - { name: buoc2, label: "Bước 2 (mã đơn hiện sau câu này)", type: string }
