@@ -11,6 +11,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   // Sổ tay thực hành của khóa học: nằm trong phòng học nên chỉ mở được khi có chìa khóa
   eleventyConfig.addPassthroughCopy({ "src/tai-lieu/so-tay-thuc-hanh-om-ap-cam-xuc.pdf": "hoc/emotion-course/so-tay-thuc-hanh.pdf" });
+  // Sổ viết 5 tuần Căn nhà bên trong: cũng nằm trong phòng học, mở bằng chìa khóa
+  eleventyConfig.addPassthroughCopy({ "src/tai-lieu/can-nha-ben-trong.pdf": "hoc/soi-chieu/can-nha-ben-trong.pdf" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
