@@ -774,10 +774,11 @@ async function quanLy(request, env, url) {
     if (body.hanhDong === "gui-thu-thu-dong-hanh" && env.EMAIL_MAY) {
       // Gửi thử cả 7 thư vào Gmail của May (không cần bật công tắc), cách nhau chút để Resend không chặn
       const ds = [thuDH.thuA, ...thuDH.tuan, thuDH.thuZ, thuDH.thuZ2].filter(Boolean);
+      const tenMay = await tenGuiThu(env);
       let ok = 0;
       for (let i = 0; i < ds.length; i++) {
         if (i) await new Promise((r) => setTimeout(r, 700));
-        if (await guiEmail(env, { to: env.EMAIL_MAY, subject: `(Gửi thử ${i + 1}/${ds.length}) ${ds[i].tieuDe}`, html: await dungThuDH(env, TD_PHONG, env.EMAIL_MAY, ds[i], i < ds.length - 1, "Khoa") })) ok++;
+        if (await guiEmail(env, { to: env.EMAIL_MAY, subject: `(Gửi thử ${i + 1}/${ds.length}) ${ds[i].tieuDe}`, html: await dungThuDH(env, TD_PHONG, env.EMAIL_MAY, ds[i], i < ds.length - 1, tenMay) })) ok++;
       }
       return Response.redirect(`${url.origin}/quan-ly/?thuThu=${ok}`, 303);
     }
@@ -1204,18 +1205,21 @@ async function chayThuBaTuan(env, bayGio = Date.now()) {
 }
 
 // Gửi thử một bộ thư ("so", "mua", "test") vào Gmail của May, không cần bật công tắc
+// Thư thử xưng đúng tên May đã điền khi đặt mua, giống hệt thư thật; chưa có tên thì "Chào bạn,"
+const tenGuiThu = async (env) => (await env.DB.get(`goi:${String(env.EMAIL_MAY || "").toLowerCase()}`)) || "";
 async function guiThuBo(env, bo) {
   const may = String(env.EMAIL_MAY || "").toLowerCase();
   if (!may) return 0;
   const ds = (bo === "so" ? thuSo.tuan : thuBT[bo]) || [];
+  const tenMay = await tenGuiThu(env);
   let ok = 0;
   for (let i = 0; i < ds.length; i++) {
     if (i) await new Promise((r) => setTimeout(r, 700));
     const dau = `(Gửi thử ${{ so: "sổ", mua: "khách", test: "test" }[bo]} ${i + 1}/${ds.length}) `;
     try {
       const gui = bo === "so"
-        ? await guiThuDH(env, SO_PHONG, may, { ...(await dienMoiNhan(env, thuSoDu(ds[i]), may, false, true)), tieuDe: dau + ds[i].tieuDe }, true, "Khoa")
-        : await guiThuBT(env, may, ds[i], bo === "mua" ? "Khoa" : "", dau);
+        ? await guiThuDH(env, SO_PHONG, may, { ...(await dienMoiNhan(env, thuSoDu(ds[i]), may, false, true)), tieuDe: dau + ds[i].tieuDe }, true, tenMay)
+        : await guiThuBT(env, may, ds[i], bo === "mua" ? tenMay : "", dau);
       if (gui) ok++;
     } catch (e) { console.log("Lỗi gửi thử", bo, i + 1, String(e)); }
   }
