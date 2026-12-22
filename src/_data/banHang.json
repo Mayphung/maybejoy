@@ -16,14 +16,14 @@
     },
     {
       "ma": "soi-chieu-latte",
-      "ten": "Tâm sự với chính chủ",
+      "ten": "Căn nhà bên trong",
       "moTa": "Sổ viết 5 tuần · mời May một ly latte",
       "gia": 69000,
       "phong": "soi-chieu"
     },
     {
       "ma": "soi-chieu-sach",
-      "ten": "Tâm sự với chính chủ",
+      "ten": "Căn nhà bên trong",
       "moTa": "Sổ viết 5 tuần · tặng May một cuốn sách",
       "gia": 96000,
       "phong": "soi-chieu"
@@ -51,7 +51,7 @@
       "gioiHanMay": 3
     },
     "soi-chieu": {
-      "ten": "Tâm sự với chính chủ",
+      "ten": "Căn nhà bên trong",
       "duongDan": "/hoc/soi-chieu/"
     }
   },

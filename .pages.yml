@@ -680,7 +680,7 @@ content:
                   - { name: buocDau, label: "Việc đầu tiên nên làm", type: text }
                   - { name: ket, label: "Đoạn cuối", type: text }
               - name: soi-chieu
-                label: "Sổ Tâm sự với chính chủ"
+                label: "Sổ Căn nhà bên trong"
                 type: object
                 fields:
                   - { name: moDau, label: "Đoạn đầu (trước nút)", type: text }
@@ -869,7 +869,7 @@ content:
           - { name: chanThu, label: Dòng nhỏ dưới thư, type: string }
 
   - name: phong-hoc
-    label: "🎓 Phòng học: video Cáu xong mới tiếc, file Tâm sự với chính chủ"
+    label: "🎓 Phòng học: video Cáu xong mới tiếc, file Căn nhà bên trong"
     type: file
     path: src/_data/khoaHoc.json
     format: json
@@ -895,7 +895,7 @@ content:
               - { name: streamId, label: "Mã video trên Cloudflare Stream (có mã này thì phát bằng Stream, bỏ qua mã Drive)", type: string }
               - { name: driveId, label: "Mã file video trên Google Drive (chỉ dùng khi chưa có mã Stream)", type: string }
       - name: soiChieu
-        label: Tâm sự với chính chủ
+        label: Căn nhà bên trong
         type: object
         fields:
           - { name: loiChao, label: Lời chào, type: text }
@@ -910,10 +910,10 @@ content:
           - { name: daXem, label: "Ô đánh dấu đã xem", type: string }
           - { name: tapTiep, label: "Nút sang tập tiếp theo (để trống thì ẩn nút)", type: string }
           - { name: videoLoi, label: "Ghi chú khi video lỗi", type: text }
-          - { name: soiChieuDongNho, label: "Tâm sự với chính chủ: dòng nhỏ", type: string }
-          - { name: soiChieuTieuDe, label: "Tâm sự với chính chủ: tiêu đề", type: string }
-          - { name: soiChieuNut, label: "Tâm sự với chính chủ: nút tải", type: string }
-          - { name: soiChieuLoi, label: "Tâm sự với chính chủ: ghi chú khi nút lỗi", type: text }
+          - { name: soiChieuDongNho, label: "Căn nhà bên trong: dòng nhỏ", type: string }
+          - { name: soiChieuTieuDe, label: "Căn nhà bên trong: tiêu đề", type: string }
+          - { name: soiChieuNut, label: "Căn nhà bên trong: nút tải", type: string }
+          - { name: soiChieuLoi, label: "Căn nhà bên trong: ghi chú khi nút lỗi", type: text }
 
   - name: khoang-dung
     label: "🎓 Trang bán khóa Cáu xong mới tiếc"
