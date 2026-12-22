@@ -533,7 +533,7 @@ content:
       - { name: bat, label: "Bật gửi thư tự động (tắt thì không gửi gì)", type: boolean }
       - { name: tuNgay, label: "Chỉ gửi cho người mua từ ngày này trở đi (viết dạng 2026-12-22; để trống = gửi cho cả người đã mua)", type: string }
       - { name: nutTuan, label: "Chữ trên nút vào phòng học (thư tuần)", type: string }
-      - { name: chuHuy, label: "Dòng nhỏ cuối thư: bấm để không nhận thư nhắc nữa", type: string }
+      - { name: chuHuy, label: "Dòng ngừng nhận ở cuối mỗi thư (cụm 'nút này' tự thành link; xóa cụm đó thì cả dòng là link)", type: string }
       - name: thuA
         label: "Thư A: gửi khoảng 1 giờ sau khi mua. Dòng đầu '{ten} ơi,' tự đổi thành tên người mua (không có tên thì thành 'Chào bạn,'). Dòng '{nut}' là chỗ đặt nút. Dòng bắt đầu bằng '- ' thành gạch đầu dòng. Lời ký web tự thêm"
         type: object
@@ -575,7 +575,7 @@ content:
       - { name: bat, label: "Bật gửi thư tự động (tắt thì không gửi gì)", type: boolean }
       - { name: tuNgay, label: "Chỉ gửi cho người mua từ ngày này trở đi (viết dạng 2026-12-22; để trống = gửi cho cả người đã mua)", type: string }
       - { name: nutTuan, label: "Chữ trên nút mở sổ", type: string }
-      - { name: chuHuy, label: "Dòng nhỏ cuối thư: bấm để không nhận thư nhắc nữa", type: string }
+      - { name: chuHuy, label: "Dòng ngừng nhận ở cuối mỗi thư (cụm 'nút này' tự thành link; xóa cụm đó thì cả dòng là link)", type: string }
       - name: tuan
         label: "Thư mỗi tuần (thứ tự: ngày 7, 14, 21, 28, 35. Đừng thêm bớt dòng)"
         type: object
@@ -596,7 +596,7 @@ content:
       - { name: ngayCach, label: "Cách nhau bao nhiêu ngày (ít nhất 14)", type: number }
       - { name: ngayDauTest, label: "Người làm test: thư đầu tiên sau bài test bao nhiêu ngày", type: number }
       - { name: tuNgayTest, label: "Chỉ gửi cho người làm test từ ngày này trở đi (viết dạng 2026-12-22; để trống = gửi cho cả người đã làm trước đó)", type: string }
-      - { name: chuHuy, label: "Dòng nhỏ cuối thư: bấm để không nhận nữa", type: string }
+      - { name: chuHuy, label: "Dòng ngừng nhận ở cuối mỗi thư (cụm 'nút này' tự thành link; xóa cụm đó thì cả dòng là link)", type: string }
       - name: mua
         label: "Thư cho người đã mua (gửi theo thứ tự từ trên xuống. Thêm thư mới thì thêm ở cuối)"
         type: object
