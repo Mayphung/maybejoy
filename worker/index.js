@@ -789,7 +789,7 @@ async function quanLy(request, env, url) {
     }
     if (body.hanhDong === "ngung-gui") {
       const e = String(body.email || "").trim().toLowerCase();
-      if (emailHopLe(e)) await env.DB.put(`huy-thu:${BT_PHONG}:${e}`, "1");
+      if (emailHopLe(e)) await luuHuyThu(env, BT_PHONG, e);
       return Response.redirect(`${url.origin}/quan-ly/?ngung=${emailHopLe(e) ? 1 : 0}`, 303);
     }
     if (body.hanhDong === "gui-qua-con-thieu" && banHang.quaTang.link && env.RESEND_API_KEY) {
@@ -847,6 +847,8 @@ async function quanLy(request, env, url) {
   const nguoiMua = new Map();
   for (const d of dons) if (d.trangThai === "da-nhan" && [TD_PHONG, SO_PHONG].includes(d.phong)) nguoiMua.set(d.email.toLowerCase(), [...(nguoiMua.get(d.email.toLowerCase()) || []), d]);
   const soDongY = (await Promise.all([...nguoiMua].map(([e, ds]) => dongYNhanThu(env, e, ds)))).filter(Boolean).length;
+  const daHuy = await dsHuyThu(env);
+  const tenThu = { [TD_PHONG]: "thư khóa học", [SO_PHONG]: "thư sổ", [BT_PHONG]: "thư 3 tuần (hoặc May tự thêm)" };
   const than = `<h1>Đơn hàng</h1>
 <div class="box" style="max-width:640px;margin:0 0 22px"><h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin:0 0 8px">Xem phòng học như học viên</h2>
 <p style="margin:0 0 12px">Bấm là vào thẳng, không cần mua, không tạo đơn. Đầu phòng sẽ có dòng "May đang xem trước phòng này" (học viên thì thấy email của họ ở chỗ đó). Người khác bấm link này vẫn bị khoá.</p>
@@ -861,8 +863,11 @@ ${thieu.length ? `<p style="color:#A8522B">Máy chủ còn thiếu: ${thieu.join
 ${[["so", "gui-thu-so", "Thư mỗi tuần cho người mua sổ Căn nhà bên trong", thuSo.bat, thuSo.tuan], ["mua", "gui-thu-ba-tuan-mua", `Thư 3 tuần một lần cho người đã mua khóa hoặc sổ (${soDongY}/${nguoiMua.size} người đã đồng ý nhận bài viết, chỉ gửi cho những người này)`, thuBT.batMua, thuBT.mua], ["test", "gui-thu-ba-tuan-test", "Thư 3 tuần một lần cho người làm bài test", thuBT.batTest, thuBT.test]].map(([ma, hd, ten, bat, ds]) =>
   `<form method="post" onsubmit="return confirm('Gửi ${ds.length} thư thử vào Gmail của May?')"><input type="hidden" name="hanhDong" value="${hd}"><p>${url.searchParams.get("boThu") === ma ? "✅ Đã gửi " + esc(url.searchParams.get("so")) + " thư thử về " + esc(env.EMAIL_MAY) + ". " : ""}${ten}: ${bat ? "đang BẬT" : "đang TẮT (chưa gửi cho ai)"}. <button>Gửi thử ${ds.length} thư vào Gmail của May</button></p></form>`).join("\n")}
 <form method="post"><input type="hidden" name="hanhDong" value="ngung-gui"><p>${url.searchParams.get("ngung") === "1" ? "✅ Đã ngừng gửi cho người này. " : url.searchParams.get("ngung") === "0" ? "Email chưa đúng, May xem lại nhé. " : ""}Có người trả lời "hủy"? Dán email của họ vào đây để ngừng mọi thư nhắc và thư 3 tuần: <input type="email" name="email" required style="font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px"> <button>Ngừng gửi</button></p></form>
+<h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin-top:34px">Email đã hủy nhận thư (${daHuy.length})</h2>
+<p>Web tự lưu và không gửi thư tự động nào cho những email này nữa. Thư đơn hàng và chìa khóa vẫn gửi khi cần.</p>
+<table><tr><th>Lúc</th><th>Email</th><th>Hủy từ</th></tr>${daHuy.map((x) => `<tr><td>${x.luc ? new Date(x.luc).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }) : "trước 23/12/2026"}</td><td>${esc(x.email)}</td><td>${esc(x.phong.map((p) => tenThu[p] || p).join(", "))}</td></tr>`).join("") || '<tr><td colspan="3">Chưa có ai.</td></tr>'}</table>
 <h2 style="color:#6E2A34;font-family:Georgia,serif;font-weight:500;margin-top:34px">Email đăng ký</h2>
-<p><a href="/quan-ly/email.csv">Tải danh sách email (file CSV, nhập được vào Kit)</a></p>
+<p><a href="/quan-ly/email.csv">Tải danh sách email (file CSV, nhập được vào Kit, đã bỏ người hủy nhận thư)</a></p>
 ${await (async () => {
   if (!banHang.quaTang.link || !env.RESEND_API_KEY) return "";
   const n = (await chuaNhanQua(env)).length;
@@ -943,9 +948,23 @@ async function guiThuDH(env, phong, email, thu, ten = "") {
 // Bấm ngừng nhận ở bất kỳ thư nào thì ngừng hết thư nhắc và thư 3 tuần (thư đơn hàng, chìa khóa vẫn gửi)
 const thuDHBiChan = async (env, phong, email) =>
   (await Promise.all([`thu-hoi:${phong}:${email}`, ...[TD_PHONG, SO_PHONG, BT_PHONG].map((p) => `huy-thu:${p}:${email}`)].map((k) => env.DB.get(k)))).some(Boolean);
+// Lưu người đã ngừng nhận (không hết hạn), kèm lúc bấm để trang quản lý hiện ngày
+const luuHuyThu = (env, phong, email) => env.DB.put(`huy-thu:${phong}:${email.toLowerCase()}`, "1", { metadata: { luc: Date.now() } });
+// Mỗi email một dòng, mới nhất trước. Bản ghi trước 23/12/2026 không có ngày
+async function dsHuyThu(env) {
+  const ds = new Map();
+  for (const k of await khoaKV(env, "huy-thu:")) {
+    const [, phong, ...e] = k.name.split(":");
+    const email = e.join(":").toLowerCase(), x = ds.get(email) || { email, luc: 0, phong: [] };
+    x.luc = Math.max(x.luc, k.metadata?.luc || 0);
+    x.phong.push(phong);
+    ds.set(email, x);
+  }
+  return [...ds.values()].sort((a, b) => b.luc - a.luc);
+}
 // Danh sách chặn, đọc một lần cho cả lượt chạy
 async function dsChan(env) {
-  const huy = new Set((await khoaKV(env, "huy-thu:")).map((k) => k.name.split(":").slice(2).join(":").toLowerCase()));
+  const huy = new Set((await dsHuyThu(env)).map((x) => x.email));
   const thuHoi = new Set((await khoaKV(env, "thu-hoi:")).map((k) => k.name.toLowerCase()));
   return { huy, thuHoi, chan: (phong, email) => huy.has(email) || thuHoi.has(`thu-hoi:${phong}:${email}`) };
 }
@@ -991,7 +1010,7 @@ async function huyThu(request, env, url) {
     return html(khungTrang("Thư nhắc", "<h1>Link này chưa đúng</h1><p>Bạn trả lời email của May, May sẽ ngừng gửi giúp bạn nhé.</p>"), 400);
   }
   if (request.method === "POST") {
-    await env.DB.put(`huy-thu:${p}:${email.toLowerCase()}`, "1");
+    await luuHuyThu(env, p, email);
     return html(khungTrang("Thư nhắc", baTuan
       ? "<h1>May đã ngừng gửi thư</h1><p>Cảm ơn bạn đã đọc thư của May. Khi nào nhớ, bạn cứ ghé mayphung.com chơi nhé.</p>"
       : "<h1>May đã ngừng gửi thư nhắc và bài viết</h1><p>Phòng học của bạn vẫn mở như cũ. Khi nào cần, bạn cứ ghé nhé.</p>"));
@@ -1392,7 +1411,9 @@ export default {
       if (p === "/quan-ly/email.csv") {
         if (!(await laMayDangNhap(request, env))) return new Response("Không có quyền.", { status: 403 });
         const ds = await env.DB.list({ prefix: "dk:" });
-        const rows = (await Promise.all(ds.keys.map((x) => env.DB.get(x.name, "json")))).filter(Boolean);
+        // File này để nhập vào Kit, nên bỏ người đã hủy nhận thư
+        const { huy } = await dsChan(env);
+        const rows = (await Promise.all(ds.keys.map((x) => env.DB.get(x.name, "json")))).filter((e) => e && !huy.has(e.email.toLowerCase()));
         const csv = "email,ngay_dang_ky,o_dang_ky\n" + rows.map((e) => `${e.email},${new Date(e.luc).toISOString().slice(0, 10)},${e.loai.join(" ")}`).join("\n");
         return new Response("\ufeff" + csv, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="email-mayphung.csv"', "cache-control": "no-store" } });
       }
