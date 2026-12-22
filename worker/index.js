@@ -783,17 +783,7 @@ async function quanLy(request, env, url) {
     }
     const boThu = { "gui-thu-so": "so", "gui-thu-ba-tuan-mua": "mua", "gui-thu-ba-tuan-test": "test" }[body.hanhDong];
     if (boThu && env.EMAIL_MAY) {
-      // Gửi thử cả bộ vào Gmail của May (không cần bật công tắc)
-      const ds = (boThu === "so" ? thuSo.tuan : thuBT[boThu]) || [];
-      let ok = 0;
-      for (let i = 0; i < ds.length; i++) {
-        if (i) await new Promise((r) => setTimeout(r, 700));
-        const dau = `(Gửi thử ${i + 1}/${ds.length}) `;
-        const gui = boThu === "so"
-          ? guiThuDH(env, SO_PHONG, env.EMAIL_MAY, { ...(await dienMoiNhan(env, thuSoDu(ds[i]), env.EMAIL_MAY.toLowerCase(), false)), tieuDe: dau + ds[i].tieuDe }, true, "Khoa")
-          : guiThuBT(env, env.EMAIL_MAY, ds[i], boThu === "mua" ? "Khoa" : "", dau);
-        if (await gui) ok++;
-      }
+      const ok = await guiThuBo(env, boThu);
       return Response.redirect(`${url.origin}/quan-ly/?boThu=${boThu}&so=${ok}`, 303);
     }
     if (body.hanhDong === "ngung-gui") {
@@ -1060,8 +1050,8 @@ async function dongYNhanThu(env, email, dons = []) {
   return !!dk && (dk.loai || []).some((l) => ["chung", "qua", "kiem-tra"].includes(l));
 }
 // Dòng {daNhan} chỉ hiện với người đã đồng ý nhận thư 3 tuần, dòng {moiNhan} chỉ hiện với người chưa. Thư 3 tuần còn tắt thì ẩn cả hai
-async function dienMoiNhan(env, thu, email, daDongY) {
-  const giu = !thuBT.batMua ? "" : daDongY ? "{daNhan}" : "{moiNhan}";
+async function dienMoiNhan(env, thu, email, daDongY, guiThu = false) {
+  const giu = !(thuBT.batMua || guiThu) ? "" : daDongY ? "{daNhan}" : "{moiNhan}";
   const link = `${SITE}/api/nhan-thu?e=${b64urlText(email)}&k=${await kyTen(env, "nhan-thu", email)}`;
   const noiDung = String(thu.noiDung || "").split("\n").filter((l) => !/^\{(daNhan|moiNhan)\}/.test(l) || (giu && l.startsWith(giu)))
     .map((l) => l.replace(/^\{(daNhan|moiNhan)\}/, "").replace("{linkNhan}", link)).join("\n");
@@ -1213,12 +1203,43 @@ async function chayThuBaTuan(env, bayGio = Date.now()) {
   return gui;
 }
 
+// Gửi thử một bộ thư ("so", "mua", "test") vào Gmail của May, không cần bật công tắc
+async function guiThuBo(env, bo) {
+  const may = String(env.EMAIL_MAY || "").toLowerCase();
+  if (!may) return 0;
+  const ds = (bo === "so" ? thuSo.tuan : thuBT[bo]) || [];
+  let ok = 0;
+  for (let i = 0; i < ds.length; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 700));
+    const dau = `(Gửi thử ${{ so: "sổ", mua: "khách", test: "test" }[bo]} ${i + 1}/${ds.length}) `;
+    try {
+      const gui = bo === "so"
+        ? await guiThuDH(env, SO_PHONG, may, { ...(await dienMoiNhan(env, thuSoDu(ds[i]), may, false, true)), tieuDe: dau + ds[i].tieuDe }, true, "Khoa")
+        : await guiThuBT(env, may, ds[i], bo === "mua" ? "Khoa" : "", dau);
+      if (gui) ok++;
+    } catch (e) { console.log("Lỗi gửi thử", bo, i + 1, String(e)); }
+  }
+  return ok;
+}
+// Khi May nhờ gửi thử: đổi mã này rồi đẩy lên. Đầu giờ kế tiếp, web gửi cả 3 bộ vào Gmail của May, đúng một lần cho mỗi mã
+const GUI_THU_LAN = "2026-12-22-a";
+async function guiThuMotLan(env) {
+  const khoa = `gui-thu:${GUI_THU_LAN}`;
+  if (!GUI_THU_LAN || !env.EMAIL_MAY || (await env.DB.get(khoa))) return;
+  await env.DB.put(khoa, String(Date.now()), { expirationTtl: 3650 * NGAY });
+  for (const bo of ["so", "mua", "test"]) {
+    console.log("Gửi thử bộ", bo, await guiThuBo(env, bo));
+    await new Promise((r) => setTimeout(r, 700));
+  }
+}
+
 // Mỗi giờ chạy một lần. Thư tuần của khóa và của sổ dùng chung giới hạn 40 thư mỗi lần
 async function chayThuTuDong(env, bayGio = Date.now()) {
   let daGui = 0;
   try { daGui = await chayThuDongHanh(env, bayGio); } catch (e) { console.log("Lỗi thư đồng hành", String(e)); }
   try { await chayThuSo(env, bayGio, 40 - daGui); } catch (e) { console.log("Lỗi thư sổ", String(e)); }
   try { await chayThuBaTuan(env, bayGio); } catch (e) { console.log("Lỗi thư 3 tuần", String(e)); }
+  try { await guiThuMotLan(env); } catch (e) { console.log("Lỗi gửi thử", String(e)); }
 }
 
 // ---------- Thư báo cáo mỗi thứ Hai (Cloudflare tự chạy theo lịch trong wrangler.jsonc) ----------
